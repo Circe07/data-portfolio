@@ -1,0 +1,28 @@
+#separator:tab
+#html:true
+#deck:Datos
+Busco la categoría de un comercio en otra tabla (y quiero un valor si no existe)	=BUSCARX(D2;Mapa[comercio_original];Mapa[categoria];"Sin categoría")  ·  en inglés: XLOOKUP
+Sumo el gasto de una categoría en un mes concreto	=SUMAR.SI.CONJUNTO(importe;categoria;"Supermercado";mes;"2026-03")  ·  SUMIFS
+Cuento cuántas compras hay de un comercio	=CONTAR.SI.CONJUNTO(comercio;"Mercadona")  ·  COUNTIFS
+Calculo el ticket medio de una categoría	=PROMEDIO.SI.CONJUNTO(importe;categoria;"Supermercado")  ·  AVERAGEIFS
+Quito espacios sobrantes al principio y al final de un texto	=ESPACIOS(A2)  ·  TRIM
+Paso un texto a minúsculas / mayúsculas / tipo título	=MINUSC() / MAYUSC() / NOMPROPIO()  ·  LOWER / UPPER / PROPER
+Convierto "-45,30" (texto) en número	Datos > Texto en columnas con separador decimal coma, o =VALOR(SUSTITUIR(A2;",";".")) según la configuración regional  ·  VALUE, SUBSTITUTE
+Convierto una fecha escrita como texto en fecha real	=FECHANUMERO(A2) o Texto en columnas con formato DMA  ·  DATEVALUE
+Saco el mes de una fecha como texto ordenable (2026-03)	=TEXTO(B2;"aaaa-mm")  ·  TEXT(B2;"yyyy-mm")
+Saco el último día del mes de una fecha	=FIN.MES(B2;0)  ·  EOMONTH
+Saco el día de la semana (lunes = 1)	=DIASEM(B2;2)  ·  WEEKDAY(B2;2)
+Etiqueto un movimiento como Ingreso o Gasto	=SI(F2>0;"Ingreso";"Gasto")  ·  IF
+Pongo un valor alternativo cuando una fórmula da error	=SI.ERROR(fórmula;"valor")  ·  IFERROR
+¿Por qué convertir un rango en Tabla (Ctrl+T)?	Las fórmulas usan nombres de columna, se amplían solas con filas nuevas y las tablas dinámicas se actualizan sin cambiar rangos
+Elimino filas duplicadas exactas	Datos > Quitar duplicados (marcando todas las columnas). Antes, cuenta filas para saber cuántas se borran
+Limito los valores que se pueden escribir en una columna	Datos > Validación de datos > Lista (por ejemplo, la lista de categorías válidas)
+Hago referencia fija a una celda al copiar una fórmula	$A$1 (fija fila y columna). F4 alterna entre los tipos
+Calculo el saldo acumulado fila a fila	=SUMA($F$2:F2) y arrastrar  ·  o en tabla: =SUMA(INDICE([importe];1):[@importe])
+Calculo la tasa de ahorro de un mes	(Ingresos − Gastos) / Ingresos
+Busco con dos criterios (comercio y mes)	=BUSCARX(1;(rango1=crit1)*(rango2=crit2);resultado)  ·  o SUMAR.SI.CONJUNTO si es una suma
+Encuentro la posición de un valor en una lista	=COINCIDIRX(valor;rango)  ·  XMATCH (o COINCIDIR / MATCH)
+Extraigo los 4 primeros caracteres de un texto	=IZQUIERDA(A2;4)  ·  LEFT
+Compruebo si un texto contiene una palabra	=ESNUMERO(HALLAR("amazon";A2))  ·  ISNUMBER(SEARCH())
+Primeros pasos al recibir un CSV nuevo	1) Comprobar separador y decimal 2) Contar filas 3) Revisar tipos 4) Buscar duplicados y vacíos 5) Normalizar textos
+Diferencia entre ingresos, gastos y saldo	Ingresos: entradas (+). Gastos: salidas (−). Saldo: acumulado de todos los movimientos

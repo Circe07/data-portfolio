@@ -1,0 +1,18 @@
+Soluciones del reto del viernes (semana 1). No las mires hasta terminar.
+Todas sobre los 373 movimientos únicos, con la categoría y el comercio sacados del mapa.
+
+1. Gasto en Restaurantes en fin de semana (sábado y domingo): 955,13 €
+2. Mes con la tasa de ahorro más baja: mayo (-11,7 %)
+3. Número de compras en Amazon: 19
+4. Gasto medio mensual en Suscripciones (11 meses): 75,88 €
+5. Porcentaje del gasto total que es Vivienda: 40,9 %
+6. Mayor gasto individual que no es el alquiler: 15/01/2026, Endesa, 146,26 €
+7. Bizums recibidos: 8, que suman 172,96 €
+8. Gasto en Transporte en el segundo trimestre (abril a junio): 565,21 €
+
+Para comprobar tu hoja Resumen del miércoles:
+- Movimientos únicos 373 · Ingresos 24.880,74 € · Gastos 22.884,72 € · Saldo final 1.996,02 €
+- Mes con más gasto: mayo (2.391,41 €) · Junio tiene ingresos de 3.305,72 € (paga extra)
+- Vivienda 9.350,00 € · Supermercado 5.168,02 € · Compras 2.218,76 € · Restaurantes 2.078,14 € · Transporte 1.563,45 € · Facturas 1.220,71 € · Suscripciones 834,68 € · Salud 227,84 € · Transferencias 223,12 €
+- Top comercio sin alquiler: Mercadona 2.699,42 € · Ticket medio supermercado 46,98 € (110 compras)
+- Tasa de ahorro media mensual 6,6 % · Domingo es el día con más gasto (4.798,38 €)
