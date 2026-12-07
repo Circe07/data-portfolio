@@ -1,7 +1,7 @@
 // Ruta de analista de datos · aplicación sin backend ni build.
-// Rutas (hash): #/  ·  #/hoy  ·  #/semana/N  ·  #/semana/N/dia  ·  #/recursos  ·  #/ajustes
+// Rutas (hash): #/  ·  #/hoy  ·  #/semana/N  ·  #/semana/N/dia  ·  #/guia/pestaña  ·  #/ajustes
 // El progreso se guarda en localStorage (solo en este navegador). En Ajustes se exporta/importa.
-// Diseño: la portada usa el del plan general (.pg-plan) y las semanas el del cuaderno (.pg-cuaderno).
+// Diseño: portada, guía y ajustes usan el del plan general (.pg-plan); semanas y días, el del cuaderno (.pg-cuaderno).
 import * as RUTA from '../contenido/ruta.js';
 import * as PORTADA from '../contenido/portada.js';
 
@@ -85,27 +85,50 @@ function siguientePaso(sem) {
 const pie = () => '<footer class="app-foot"><p>Ruta creada por Alejandro mientras la recorre, para que sirva de guía a quien venga detrás. Tu progreso se guarda solo en este navegador: puedes exportarlo o pasarlo al móvil en <a href="#/ajustes">Ajustes</a>.</p></footer>';
 
 /* =====================================================================
-   PORTADA · diseño del plan general
+   PORTADA · corta: progreso, siguiente paso, plano y semanas en tarjetas
    ===================================================================== */
 async function paginaInicio() {
   await Promise.all(RUTA.SEMANAS_DETALLADAS.map(semanaDet));
-  app.innerHTML = '<div class="pg-plan">' + PORTADA.HTML + '</div>' + pie();
-  const $ = id => document.getElementById(id);
-  const cur = idxActual(), curN = Math.max(1, Math.min(N, cur + 1));
+  const cur = idxActual(), curN = Math.max(1, Math.min(N, cur + 1)), wk = RUTA.SEMANAS[curN - 1], sem = cache[curN];
+  let estado;
+  if (cur < 0) { const d = Math.round((inicio() - hoy()) / 864e5); estado = 'Empiezas ' + (d === 1 ? 'mañana' : 'en ' + d + ' días') + ', el lunes ' + fmt(inicio()) + '.'; }
+  else if (cur < N) estado = 'Semana ' + curN + ' de ' + N + ' · ' + linea(wk.l).name.split(' · ')[1];
+  else estado = 'Ruta terminada';
 
-  $('legend').innerHTML = RUTA.LINEAS.map(l => '<span><i style="background:' + C[l.id] + '"></i>' + esc(l.name) + '</span>').join('') +
-    '<span><i style="background:transparent;border:3px solid var(--k);width:14px;height:14px;border-radius:50%"></i>Hito</span><span><i style="background:transparent;border:3px solid var(--a);width:14px;height:14px;border-radius:50%"></i>Semana actual</span>';
-  if (cur < 0) { const d = Math.round((inicio() - hoy()) / 864e5); $('now').textContent = 'Empiezas ' + (d === 1 ? 'mañana' : 'en ' + d + ' días') + ', el lunes ' + fmt(inicio()) + '. Primera tarea: crear tu repo de portfolio en GitHub.'; }
-  else if (cur < N) $('now').textContent = 'Esta semana: S' + (cur + 1) + ' · ' + RUTA.SEMANAS[cur].t + '.';
-  else $('now').textContent = 'Ruta terminada. Mantén un ejercicio de SQL al día mientras buscas.';
-
-  const sem = cache[curN]; let nx;
+  let nx;
   if (sem) { const s = siguientePaso(sem); nx = s ? '<b>Siguiente paso</b><a href="#/semana/' + curN + '/' + s.dia + '">' + esc(s.diaObj.n) + ': ' + esc(txt(fill(s.t, sem.R))) + '</a> · ' + s.m + ' min' : '<b>Semana ' + curN + ' completada</b>Enhorabuena. Descansa o adelanta la siguiente.'; }
-  else nx = '<b>Esta semana</b>' + esc(RUTA.SEMANAS[curN - 1].tasks[0]) + ' · <a href="#/semana/' + curN + '">ver el plan</a>';
-  $('hero-next').innerHTML = '<div class="big">' + Math.round(pctRuta() * 100) + '%<small>de la ruta</small></div><div class="nx">' + nx + '</div>' +
-    '<div class="btns"><a class="btn" href="#/hoy">Ir a lo de hoy</a><a class="btn ghost" href="#/semana/' + curN + '">Abrir la semana ' + curN + '</a></div>';
+  else nx = '<b>Esta semana</b><a href="#/semana/' + curN + '">' + esc(wk.t) + '</a>';
 
-  const box = $('fig'), svg = $('metro');
+  // días de la semana actual
+  const dias = sem ? '<div class="semdias">' + sem.dias.map((d, k) => { const p = pctDia(sem, d.id), f = addDays(lunesDe(curN - 1), k), esHoy = +f === +hoy(); return '<a href="#/semana/' + curN + '/' + d.id + '" class="' + (p >= 1 ? 'ok' : '') + (esHoy ? ' hoy' : '') + '"><b>' + d.n.slice(0, 3) + ' ' + f.getDate() + '</b><span>' + (p >= 1 ? '✓' : Math.round(p * 100) + '%') + '</span>' + pbar(p) + '</a>'; }).join('') + '</div>' : '';
+
+  // fases plegables con las semanas en tarjetas (solo la fase actual abierta)
+  const fases = []; RUTA.SEMANAS.forEach((w, i) => { let f = fases[fases.length - 1]; if (!f || f.l !== w.l) fases.push(f = { l: w.l, s: [] }); f.s.push(i); });
+  const fasesHTML = fases.map(f => {
+    const ps = f.s.map(i => pctSemana(i + 1)), pf = ps.reduce((a, b) => a + b, 0) / ps.length, abierta = f.s.includes(Math.max(0, Math.min(N - 1, cur)));
+    return '<details class="fase" style="--c:' + C[f.l] + '"' + (abierta ? ' open' : '') + '><summary><i></i><span class="nm">' + esc(linea(f.l).name) + '</span><span class="rg">S' + (f.s[0] + 1) + (f.s.length > 1 ? '–' + (f.s[f.s.length - 1] + 1) : '') + '</span><span class="pf">' + Math.round(pf * 100) + '%</span></summary><div class="wkgrid">' +
+      f.s.map(i => { const w = RUTA.SEMANAS[i], n = i + 1, p = pctSemana(n), det = detallada(n);
+        return '<a class="wkc' + (i === cur ? ' cur' : '') + (p >= 1 ? ' ok' : '') + '" href="#/semana/' + n + '"><span class="cab"><b>S' + n + '</b><span>' + rango(i) + '</span></span><span class="t">' + esc(w.t) + '</span>' + pbar(p) +
+          '<span class="tags">' + (i === cur ? '<em class="cur">Esta semana</em>' : '') + (p >= 1 ? '<em class="ok">Hecha ✓</em>' : det ? '<em class="full">Cuaderno</em>' : '<em>Esquema</em>') + (w.h ? '<em class="hit">' + esc(hitoCorto(w.h)) + '</em>' : '') + '</span></a>'; }).join('') + '</div></details>';
+  }).join('');
+
+  app.innerHTML = `<div class="pg-plan inicio">
+<header class="band top"><div class="wrap">
+  <p class="kicker">${esc(estado)}</p>
+  <h1>Tu ruta a analista de datos</h1>
+  <div class="hero-next"><div class="big">${Math.round(pctRuta() * 100)}%<small>de la ruta</small></div><div class="nx">${nx}</div>
+  <div class="btns"><a class="btn" href="#/hoy">Ir a lo de hoy</a><a class="btn ghost" href="#/semana/${curN}">Semana ${curN}</a></div></div>
+  ${dias}
+  <div class="map"><div class="fig" id="fig"><svg id="metro" role="img" aria-label="Plano de la ruta: 22 semanas en 5 líneas con 6 hitos"></svg></div></div>
+  <div class="legend">${RUTA.LINEAS.map(l => '<span><i style="background:' + C[l.id] + '"></i>' + esc(l.name.split(' · ')[1]) + '</span>').join('')}</div>
+</div></header>
+<section class="band alt"><div class="wrap">
+  <h2>Semana a semana</h2>
+  ${fasesHTML}
+  <a class="guia-link" href="#/guia"><b>Guía de la ruta</b><span>Semana tipo, proyectos, sector y salarios, stack, inglés, móvil, CV y recursos</span></a>
+</div></section></div>` + pie();
+
+  const box = document.getElementById('fig'), svg = document.getElementById('metro');
   alRedimensionar(box, () => {
     const w = box.clientWidth, h = box.clientHeight, mx = 36, y = h * 0.56, step = (w - 2 * mx) / (N - 1), X = i => mx + i * step, W = RUTA.SEMANAS;
     let s = '';
@@ -124,43 +147,34 @@ async function paginaInicio() {
     const ti = Math.max(0, Math.min(N - 1, cur < 0 ? 0 : cur));
     svg.innerHTML = '<circle cx="' + X(ti) + '" cy="' + y + '" r="19" fill="none" stroke="var(--a)" stroke-width="5" opacity="' + (cur < 0 ? .5 : 1) + '"/>' + s;
   });
-  // en pantallas estrechas, el plano se desplaza solo hasta la semana actual
   const map = box.parentElement;
   if (map.scrollWidth > map.clientWidth) map.scrollLeft = Math.max(0, (box.clientWidth - 72) / (N - 1) * Math.max(0, cur) - map.clientWidth / 3);
-
-  $('days').innerHTML = PORTADA.RESUMEN_S1.map((x, k) => '<div class="day ' + x.c + '"><h3><a href="#/semana/1/' + cache[1].dias[k].id + '">' + esc(x.d) + ' dic</a><span>' + esc(x.h) + '</span></h3>' +
-    x.b.map(y => '<div class="blk"><b class="t">' + esc(y[0]) + '</b><span>' + esc(y[1]) + '</span></div>').join('') +
-    (x.r.length ? '<div class="res"><b>Recursos:</b> ' + x.r.map(lk).join(' · ') + '</div>' : '') + (x.m ? '<div class="mob"><b>Móvil:</b> ' + esc(x.m) + '</div>' : '') +
-    (x.d.startsWith('Viernes') ? '<ol style="margin:10px 0 0;padding-left:20px;font-size:14px">' + PORTADA.RETO_S1.map(q => '<li>' + esc(q) + '</li>').join('') + '</ol>' : '') + '</div>').join('');
-
-  let html = '', last = '';
-  RUTA.SEMANAS.forEach((w, i) => {
-    const n = i + 1, p = pctSemana(n), det = detallada(n);
-    if (w.l !== last) { if (last) html += '</div>'; html += '<div class="phase"><h3><i style="background:' + C[w.l] + '"></i>' + esc(linea(w.l).name) + '</h3>'; last = w.l; }
-    html += '<article class="wk' + (i === cur ? ' cur' : '') + (p >= 1 ? ' done' : '') + '" id="s' + n + '" style="--c:' + C[w.l] + '"><div class="when"><a href="#/semana/' + n + '"><b>S' + n + '</b><span>' + rango(i) + '</span></a></div><div>' +
-      '<h3 class="ttl"><a href="#/semana/' + n + '">' + esc(w.t) + '</a></h3>' + (w.n ? '<span class="tag">' + esc(w.n) + '</span>' : '') +
-      '<ul>' + w.tasks.map(t => '<li>' + esc(t) + '</li>').join('') + '<li><b>Miércoles (3 h):</b> ' + esc(w.wed) + '</li><li class="en"><b>Inglés (móvil, en el trabajo):</b> ' + esc(w.en) + '</li></ul>' +
-      '<div class="res"><b>Recursos:</b> ' + (RUTA.RECURSOS_SEMANA[i] || []).map(lk).join(' · ') + '</div>' + (w.h ? '<span class="hito">' + esc(w.h) + '</span>' : '') +
-      '<div class="open"><a class="btn' + (det ? '' : ' ghost') + '" href="#/semana/' + n + '">' + (det ? 'Abrir el cuaderno' : 'Ver el esquema') + ' →</a>' +
-      (i === cur ? '<span class="tag cur">Esta semana</span>' : '') + (det ? pbar(p) + '<span class="pct">' + Math.round(p * 100) + '%</span>' : '') + '</div>' +
-      '<label class="chk"><input type="checkbox" data-i="' + n + '"' + (P.semanas[n] ? ' checked' : '') + '>Semana completada</label></div></article>';
-  });
-  $('weeks').innerHTML = html + '</div>';
-  $('weeks').addEventListener('change', e => {
-    const n = +e.target.dataset.i; if (!n) return;
-    if (e.target.checked) { P.semanas[n] = 1; toast('Semana ' + n + ' completada. ¡Bien hecho!'); } else delete P.semanas[n];
-    guardar(); const y = scrollY; paginaInicio().then(() => scrollTo(0, y));
-  });
-
-  $('cards').innerHTML = RUTA.PROYECTOS.map((p, i) => '<div class="card" style="--c:' + C[p.c] + '"><small>Proyecto ' + (i + 1) + ' · ' + esc(p.w) + '</small><h3>' + esc(p.t) + '</h3><p>' + esc(p.d) + '</p><small>' + esc(p.s) + '</small></div>').join('');
-  $('lib').innerHTML = RUTA.BIBLIOTECA.map(x => '<div class="card" style="--c:' + C[x[0]] + '"><h3>' + esc(x[1]) + '</h3><ul class="k" style="font-size:15px">' + x[2].map(k => '<li>' + lk(k) + '</li>').join('') + '</ul></div>').join('');
-  const pct = v => ((v - 20) / 30 * 100).toFixed(1);
-  $('sal').innerHTML = PORTADA.SAL.map(s => '<div class="row"><span>' + esc(s.n) + '</span><div class="track"><div class="bar' + (s.h ? ' hi' : '') + '" style="left:' + pct(s.lo) + '%;width:' + (pct(s.hi) - pct(s.lo)) + '%"></div><div class="goal" style="left:' + pct(25) + '%"></div></div><span class="v">' + s.lo + '–' + s.hi + 'k</span></div>').join('');
 }
 const hitoCorto = h => (h.split(' · ')[1] || h).replace('Primer dashboard en GitHub', 'Primer dashboard').replace('60 ejercicios SQL y proyecto 2 publicado', 'SQL dominado').replace('Dashboard Power BI y mitad del camino', 'Mitad del camino').replace('4 proyectos y CV listo', 'CV listo').replace('Portfolio completo', 'Portfolio').replace('Listo para entrevistas', 'A entrevistas');
 
 /* =====================================================================
-   SEMANA · diseño del cuaderno
+   GUÍA DE LA RUTA · lo que se consulta de vez en cuando, en pestañas
+   ===================================================================== */
+const PESTANAS = [['rutina', 'Semana tipo'], ['proyectos', 'Proyectos'], ['recursos', 'Recursos'], ['sector', 'Sector y salarios'], ['stack', 'Stack'], ['ingles', 'Inglés'], ['movil', 'Móvil'], ['empleo', 'CV y empleo'], ['fuentes', 'Fuentes']];
+let plantilla = null;
+function paginaGuia(tab) {
+  if (!PESTANAS.some(p => p[0] === tab)) tab = 'rutina';
+  if (!plantilla) { plantilla = document.createElement('template'); plantilla.innerHTML = PORTADA.HTML; }
+  const sec = plantilla.content.getElementById(tab), figs = plantilla.content.querySelector('.figs');
+  const extra = tab === 'recursos' ? '<div class="ia"><h3>Reglas para usar la IA</h3><ul class="k"><li><b>Primero lo intentas tú.</b> La IA revisa o propone alternativas después.</li><li><b>Verifica siempre contra los datos:</b> un número que no cuadra es un error, aunque lo diga la IA.</li><li><b>En inglés, igual:</b> escribes tú y luego te corrige.</li></ul></div>' : '';
+  app.innerHTML = `<div class="pg-plan guia">
+<header class="band top"><div class="wrap">${crumbs([['Ruta', '#/'], ['Guía']])}<h1>Guía de la ruta</h1>${figs ? figs.outerHTML : ''}</div></header>
+<nav class="scroll tabs" aria-label="Secciones de la guía">${PESTANAS.map(p => '<a href="#/guia/' + p[0] + '"' + (p[0] === tab ? ' aria-current="page"' : '') + '>' + p[1] + '</a>').join('')}</nav>
+<section class="band" id="${tab}">${sec ? sec.innerHTML : ''}${extra ? '<div class="wrap">' + extra + '</div>' : ''}</section></div>` + pie();
+  const $ = id => document.getElementById(id);
+  if ($('cards')) $('cards').innerHTML = RUTA.PROYECTOS.map((p, i) => '<div class="card" style="--c:' + C[p.c] + '"><small>Proyecto ' + (i + 1) + ' · ' + esc(p.w) + '</small><h3>' + esc(p.t) + '</h3><p>' + esc(p.d) + '</p><small>' + esc(p.s) + '</small></div>').join('');
+  if ($('lib')) $('lib').innerHTML = RUTA.BIBLIOTECA.map(x => '<div class="card" style="--c:' + C[x[0]] + '"><h3>' + esc(x[1]) + '</h3><ul class="k" style="font-size:15px">' + x[2].map(k => '<li>' + lk(k) + '</li>').join('') + '</ul></div>').join('');
+  if ($('sal')) { const pct = v => ((v - 20) / 30 * 100).toFixed(1); $('sal').innerHTML = PORTADA.SAL.map(s => '<div class="row"><span>' + esc(s.n) + '</span><div class="track"><div class="bar' + (s.h ? ' hi' : '') + '" style="left:' + pct(s.lo) + '%;width:' + (pct(s.hi) - pct(s.lo)) + '%"></div><div class="goal" style="left:' + pct(25) + '%"></div></div><span class="v">' + s.lo + '–' + s.hi + 'k</span></div>').join(''); }
+  const t = app.querySelector('.tabs [aria-current]'); if (t) t.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+/* =====================================================================
+   SEMANA · diseño del cuaderno, con los días plegados
    ===================================================================== */
 const pagerSemanas = n => '<nav class="pager">' + (n > 1 ? '<a href="#/semana/' + (n - 1) + '"><small>← Semana ' + (n - 1) + '</small>' + esc(RUTA.SEMANAS[n - 2].t) + '</a>' : '<a href="#/"><small>← Ruta</small>Todas las semanas</a>') +
   (n < N ? '<a class="r" href="#/semana/' + (n + 1) + '"><small>Semana ' + (n + 1) + ' →</small>' + esc(RUTA.SEMANAS[n].t) + '</a>' : '<a class="r" href="#/"><small>Ruta →</small>Todas las semanas</a>') + '</nav>';
@@ -176,7 +190,7 @@ const pasoHTML = (sem, id, m, t, sub, how) => '<li id="li-' + id + '"' + (P.paso
 /** HTML del contenido de un día: apunte, pasos, ejercicios y móvil. */
 function diaHTML(sem, d) {
   const pre = 's' + sem.num + ':' + d.id;
-  return '<span class="hito">Hito: ' + esc(d.hito) + '</span><p class="goal">' + d.goal + '</p>' +
+  return '<p class="goal">' + d.goal + '</p>' +
     (d.note ? '<div class="note">' + fill(d.note, sem.R) + '</div>' : '') +
     (d.steps.length ? '<h3>Pasos</h3><ul class="steps">' + d.steps.map((s, i) => pasoHTML(sem, pre + '-s' + i, s[0], s[1], s[2], s[3])).join('') + '</ul>' : '') +
     d.ex.map(e => '<div class="ex"><h3>' + e[0] + '</h3>' + fill(e[1], sem.R) + (e[3] ? '<details class="how"><summary>' + (e[4] || 'Cómo hacerlo, paso a paso') + '</summary><div>' + fill(e[3], sem.R) + '</div></details>' : '') + '<details><summary>Ver resultado esperado</summary><div>' + fill(e[2], sem.R) + '</div></details></div>').join('') +
@@ -188,50 +202,48 @@ function enlazarCasillas(raiz, despues) {
     const t = e.target; if (!t.dataset || !t.dataset.id) return;
     if (t.checked) P.pasos[t.dataset.id] = 1; else delete P.pasos[t.dataset.id];
     const li = document.getElementById('li-' + t.dataset.id); if (li) li.classList.toggle('ok', t.checked);
-    guardar(); despues();
+    guardar(); despues(t.dataset.id, t.checked);
   });
+}
+/** Día que conviene abrir: hoy si la semana está en curso; si no, el primero sin terminar. */
+function diaPorDefecto(sem) {
+  const i = sem.num - 1;
+  if (idxActual() === i) return sem.dias[(hoy().getDay() + 6) % 7].id;
+  const d = sem.dias.find(x => pctDia(sem, x.id) < 1 && (x.steps.length || x.mob.length));
+  return (d || sem.dias[0]).id;
 }
 
 async function paginaSemana(n) {
   if (!(n >= 1 && n <= N)) return noEncontrada();
   const w = RUTA.SEMANAS[n - 1], L = linea(w.l), i = n - 1, sem = await semanaDet(n);
   const chk = '<label class="check"><input type="checkbox" id="semana-hecha"' + (P.semanas[n] ? ' checked' : '') + '> Semana completada</label>';
+  const cab = (pct, sub) => '<header class="band top"><div class="wrap">' + crumbs([['Ruta', '#/'], [L.name], ['Semana ' + n]]) +
+    '<div class="head"><div><h1>Semana ' + n + ': ' + esc(sem ? sem.titulo : w.t) + '</h1><p class="meta-sem">' + rango(i) + ' · ' + esc(L.name.split(' · ')[1]) + (w.n ? ' · ' + esc(w.n) : '') + '</p>' + (w.h ? '<span class="hito">' + esc(w.h) + '</span>' : '') + '</div>' +
+    '<div class="pct"><b id="pct">' + pct + '</b><span id="pctsub">' + sub + '</span></div></div>';
 
   if (!sem) {
-    app.innerHTML = '<div class="pg-cuaderno" style="--g:' + HEX[w.l] + '">' +
-      '<header class="band top"><div class="wrap">' + crumbs([['Ruta', '#/'], [L.name], ['Semana ' + n]]) +
-      '<div class="head"><div><h1>Semana ' + n + ': ' + esc(w.t) + '</h1><p>' + rango(i) + ' · ' + esc(L.name) + '.' + (w.n ? ' ' + esc(w.n) + '.' : '') + '</p>' + (w.h ? '<span class="hito">' + esc(w.h) + '</span>' : '') + '</div>' +
-      '<div class="pct"><b>' + (P.semanas[n] ? 100 : 0) + '%</b><span>semana</span></div></div>' +
-      '<div class="notice"><b>El cuaderno día a día de esta semana aún no está escrito.</b> Se publica antes de que llegues, con el mismo formato que la semana 1. Mientras, aquí tienes el esquema.</div></div></header>' +
+    app.innerHTML = '<div class="pg-cuaderno" style="--g:' + HEX[w.l] + '">' + cab((P.semanas[n] ? 100 : 0) + '%', 'semana') +
+      '<div class="notice"><b>El cuaderno día a día de esta semana aún no está escrito.</b> Mientras, aquí tienes el esquema.</div></div></header>' +
       '<section class="band alt"><div class="wrap"><h2>Plan de la semana</h2>' + planCards(i) + chk + pagerSemanas(n) + '</div></section></div>' + pie();
     enlazarCasillaSemana(n);
     return;
   }
 
-  const D = sem.dias, its = tareas(sem), TOTAL = minutos(its);
-  app.innerHTML = '<div class="pg-cuaderno" style="--g:' + HEX[w.l] + '">' +
-`<header class="band top"><div class="wrap">
-${crumbs([['Ruta', '#/'], [L.name], ['Semana ' + n]])}
-<div class="head"><div>
-<h1>Semana ${n}: ${esc(sem.titulo)}</h1>
-<p>${rango(i)} · ${esc(L.name)}. ${esc(sem.resumen)}</p>
-</div><div class="pct"><b id="pct">0%</b><span id="pctsub"></span></div></div>
-<div class="map"><div class="fig" id="fig"><svg id="line" role="img" aria-label="Línea de la semana con 7 días y su avance"></svg></div></div>
+  const D = sem.dias, its = tareas(sem), TOTAL = minutos(its), abrir = diaPorDefecto(sem);
+  const plegable = (id, titulo, cuerpo, abierto) => '<details class="blq" id="' + id + '"' + (abierto ? ' open' : '') + '><summary><h2>' + titulo + '</h2></summary><div class="cuerpo">' + cuerpo + '</div></details>';
+  app.innerHTML = '<div class="pg-cuaderno semana" style="--g:' + HEX[w.l] + '">' + cab('0%', '') +
+`<div class="map"><div class="fig" id="fig"><svg id="line" role="img" aria-label="Línea de la semana con 7 días y su avance"></svg></div></div>
 <div class="bars" id="bars"></div>
 <div class="next" id="next"></div>
 </div></header>
-<nav class="scroll" aria-label="Días"><a href="#antes">Antes de empezar</a>${D.map(d => '<a href="#' + d.id + '">' + d.n.slice(0, 3) + '</a>').join('')}${sem.columnas ? '<a href="#columnas">Columnas</a>' : ''}${sem.chuleta ? '<a href="#chuleta">Chuleta</a>' : ''}<a href="#archivos">Archivos</a></nav>
-<section class="band alt" id="antes"><div class="wrap"><h2>Antes de empezar</h2>${fill(sem.antes, sem.R)}</div></section>
-<main id="days">${D.map((d, k) => '<section class="band day' + (k % 2 ? ' alt' : '') + '" id="' + d.id + '"><div class="wrap"><div class="dh"><h2>' + esc(d.n) + ' ' + fmt(addDays(lunesDe(i), k)) + '</h2><span class="meta"><span id="meta-' + d.id + '">' + esc(d.h) + '</span> · <a class="focus" href="#/semana/' + n + '/' + d.id + '">Ver solo este día</a></span></div>' + diaHTML(sem, d) + '</div></section>').join('')}</main>
-${sem.columnas ? `<section class="band" id="columnas"><div class="wrap"><h2>Mapa de columnas de la hoja Datos</h2><p>${esc(sem.columnas.intro)}</p><div class="scroll"><table class="cols"><thead><tr>${sem.columnas.cabecera.map(h => '<th>' + esc(h) + '</th>').join('')}</tr></thead><tbody>${sem.columnas.filas.map(r => '<tr><td><b>' + r[0] + '</b></td><td><code>' + r[1] + '</code></td><td><code>' + esc(r[2]) + '</code></td><td>' + r[3] + '</td></tr>').join('')}</tbody></table></div></div></section>` : ''}
-${sem.chuleta ? `<section class="band alt" id="chuleta"><div class="wrap"><h2>Chuleta de la semana</h2><p>${esc(sem.chuleta.intro)}</p><div class="scroll"><table class="stack"><thead><tr>${sem.chuleta.cabecera.map(h => '<th>' + esc(h) + '</th>').join('')}</tr></thead><tbody>${sem.chuleta.filas.map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td><code>' + r[3] + '</code></td></tr>').join('')}</tbody></table></div></div></section>` : ''}
-<section class="band" id="archivos"><div class="wrap">
-<h2>Archivos y entrega</h2>
-<div class="files">${sem.archivos.map(a => '<div><a href="' + esc(a[1]) + '" download><b>' + esc(a[0]) + '</b></a><br>' + esc(a[2]) + '</div>').join('')}</div>
-<h3 style="margin-top:22px">La semana está hecha si…</h3><ul>${sem.entregables.map(e => '<li>' + esc(e) + '</li>').join('')}</ul>
+<section class="band"><div class="wrap">
+${plegable('antes', 'Antes de empezar', '<p class="resumen">' + esc(sem.resumen) + '</p>' + fill(sem.antes, sem.R), false)}
+<div id="days">${D.map((d, k) => '<details class="dia" id="' + d.id + '"' + (d.id === abrir ? ' open' : '') + '><summary><span class="dn"><b>' + esc(d.n) + ' ' + addDays(lunesDe(i), k).getDate() + '</b><span class="hi">' + esc(d.hito) + '</span></span><span class="dm"><span id="meta-' + d.id + '">' + esc(d.h) + '</span><span class="dp" id="dp-' + d.id + '"></span></span><span class="db" id="db-' + d.id + '"></span></summary><div class="cuerpo"><p class="focus-l"><a class="focus" href="#/semana/' + n + '/' + d.id + '">Abrir en modo foco →</a></p>' + diaHTML(sem, d) + '</div></details>').join('')}</div>
+${sem.columnas ? plegable('columnas', 'Mapa de columnas', '<p>' + esc(sem.columnas.intro) + '</p><div class="scroll"><table class="cols"><thead><tr>' + sem.columnas.cabecera.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + sem.columnas.filas.map(r => '<tr><td><b>' + r[0] + '</b></td><td><code>' + r[1] + '</code></td><td><code>' + esc(r[2]) + '</code></td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div>', false) : ''}
+${sem.chuleta ? plegable('chuleta', 'Chuleta de la semana', '<p>' + esc(sem.chuleta.intro) + '</p><div class="scroll"><table class="stack"><thead><tr>' + sem.chuleta.cabecera.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + sem.chuleta.filas.map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td><code>' + r[3] + '</code></td></tr>').join('') + '</tbody></table></div>', false) : ''}
+${plegable('archivos', 'Archivos y entrega', '<div class="files">' + sem.archivos.map(a => '<div><a href="' + esc(a[1]) + '" download><b>' + esc(a[0]) + '</b></a><br>' + esc(a[2]) + '</div>').join('') + '</div><h3 style="margin-top:18px">La semana está hecha si…</h3><ul>' + sem.entregables.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>', false)}
 ${chk}
 <button class="reset" id="reset" type="button">Reiniciar el progreso de la semana</button>
-<p style="margin-top:8px;font-size:14px;color:var(--mute)">El progreso se guarda solo en este navegador.</p>
 ${pagerSemanas(n)}
 </div></section></div>` + pie();
 
@@ -243,7 +255,7 @@ ${pagerSemanas(n)}
     if (done > 0) s += '<line x1="' + X(0) + '" y1="' + y + '" x2="' + X(Math.max(0, done)) + '" y2="' + y + '" stroke="var(--g)" stroke-width="10" stroke-linecap="round"/>';
     D.forEach((d, k) => {
       const p = pctDia(sem, d.id), x = X(k), full = p >= 1, ty = k % 2 ? y - 48 : y - 26;
-      s += '<a href="#/semana/' + n + '/' + d.id + '" aria-label="' + esc(d.n) + '"><text x="' + x + '" y="' + ty + '" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">' + esc(d.hito) + '</text>' +
+      s += '<a href="#' + d.id + '" aria-label="' + esc(d.n) + '"><text x="' + x + '" y="' + ty + '" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">' + esc(d.hito) + '</text>' +
         '<circle cx="' + x + '" cy="' + y + '" r="12" fill="' + (full ? 'var(--g)' : 'var(--bg)') + '" stroke="' + (full ? 'var(--g)' : p > 0 ? 'var(--a)' : 'var(--k)') + '" stroke-width="4"/>' +
         '<text x="' + x + '" y="' + (y + 34) + '" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">' + d.n.slice(0, 3) + ' ' + addDays(lunesDe(i), k).getDate() + '</text>' +
         '<text x="' + x + '" y="' + (y + 54) + '" text-anchor="middle" font-size="13" fill="var(--mute)">' + Math.round(p * 100) + '%</text></a>';
@@ -253,8 +265,9 @@ ${pagerSemanas(n)}
   const update = () => {
     const dn = minutos(hechos(its)), pw = pctSemana(n);
     document.getElementById('pct').textContent = Math.round(pw * 100) + '%';
-    document.getElementById('pctsub').textContent = dn + ' de ' + TOTAL + ' min completados';
+    document.getElementById('pctsub').textContent = dn + ' de ' + TOTAL + ' min';
     document.getElementById('bars').innerHTML = D.map(d => { const p = Math.round(pctDia(sem, d.id) * 100); return '<a href="#' + d.id + '">' + d.n.slice(0, 3) + ' · ' + p + '%<i><s style="width:' + p + '%"></s></i></a>'; }).join('');
+    D.forEach(d => { const p = pctDia(sem, d.id), e = document.getElementById('dp-' + d.id); if (e) { e.textContent = (d.steps.length || d.mob.length) ? (p >= 1 ? '✓' : Math.round(p * 100) + '%') : ''; document.getElementById('db-' + d.id).innerHTML = pbar(p); document.getElementById(d.id).classList.toggle('ok', p >= 1); } });
     const nx = siguientePaso(sem);
     document.getElementById('next').innerHTML = nx ? '<b>Siguiente paso</b><a href="#li-' + nx.id + '">' + esc(nx.diaObj.n) + ': ' + esc(txt(fill(nx.t, sem.R))) + '</a> · ' + nx.m + ' min'
       : '<b>Semana completada</b>Enhorabuena. Marca la semana como completada abajo y descansa.';
@@ -277,7 +290,7 @@ function enlazarCasillaSemana(n, despues) {
   c.addEventListener('change', () => {
     if (c.checked) { P.semanas[n] = 1; toast('Semana ' + n + ' completada. ¡Bien hecho!'); } else delete P.semanas[n];
     guardar();
-    if (despues) despues(); else document.querySelector('.pct b').textContent = (c.checked ? 100 : 0) + '%';
+    if (despues) despues(); else document.getElementById('pct').textContent = (c.checked ? 100 : 0) + '%';
   });
 }
 
@@ -289,21 +302,47 @@ async function paginaDia(n, diaId) {
   if (k < 0) return paginaSemana(n);
   const d = sem.dias[k], w = RUTA.SEMANAS[n - 1], L = linea(w.l);
   const prev = sem.dias[k - 1], next = sem.dias[k + 1];
+  const its = tareas(sem).filter(t => t.dia === d.id), tot = minutos(its);
   const tabs = () => sem.dias.map((x, j) => { const p = pctDia(sem, x.id); return '<a href="#/semana/' + n + '/' + x.id + '"' + (j === k ? ' aria-current="page"' : '') + (p >= 1 ? ' class="done"' : '') + '>' + x.n.slice(0, 3) + ' ' + addDays(lunesDe(n - 1), j).getDate() + '<small>' + (p >= 1 ? '✓' : Math.round(p * 100) + '%') + '</small></a>'; }).join('') + '<a class="all" href="#/semana/' + n + '">Semana<small>entera</small></a>';
-  app.innerHTML = '<div class="pg-cuaderno" style="--g:' + HEX[w.l] + '"><nav class="daytabs" aria-label="Días de la semana ' + n + '" id="tabs">' + tabs() + '</nav>' +
+  const sig = next ? '#/semana/' + n + '/' + next.id : (n < N ? '#/semana/' + (n + 1) : '#/');
+  app.innerHTML = '<div class="pg-cuaderno foco" style="--g:' + HEX[w.l] + '"><nav class="daytabs" aria-label="Días de la semana ' + n + '" id="tabs">' + tabs() + '</nav>' +
     '<section class="band top day" id="' + d.id + '"><div class="wrap">' + crumbs([['Ruta', '#/'], ['Semana ' + n + ' · ' + (L.name.split(' · ')[1] || L.name), '#/semana/' + n], [d.n]]) +
-    '<div class="dh"><h1>' + esc(d.n) + ' ' + fmt(addDays(lunesDe(n - 1), k)) + '</h1><span class="meta" id="meta-dia"></span></div>' + diaHTML(sem, d) +
+    '<div class="dh"><h1>' + esc(d.n) + ' ' + fmt(addDays(lunesDe(n - 1), k)) + '</h1><span class="meta">' + esc(d.h) + '</span></div><span class="hito">Hito: ' + esc(d.hito) + '</span>' + diaHTML(sem, d) +
     '<div id="fin-dia"></div><nav class="pager">' +
     (prev ? '<a href="#/semana/' + n + '/' + prev.id + '"><small>← ' + esc(prev.n) + '</small>' + esc(prev.hito) + '</a>' : '<a href="#/semana/' + n + '#antes"><small>← Semana ' + n + '</small>Antes de empezar</a>') +
     (next ? '<a class="r" href="#/semana/' + n + '/' + next.id + '"><small>' + esc(next.n) + ' →</small>' + esc(next.hito) + '</a>' : '<a class="r" href="#/semana/' + n + '#archivos"><small>Semana ' + n + ' →</small>Archivos y entrega</a>') +
-    '</nav></div></section></div>' + pie();
+    '</nav></div></section>' +
+    (tot ? '<div class="barra-hoy" id="barra"><div class="bh-info"><b id="bh-t"></b>' + pbar(0) + '</div><button class="btn" id="hecho" type="button">Hecho, siguiente</button></div>' : '') + '</div>' + pie();
+
+  /** Paso actual = primer paso sin marcar; se resalta y se abre su «Cómo hacerlo». */
+  const actual = () => its.find(t => !P.pasos[t.id]);
+  const marcarActual = (desplazarA) => {
+    app.querySelectorAll('.steps li.actual').forEach(li => li.classList.remove('actual'));
+    const a = actual(); if (!a) return;
+    const li = document.getElementById('li-' + a.id); if (!li) return;
+    li.classList.add('actual');
+    if (desplazarA) { const h = li.querySelector('details.how'); if (h) h.open = true; li.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  };
   const actualizar = () => {
-    const its = tareas(sem).filter(t => t.dia === d.id), tot = minutos(its), dn = minutos(hechos(its));
-    document.getElementById('meta-dia').textContent = d.h + (tot ? ' · ' + dn + ' de ' + tot + ' min' : '');
-    document.getElementById('fin-dia').innerHTML = tot && dn === tot ? '<div class="celebrate">Día completado. ' + (next ? 'Siguiente: ' + esc(next.n) + ', «' + esc(next.hito) + '».' : 'Semana terminada.') + '</div>' : '';
+    const dn = minutos(hechos(its)), fin = tot && dn === tot;
+    document.getElementById('fin-dia').innerHTML = fin ? '<div class="celebrate">Día completado. ' + (next ? 'Siguiente: ' + esc(next.n) + ', «' + esc(next.hito) + '».' : 'Semana terminada.') + '</div>' : '';
     document.getElementById('tabs').innerHTML = tabs();
+    if (tot) {
+      document.getElementById('bh-t').textContent = dn + ' de ' + tot + ' min';
+      document.querySelector('#barra .pbar s').style.width = Math.round(dn / tot * 100) + '%';
+      const b = document.getElementById('hecho'); b.textContent = fin ? (next ? 'Ir a ' + next.n.toLowerCase() + ' →' : 'Ver la semana →') : 'Hecho, siguiente';
+    }
+    marcarActual(false);
   };
   enlazarCasillas(app.querySelector('section.day'), actualizar);
+  if (tot) document.getElementById('hecho').addEventListener('click', () => {
+    const a = actual();
+    if (!a) { location.hash = next ? sig : '#/semana/' + n + '#archivos'; return; }
+    P.pasos[a.id] = 1; guardar();
+    const inp = app.querySelector('input[data-id="' + a.id + '"]'); if (inp) inp.checked = true;
+    document.getElementById('li-' + a.id).classList.add('ok');
+    actualizar(); marcarActual(true);
+  });
   actualizar();
 }
 
@@ -317,21 +356,8 @@ async function irAHoy() {
 }
 
 /* =====================================================================
-   RECURSOS y AJUSTES · diseño del plan
+   AJUSTES · diseño del plan
    ===================================================================== */
-function paginaRecursos() {
-  app.innerHTML = `<div class="pg-plan">
-<header class="band top"><div class="wrap">${crumbs([['Ruta', '#/'], ['Recursos']])}
-<h1>Recursos</h1>
-<p class="lead">Todos gratuitos y casi todos con práctica en el navegador. Regla 20/80: el recurso es para los 10–12 minutos de teoría y para desatascarte; el resto del tiempo lo pasas en tus datos.</p>
-<div class="cards">${RUTA.BIBLIOTECA.map(x => '<div class="card" style="--c:' + C[x[0]] + '"><h3>' + esc(x[1]) + '</h3><ul class="k" style="font-size:15px">' + x[2].map(k => '<li>' + lk(k) + '</li>').join('') + '</ul></div>').join('')}</div>
-</div></header>
-<section class="band alt"><div class="wrap cols">
-<div><h2>Reglas para usar la IA</h2><p>Saber contarlo en una entrevista también suma.</p></div>
-<ul class="k"><li><b>Primero lo intentas tú.</b> La IA revisa o propone alternativas después.</li><li><b>Verifica siempre contra los datos:</b> un número que no cuadra es un error, aunque lo diga la IA.</li><li><b>En inglés, igual:</b> escribes tú y luego te corrige. Al revés no aprendes.</li></ul>
-</div></section></div>` + pie();
-}
-
 function paginaAjustes() {
   app.innerHTML = `<div class="pg-plan">
 <header class="band top"><div class="wrap">${crumbs([['Ruta', '#/'], ['Ajustes']])}
@@ -391,7 +417,12 @@ function noEncontrada() {
 }
 
 /* ---------------- router ---------------- */
-function desplazar(id) { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); return true; } return false; }
+/** Va a una sección; si está dentro de un desplegable cerrado (día, chuleta…), lo abre antes. */
+function desplazar(id) {
+  const el = document.getElementById(id); if (!el) return false;
+  for (let d = el; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+  el.scrollIntoView({ block: 'start' }); return true;
+}
 let pendiente = null; // sección a la que ir tras cambiar de página (p. ej. «#/semana/1#antes»)
 
 async function render() {
@@ -406,7 +437,8 @@ async function render() {
     else if (r === 'hoy') return irAHoy();
     else if (r === 'semana' && b) await paginaDia(+a, b);
     else if (r === 'semana') await paginaSemana(+a);
-    else if (r === 'recursos') paginaRecursos();
+    else if (r === 'guia') paginaGuia(a);
+    else if (r === 'recursos') return location.replace('#/guia/recursos');
     else if (r === 'ajustes') paginaAjustes();
     else noEncontrada();
   } catch (err) {

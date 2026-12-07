@@ -56,7 +56,7 @@
   .ex li{margin:6px 0}
   details{margin-top:8px}
   summary{cursor:pointer;font-weight:700;color:var(--b);min-height:32px}
-  details div{padding:8px 12px;border-left:4px solid var(--g);margin-top:6px;font-size:15px}
+  details:not(.dia):not(.blq)>div{padding:8px 12px;border-left:4px solid var(--g);margin-top:6px;font-size:15px}
   .mob{margin-top:10px}
   .mob h3{font-size:16px}
   table{border-collapse:collapse;width:100%}
