@@ -59,3 +59,93 @@
 
 /* móvil: la línea de 7 días se sustituye por las barras de cada día (ya muestran lo mismo) */
 @media(max-width:600px){.pg-cuaderno header .map{display:none}}
+
+/* ===== portada corta ===== */
+.pg-plan.inicio .kicker{margin:0 0 4px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-size:13px}
+.pg-plan.inicio h1{font-size:clamp(28px,4.5vw,44px);margin-bottom:6px}
+.pg-plan.inicio .hero-next{margin-top:14px}
+.pg-plan .semdias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:18px}
+.pg-plan .semdias a{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px;border:2px solid transparent}
+.pg-plan .semdias a b{display:block}
+.pg-plan .semdias a span{color:var(--mute);font-variant-numeric:tabular-nums}
+.pg-plan .semdias a .pbar{height:5px;margin-top:6px}
+.pg-plan .semdias a.hoy{border-color:var(--a)}
+.pg-plan .semdias a.ok span{color:var(--g);font-weight:800}
+@media(max-width:600px){.pg-plan .semdias{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pg-plan.inicio .map{margin-top:20px}
+.pg-plan.inicio .fig{height:210px}
+.pg-plan details.fase{border:1px solid var(--rule);border-left:6px solid var(--c);border-radius:10px;background:var(--bg);margin-top:12px}
+.pg-plan details.fase>summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;font-weight:800;font-size:17px}
+.pg-plan details.fase>summary::-webkit-details-marker{display:none}
+.pg-plan details.fase>summary::after{content:'▸';margin-left:4px;color:var(--mute);transition:transform .2s}
+.pg-plan details.fase[open]>summary::after{transform:rotate(90deg)}
+.pg-plan details.fase>summary i{display:none}
+.pg-plan details.fase .nm{flex:1}
+.pg-plan details.fase .rg{color:var(--mute);font-weight:600;font-size:14px;white-space:nowrap}
+.pg-plan details.fase .pf{font-variant-numeric:tabular-nums;color:var(--c);min-width:3.2em;text-align:right}
+.pg-plan .wkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:0 16px 16px}
+.pg-plan a.wkc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:var(--bg);--c:inherit}
+.pg-plan a.wkc:hover{border-color:var(--ink)}
+.pg-plan a.wkc.cur{box-shadow:0 0 0 3px var(--a);border-color:transparent}
+.pg-plan a.wkc .cab{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.pg-plan a.wkc .cab b{color:var(--ink);font-size:15px}
+.pg-plan a.wkc .t{font-weight:700;line-height:1.3}
+.pg-plan a.wkc.ok .t{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--c)}
+.pg-plan a.wkc .pbar{height:6px}
+.pg-plan a.wkc .tags{display:flex;flex-wrap:wrap;gap:4px}
+.pg-plan a.wkc em{font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.pg-plan a.wkc em.full{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink)}
+.pg-plan a.wkc em.cur{background:var(--a);color:#111}
+.pg-plan a.wkc em.ok{background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--ink)}
+.pg-plan a.wkc em.hit{background:transparent;border:2px solid var(--k);color:var(--ink);padding:0 7px}
+.pg-plan .guia-link{display:block;margin-top:18px;padding:16px 18px;border-radius:10px;border:2px dashed var(--rule);text-decoration:none;color:var(--ink);background:var(--bg)}
+.pg-plan .guia-link:hover{border-color:var(--ink)}
+.pg-plan .guia-link b{display:block;font-size:18px}
+.pg-plan .guia-link span{color:var(--mute);font-size:15px}
+
+/* ===== guía ===== */
+.pg-plan.guia nav.tabs{position:sticky;top:0}
+.pg-plan.guia nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.pg-plan.guia .figs{margin-top:12px}
+.pg-plan.guia .ia{margin-top:24px}
+
+/* ===== semana con días plegados ===== */
+.pg-cuaderno .meta-sem{color:var(--mute);font-weight:600;margin-bottom:6px}
+.pg-cuaderno details.blq,.pg-cuaderno details.dia{border:1px solid var(--rule);border-radius:12px;margin:12px 0;background:var(--bg)}
+.pg-cuaderno details.blq>summary,.pg-cuaderno details.dia>summary{list-style:none;cursor:pointer;padding:14px 16px;color:var(--ink)}
+.pg-cuaderno details.blq>summary::-webkit-details-marker,.pg-cuaderno details.dia>summary::-webkit-details-marker{display:none}
+.pg-cuaderno details.blq>summary h2{display:inline;font-size:20px;margin:0}
+.pg-cuaderno details.blq>summary::after,.pg-cuaderno details.dia>summary .dn::before{content:'▸';display:inline-block;margin-right:10px;color:var(--mute);transition:transform .2s}
+.pg-cuaderno details.blq>summary::after{float:right;margin:4px 0 0}
+.pg-cuaderno details.blq[open]>summary::after,.pg-cuaderno details.dia[open]>summary .dn::before{transform:rotate(90deg)}
+.pg-cuaderno details>.cuerpo{padding:0 16px 16px;border:0;margin:0;font-size:inherit}
+.pg-cuaderno details.dia>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.pg-cuaderno details.dia .dn b{font-size:18px}
+.pg-cuaderno details.dia .dn .hi{color:var(--mute);margin-left:10px;font-weight:600}
+.pg-cuaderno details.dia .dm{display:flex;gap:10px;color:var(--mute);font-weight:600;font-size:14px;white-space:nowrap}
+.pg-cuaderno details.dia .dp{color:var(--g);font-weight:800;min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
+.pg-cuaderno details.dia .db{grid-column:1/-1}
+.pg-cuaderno details.dia .db .pbar{height:5px;background:var(--rule)}
+.pg-cuaderno details.dia .db .pbar s{background:var(--g)}
+.pg-cuaderno details.dia[open]{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.pg-cuaderno details.dia.ok .dn b{text-decoration:line-through;text-decoration-color:var(--g);text-decoration-thickness:2px}
+.pg-cuaderno .focus-l{margin:0 0 6px;text-align:right}
+.pg-cuaderno .resumen{color:var(--mute)}
+@media(max-width:600px){.pg-cuaderno details.dia .dn .hi{display:block;margin:2px 0 0 22px;font-size:14px}}
+
+/* ===== modo foco: paso actual y barra fija ===== */
+.pg-cuaderno.foco{padding-bottom:84px}
+.pg-cuaderno .steps li.actual{background:color-mix(in srgb,var(--a) 10%,transparent);box-shadow:inset 4px 0 0 var(--a);border-radius:6px;padding-left:8px}
+.pg-cuaderno .barra-hoy{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(5vw,14px) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--rule);box-shadow:0 -6px 20px rgb(0 0 0/.08)}
+.pg-cuaderno .barra-hoy .bh-info{flex:1;min-width:0;font-size:14px}
+.pg-cuaderno .barra-hoy .bh-info b{display:block;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.pg-cuaderno .barra-hoy .pbar s{background:var(--g)}
+.pg-cuaderno .barra-hoy .btn{background:var(--g);border-color:var(--g);color:#fff;white-space:nowrap}
+@media(min-width:1000px){.pg-cuaderno .barra-hoy{left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:min(720px,90vw);border:1px solid var(--rule);border-radius:14px;padding:10px 16px}}
+.pg-cuaderno.semana header+section{padding-top:8px}
+@media(max-width:600px){
+  .pg-cuaderno h1{font-size:28px}
+  .pg-plan.guia .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pg-plan.guia .figs b{font-size:22px}
+  .pg-plan.guia .figs span{font-size:13px;line-height:1.35;display:block}
+}

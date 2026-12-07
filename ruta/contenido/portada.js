@@ -1,5 +1,6 @@
-// Portada: el plan general completo (mismo diseño que el documento original del plan).
-// Las partes dinámicas (#metro, #legend, #now, #days, #weeks, #cards, #lib, #sal) las rellena js/app.js.
+// Texto del plan general. La «Guía de la ruta» (#/guia) muestra cada sección por su id (rutina,
+// proyectos, recursos, sector, stack, ingles, movil, empleo, fuentes) y las cifras (.figs).
+// Las partes dinámicas (#cards, #lib, #sal) las rellena js/app.js.
 
 export const HTML = `
 <header class="band top">
