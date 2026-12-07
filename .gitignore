@@ -1,0 +1,15 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+# Archivos temporales de Excel / Office
+~$*
+*.tmp
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+# Power BI (copias de recuperación)
+*.pbix.bak

@@ -1,0 +1,388 @@
+id_movimiento;fecha;concepto;comercio;categoria;importe
+M00001;2026-01-01;Alquiler piso;TRANSF ALQUILER; Vivienda;-850,00
+M00002;02/01/2026;Comida;BAR PEPE;restaurantes;-25,31
+M00003;02/01/2026;T-usual;TMB;transporte;-22,80
+M00004;02/01/2026;Compra online;ZARA;Compras ;-23,62
+M00005;03/01/2026;Cuota gimnasio;DiR Gimnas;Suscripciones ;-49,90
+M00006;03/01/2026;Compra online;AMZN Mktp ES;Compras;-41,86
+M00007;05/01/2026;Suscripción;NETFLIX.COM;;-13,99
+M00008;05/01/2026;Suscripción;Spotify AB;suscripciones;-11,99
+M00009;05/01/2026;Compra;mercadona ;Supermercado ;-53,33
+M00010;06/01/2026;Compra;mercadona ;SUPERMERCADO;-58,93
+M00011;07/01/2026;Comida;BAR PEPE;restaurantes;-15,43
+M00012;09/01/2026;Compra;Mercadona SA;SUPERMERCADO;-76,13
+M00013;10/01/2026;Fibra y móvil;Telefonica Movistar; Facturas;-42,00
+M00014;10/01/2026;Comida;BAR PEPE;RESTAURANTES;-43,59
+M00015;11/01/2026;Compra;BONPREU;SUPERMERCADO;-19,05
+M00016;11/01/2026;Comida;BAR PEPE;restaurantes;-44,76
+M00017;13/01/2026;Compra;Mercadona SA;Supermercado ;-26,24
+M00018;13/01/2026;Farmacia;FARMACIA;salud;-15,47
+M00019;2026-01-15;Factura luz;Endesa Energia;Facturas ;-146,26
+M00020;16/01/2026;Compra;MERCADONA;SUPERMERCADO;-78,93
+M00021;17/01/2026;Billete;RENFE;Transporte;-10,45
+M00022;18/01/2026;Comida;BAR PEPE;RESTAURANTES;-47,73
+M00023;18/01/2026;Compra online;AMAZON;Compras ;-92,46
+M00024;24/01/2026;Compra online;AMAZON;Compras ;-34,95
+M00025;28/01/2026;Nómina mensual;Nomina;;2155,02
+M00026;28/01/2026;Compra;LIDL;Supermercado;-66,46
+M00027;29/01/2026;Compra;MERCADONA; Supermercado;-65,95
+M00028;30/01/2026;Comida;Glovo App;Restaurantes;-20,43
+M00029;2026-02-01;Alquiler piso;TRANSF ALQUILER;Vivienda ;-850,00
+M00030;01/02/2026;Gasolina;REPSOL;;-50,40
+M00031;01/02/2026;Farmacia;FARMACIA; Salud;-24,98
+M00032;02/02/2026;T-usual;TMB;Transporte;-22,80
+M00033;03/02/2026;Cuota gimnasio;DiR Gimnas;suscripciones;-49,90
+M00034;03/02/2026;Compra;mercadona ;Supermercado;-27,39
+M00035;05/02/2026;Suscripción;NETFLIX.COM;suscripciones;-13,99
+M00036;05/02/2026;Suscripción;SPOTIFY;SUSCRIPCIONES;-11,99
+M00037;2026-02-07;Compra;Bonpreu Esclat;Supermercado ;-64,88
+M00038;08/02/2026;Comida;Glovo App;RESTAURANTES;-24,53
+M00039;09/02/2026;Farmacia;Farmacia Diagonal;Salud ;-18,85
+M00040;10/02/2026;Fibra y móvil;MOVISTAR;Facturas ;-42,00
+M00041;10/02/2026;Compra;BONPREU;supermercado;-46,22
+M00042;11/02/2026;Compra;Bonpreu Esclat;supermercado;-12,77
+M00043;12/02/2026;Compra;MERCADONA; Supermercado;-47,56
+M00044;13/02/2026;Comida;GLOVO;;-33,74
+M00045;14/02/2026;Comida;Bar Pepe SL;RESTAURANTES;-45,14
+M00046;15/02/2026;Compra;Mercadona SA;;-22,68
+M00047;16/02/2026;Compra;mercadona ;SUPERMERCADO;-79,61
+M00048;16/02/2026;Comida;Glovo App;Restaurantes ;-37,59
+M00049;19/02/2026;Compra;Mercadona SA; Supermercado;-11,00
+M00050;19/02/2026;Compra online;Zara España;COMPRAS;-102,54
+M00051;20/02/2026;Factura agua;AIGUES BCN;facturas;-31,38
+M00052;20/02/2026;Compra;Bonpreu Esclat;SUPERMERCADO;-13,17
+M00053;20/02/2026;Comida;Bar Pepe SL;Restaurantes;-26,39
+M00054;21/02/2026;Comida;Bar Pepe SL;RESTAURANTES;-16,14
+M00055;22/02/2026;Comida;GLOVO;Restaurantes ;-14,61
+M00056;26/02/2026;Comida;GLOVO;Restaurantes;-12,32
+M00057;26/02/2026;Billete;Renfe Viajeros;Transporte ;-23,75
+M00058;27/02/2026;Compra;MERCADONA;Supermercado ;-44,25
+M00059;27/02/2026;Comida;GLOVO; Restaurantes;-38,18
+M00037;2026-02-07;Compra;Bonpreu Esclat;Supermercado ;-64,88
+M00060;28/02/2026;Nómina mensual;Nomina;Ingresos ;2159,14
+M00061;28/02/2026;Compra;Mercadona SA;Supermercado ;-69,23
+M00062;28/02/2026;Comida;Glovo App; Restaurantes;-18,00
+M00063;2026-03-01;Alquiler piso;TRANSF ALQUILER;Vivienda ;-850,00
+M00064;01/03/2026;Compra;mercadona ; Supermercado;-53,19
+M00065;01/03/2026;Billete;Renfe Viajeros; Transporte;-8,57
+M00066;2026-03-02;Compra;MERCADONA; Supermercado;-44,01
+M00067;02/03/2026;T-usual;TMB;TRANSPORTE;-22,80
+M00068;03/03/2026;Cuota gimnasio;DiR Gimnas;Suscripciones;-49,90
+M00069;04/03/2026;Compra;mercadona ;supermercado;-67,39
+M00070;05/03/2026;Suscripción;NETFLIX.COM; Suscripciones;-13,99
+M00071;05/03/2026;Suscripción;Spotify AB;Suscripciones ;-11,99
+M00072;2026-03-06;Farmacia;Farmacia Diagonal;Salud ;-5,09
+M00073;07/03/2026;Comida;Glovo App;RESTAURANTES;-25,23
+M00074;08/03/2026;Gasolina;REPSOL; Transporte;-60,90
+M00075;09/03/2026;Comida;BAR PEPE; Restaurantes;-38,47
+M00076;2026-03-09;Compra online;Zara España;Compras;-41,42
+M00077;10/03/2026;Fibra y móvil;MOVISTAR; Facturas;-42,00
+M00078;10/03/2026;Compra;Bonpreu Esclat;Supermercado;-23,29
+M00079;11/03/2026;Gasolina;REPSOL;Transporte ;-60,63
+M00080;12/03/2026;Compra;mercadona ;Supermercado ;-73,83
+M00081;14/03/2026;Compra;LIDL;Supermercado ;-48,53
+M00082;15/03/2026;Factura luz;ENDESA;facturas;-64,61
+M00083;15/03/2026;Comida;BAR PEPE;;-19,08
+M00084;18/03/2026;Compra online;Amazon.es;Compras ;-56,77
+M00085;19/03/2026;Billete;Renfe Viajeros;Transporte;-32,84
+M00086;20/03/2026;Comida;GLOVO;restaurantes;-29,37
+M00087;2026-03-21;Billete;Renfe Viajeros;TRANSPORTE;-28,25
+M00088;22/03/2026;Compra;Bonpreu Esclat;Supermercado ;-46,98
+M00089;23/03/2026;Compra;mercadona ;Supermercado;-10,73
+M00090;24/03/2026;Compra;mercadona ; Supermercado;-12,05
+M00091;24/03/2026;Gasolina;REPSOL; Transporte;-41,79
+M00092;25/03/2026;Compra;Lidl Supermercados;SUPERMERCADO;-74,76
+M00093;25/03/2026;Billete;Renfe Viajeros;Transporte;-14,48
+M00094;27/03/2026;Compra;Bonpreu Esclat;Supermercado ;-17,63
+M00095;28/03/2026;Nómina mensual;Nomina;ingresos;2112,61
+M00096;28/03/2026;Compra;mercadona ;Supermercado ;-78,19
+M00097;28/03/2026;Comida;GLOVO;restaurantes;-36,68
+M00098;29/03/2026;Compra;Mercadona SA;Supermercado;-33,05
+M00099;2026-03-29;Comida;Bar Pepe SL;;-10,24
+M00100;2026-03-30;Compra;Bonpreu Esclat;Supermercado ;-15,65
+M00101;01/04/2026;Alquiler piso;TRANSF ALQUILER; Vivienda;-850,00
+M00102;02/04/2026;T-usual;TMB Barcelona;transporte;-22,80
+M00103;2026-04-03;Cuota gimnasio;DIR GIMNAS;Suscripciones;-49,90
+M00104;03/04/2026;Comida;GLOVO; Restaurantes;-19,22
+M00105;03/04/2026;Farmacia;Farmacia Diagonal; Salud;-23,89
+M00106;04/04/2026;Billete;RENFE;TRANSPORTE;-11,25
+M00107;05/04/2026;Suscripción;NETFLIX.COM;suscripciones;-13,99
+M00108;05/04/2026;Suscripción;SPOTIFY;Suscripciones;-11,99
+M00109;05/04/2026;Compra;LIDL;SUPERMERCADO;-67,04
+M00110;05/04/2026;Comida;Bar Pepe SL;Restaurantes;-16,13
+M00111;06/04/2026;Compra online;Amazon.es;Compras ;-53,09
+M00112;10/04/2026;Fibra y móvil;Telefonica Movistar;FACTURAS;-42,00
+M00113;10/04/2026;Compra;BONPREU; Supermercado;-49,68
+M00114;13/04/2026;Comida;BAR PEPE;restaurantes;-18,08
+M00115;13/04/2026;Billete;Renfe Viajeros;transporte;-22,62
+M00116;14/04/2026;Compra;Bonpreu Esclat;Supermercado;-64,25
+M00117;14/04/2026;Billete;RENFE;Transporte ;-23,76
+M00118;14/04/2026;Farmacia;Farmacia Diagonal;SALUD;-13,50
+M00119;14/04/2026;Bizum;BIZUM; Transferencias;11,91
+M00120;16/04/2026;Compra;mercadona ;Supermercado;-65,67
+M00121;16/04/2026;Billete;Renfe Viajeros;transporte;-7,14
+M00122;17/04/2026;Compra;Bonpreu Esclat; Supermercado;-38,69
+M00123;17/04/2026;Comida;BAR PEPE;restaurantes;-25,30
+M00090;24/03/2026;Compra;mercadona ; Supermercado;-12,05
+M00124;2026-04-17;Billete;Renfe Viajeros;Transporte;-27,11
+M00125;17/04/2026;Farmacia;Farmacia Diagonal;SALUD;-24,17
+M00126;19/04/2026;Compra;BONPREU;Supermercado ;-42,26
+M00127;19/04/2026;Comida;GLOVO;Restaurantes;-11,02
+M00128;20/04/2026;Factura agua;AIGUES BCN;Facturas ;-36,85
+M00129;20/04/2026;Compra;BONPREU;supermercado;-29,83
+M00130;21/04/2026;Compra;mercadona ;;-68,61
+M00131;21/04/2026;Comida;BAR PEPE;restaurantes;-21,27
+M00132;21/04/2026;Compra online;Zara España;COMPRAS;-78,24
+M00133;24/04/2026;Compra;mercadona ;supermercado;-56,75
+M00134;24/04/2026;Comida;BAR PEPE;Restaurantes ;-32,38
+M00135;25/04/2026;Compra online;Zara España;compras;-118,48
+M00136;27/04/2026;Compra online;AMAZON; Compras;-19,05
+M00137;28/04/2026;Nómina mensual;NOMINA EMPRESA; Ingresos;2124,66
+M00138;28/04/2026;Comida;BAR PEPE;restaurantes;-34,46
+M00139;28/04/2026;Gasolina;Repsol EESS;transporte;-37,32
+M00140;29/04/2026;Compra;LIDL;supermercado;-30,15
+M00141;2026-05-01;Alquiler piso;TRANSF ALQUILER;Vivienda ;-850,00
+M00142;02/05/2026;T-usual;TMB;transporte;-22,80
+M00143;03/05/2026;Cuota gimnasio;DIR GIMNAS;Suscripciones ;-49,90
+M00144;03/05/2026;Comida;Bar Pepe SL; Restaurantes;-46,68
+M00145;05/05/2026;Suscripción;NETFLIX.COM;suscripciones;-13,99
+M00146;05/05/2026;Suscripción;SPOTIFY;Suscripciones;-11,99
+M00147;05/05/2026;Comida;GLOVO;Restaurantes;-15,89
+M00148;05/05/2026;Gasolina;REPSOL;transporte;-63,69
+M00149;06/05/2026;Gasolina;Repsol EESS;Transporte ;-36,18
+M00150;2026-05-07;Farmacia;FARMACIA;Salud ;-5,07
+M00151;2026-05-08;Compra;Bonpreu Esclat;supermercado;-47,39
+M00152;09/05/2026;Compra;mercadona ;SUPERMERCADO;-59,52
+M00153;09/05/2026;Billete;RENFE;TRANSPORTE;-8,49
+M00049;19/02/2026;Compra;Mercadona SA; Supermercado;-11,00
+M00154;10/05/2026;Fibra y móvil;MOVISTAR;Facturas ;-42,00
+M00155;10/05/2026;Compra;BONPREU;Supermercado;-51,63
+M00156;10/05/2026;Bizum;BIZUM;TRANSFERENCIAS;-36,58
+M00157;11/05/2026;Billete;Renfe Viajeros;TRANSPORTE;-28,15
+M00158;11/05/2026;Gasolina;REPSOL;Transporte ;-54,28
+M00159;13/05/2026;Compra;LIDL;SUPERMERCADO;-60,08
+M00160;13/05/2026;Comida;BAR PEPE; Restaurantes;-38,06
+M00161;14/05/2026;Compra;MERCADONA; Supermercado;-18,63
+M00162;15/05/2026;Factura luz;Endesa Energia;Facturas;-92,36
+M00163;16/05/2026;Comida;GLOVO;RESTAURANTES;-41,83
+M00164;18/05/2026;Billete;RENFE; Transporte;-4,82
+M00165;19/05/2026;Compra online;AMAZON;Compras;-21,73
+M00166;20/05/2026;Compra;Mercadona SA;SUPERMERCADO;-12,16
+M00167;20/05/2026;Gasolina;Repsol EESS;TRANSPORTE;-37,37
+M00168;20/05/2026;Compra online;Zara España;;-93,79
+M00169;22/05/2026;Compra;Mercadona SA;Supermercado ;-12,41
+M00170;23/05/2026;Compra;Mercadona SA;supermercado;-65,44
+M00171;24/05/2026;Compra;Bonpreu Esclat;Supermercado ;-73,72
+M00172;25/05/2026;Compra;Mercadona SA;Supermercado;-34,27
+M00173;26/05/2026;Compra;Mercadona SA;Supermercado ;-46,65
+M00174;26/05/2026;Gasolina;REPSOL;Transporte;-47,17
+M00175;26/05/2026;Compra online;Zara España;COMPRAS;-97,64
+M00176;28/05/2026;Nómina mensual;Nomina;ingresos;2140,35
+M00177;28/05/2026;Comida;Glovo App;Restaurantes ;-33,49
+M00178;29/05/2026;Comida;Glovo App; Restaurantes;-20,82
+M00179;30/05/2026;Comida;GLOVO;Restaurantes ;-22,59
+M00180;2026-05-31;Compra;LIDL;supermercado;-58,23
+M00181;31/05/2026;Comida;Glovo App;RESTAURANTES;-13,92
+M00182;01/06/2026;Alquiler piso;TRANSF ALQUILER; Vivienda;-850,00
+M00183;02/06/2026;Compra;Bonpreu Esclat;SUPERMERCADO;-76,91
+M00184;02/06/2026;T-usual;TMB Barcelona;Transporte ;-22,80
+M00185;03/06/2026;Cuota gimnasio;DiR Gimnas;Suscripciones ;-49,90
+M00186;03/06/2026;Compra;mercadona ;;-65,64
+M00187;04/06/2026;Comida;Bar Pepe SL;Restaurantes;-42,32
+M00188;04/06/2026;Bizum;BIZUM;Transferencias;40,19
+M00189;05/06/2026;Suscripción;NETFLIX.COM;suscripciones;-13,99
+M00190;2026-06-05;Suscripción;Spotify AB;suscripciones;-11,99
+M00191;06/06/2026;Compra;MERCADONA;supermercado;-57,57
+M00192;09/06/2026;Billete;RENFE;Transporte;-20,84
+M00193;10/06/2026;Fibra y móvil;Telefonica Movistar;FACTURAS;-42,00
+M00194;10/06/2026;Compra;LIDL;Supermercado ;-47,87
+M00195;12/06/2026;Comida;Bar Pepe SL;Restaurantes ;-23,89
+M00196;12/06/2026;Billete;Renfe Viajeros;TRANSPORTE;-6,33
+M00197;13/06/2026;Compra;Bonpreu Esclat;Supermercado;-61,90
+M00198;14/06/2026;Compra;mercadona ; Supermercado;-66,67
+M00199;17/06/2026;Compra;MERCADONA;supermercado;-66,38
+M00200;18/06/2026;Compra;Bonpreu Esclat;Supermercado ;-20,69
+M00201;19/06/2026;Comida;Glovo App;RESTAURANTES;-34,63
+M00202;20/06/2026;Factura agua;AIGUES BCN;Facturas ;-38,25
+M00203;20/06/2026;Compra;Lidl Supermercados;Supermercado ;-34,25
+M00204;20/06/2026;Comida;Bar Pepe SL;RESTAURANTES;-39,88
+M00205;23/06/2026;Compra;LIDL;Supermercado ;-73,38
+M00206;25/06/2026;Compra online;Amazon.es;COMPRAS;-85,08
+M00207;26/06/2026;Compra online;ZARA;Compras ;-55,72
+M00208;27/06/2026;Comida;Glovo App;RESTAURANTES;-20,08
+M00209;27/06/2026;Compra online;Amazon.es;COMPRAS;-42,22
+M00210;28/06/2026;Nómina + paga extra;NOMINA EMPRESA;Ingresos;3250,10
+M00211;28/06/2026;Comida;Bar Pepe SL;RESTAURANTES;-47,02
+M00212;29/06/2026;Gasolina;REPSOL;Transporte;-60,29
+M00213;29/06/2026;Bizum;BIZUM;TRANSFERENCIAS;15,43
+M00214;30/06/2026;Compra;LIDL;Supermercado;-52,61
+M00215;01/07/2026;Alquiler piso;TRANSF ALQUILER;VIVIENDA;-850,00
+M00216;02/07/2026;Compra;Mercadona SA;SUPERMERCADO;-70,84
+M00217;02/07/2026;T-usual;TMB; Transporte;-22,80
+M00218;02/07/2026;Compra online;AMZN Mktp ES;compras;-96,52
+M00219;03/07/2026;Cuota gimnasio;DIR GIMNAS;;-49,90
+M00220;2026-07-04;Comida;Glovo App;;-39,18
+M00221;05/07/2026;Suscripción;NETFLIX.COM; Suscripciones;-13,99
+M00222;05/07/2026;Suscripción;Spotify AB;suscripciones;-11,99
+M00223;06/07/2026;Compra online;ZARA;compras;-23,38
+M00224;07/07/2026;Billete;RENFE;Transporte ;-26,30
+M00225;08/07/2026;Compra online;Zara España;Compras ;-71,32
+M00226;09/07/2026;Billete;Renfe Viajeros; Transporte;-4,99
+M00148;05/05/2026;Gasolina;REPSOL;transporte;-63,69
+M00227;10/07/2026;Fibra y móvil;Telefonica Movistar;FACTURAS;-42,00
+M00228;10/07/2026;Comida;GLOVO;Restaurantes;-46,35
+M00229;2026-07-11;Comida;Glovo App;Restaurantes;-23,17
+M00230;12/07/2026;Compra online;Zara España;compras;-87,36
+M00231;14/07/2026;Bizum;BIZUM;;23,40
+M00232;15/07/2026;Factura luz;Endesa Energia;Facturas;-89,11
+M00233;16/07/2026;Compra;LIDL;Supermercado ;-34,28
+M00234;16/07/2026;Comida;BAR PEPE;RESTAURANTES;-40,10
+M00235;18/07/2026;Compra;BONPREU;supermercado;-64,05
+M00236;18/07/2026;Comida;Bar Pepe SL; Restaurantes;-43,52
+M00237;19/07/2026;Compra;BONPREU; Supermercado;-35,40
+M00238;20/07/2026;Comida;Bar Pepe SL;;-39,71
+M00239;20/07/2026;Bizum;BIZUM;Transferencias ;-20,23
+M00240;23/07/2026;Comida;Glovo App;restaurantes;-30,74
+M00241;26/07/2026;Compra;mercadona ;SUPERMERCADO;-75,92
+M00242;26/07/2026;Billete;Renfe Viajeros;Transporte ;-21,14
+M00243;26/07/2026;Gasolina;REPSOL; Transporte;-67,17
+M00244;27/07/2026;Compra online;AMZN Mktp ES;Compras;-84,46
+M00245;28/07/2026;Nómina mensual;Nomina;Ingresos;2150,47
+M00246;29/07/2026;Comida;GLOVO;restaurantes;-40,16
+M00247;29/07/2026;Compra online;Zara España;COMPRAS;-105,34
+M00248;30/07/2026;Comida;BAR PEPE;Restaurantes;-41,85
+M00249;31/07/2026;Comida;GLOVO; Restaurantes;-37,71
+M00250;01/08/2026;Alquiler piso;TRANSF ALQUILER; Vivienda;-850,00
+M00251;01/08/2026;Comida;Glovo App;Restaurantes;-19,57
+M00071;05/03/2026;Suscripción;Spotify AB;Suscripciones ;-11,99
+M00252;02/08/2026;Comida;GLOVO;Restaurantes;-33,61
+M00253;02/08/2026;T-usual;TMB Barcelona;transporte;-22,80
+M00254;03/08/2026;Cuota gimnasio;DiR Gimnas;Suscripciones;-49,90
+M00255;05/08/2026;Suscripción;NETFLIX.COM;suscripciones;-13,99
+M00256;05/08/2026;Suscripción;SPOTIFY;Suscripciones ;-11,99
+M00257;06/08/2026;Compra;LIDL;supermercado;-25,28
+M00258;07/08/2026;Compra;mercadona ; Supermercado;-72,25
+M00259;08/08/2026;Compra;Bonpreu Esclat;supermercado;-24,16
+M00260;08/08/2026;Comida;Bar Pepe SL;;-41,80
+M00261;09/08/2026;Comida;BAR PEPE;Restaurantes;-44,50
+M00009;05/01/2026;Compra;mercadona ;Supermercado ;-53,33
+M00262;10/08/2026;Fibra y móvil;MOVISTAR;Facturas;-42,00
+M00263;10/08/2026;Compra online;Zara España; Compras;-112,53
+M00264;12/08/2026;Farmacia;FARMACIA; Salud;-25,11
+M00265;13/08/2026;Compra;Mercadona SA;supermercado;-25,66
+M00038;08/02/2026;Comida;Glovo App;RESTAURANTES;-24,53
+M00266;13/08/2026;Farmacia;FARMACIA;Salud ;-7,41
+M00267;14/08/2026;Compra;MERCADONA;supermercado;-68,61
+M00268;15/08/2026;Compra;Bonpreu Esclat;Supermercado ;-18,61
+M00269;19/08/2026;Gasolina;REPSOL;Transporte ;-53,11
+M00270;20/08/2026;Factura agua;AIGUES BCN;facturas;-33,07
+M00271;20/08/2026;Bizum;BIZUM;transferencias;-31,04
+M00272;21/08/2026;Gasolina;REPSOL;Transporte;-69,31
+M00273;22/08/2026;Farmacia;FARMACIA;Salud;-7,51
+M00274;23/08/2026;Compra;Mercadona SA;supermercado;-76,56
+M00275;23/08/2026;Comida;BAR PEPE;restaurantes;-22,55
+M00276;2026-08-24;Compra;MERCADONA;;-40,80
+M00277;26/08/2026;Farmacia;FARMACIA;Salud;-13,34
+M00278;28/08/2026;Nómina mensual;Nomina;Ingresos;2140,57
+M00279;28/08/2026;Comida;Glovo App;Restaurantes;-20,52
+M00280;28/08/2026;Compra online;AMAZON; Compras;-58,40
+M00281;01/09/2026;Alquiler piso;TRANSF ALQUILER;Vivienda ;-850,00
+M00282;01/09/2026;Compra;MERCADONA;;-10,30
+M00283;02/09/2026;T-usual;TMB; Transporte;-22,80
+M00284;03/09/2026;Cuota gimnasio;DIR GIMNAS; Suscripciones;-49,90
+M00285;03/09/2026;Compra;Lidl Supermercados; Supermercado;-46,83
+M00286;2026-09-03;Gasolina;REPSOL;Transporte ;-61,10
+M00287;05/09/2026;Suscripción;NETFLIX.COM;suscripciones;-13,99
+M00288;05/09/2026;Suscripción;Spotify AB;Suscripciones;-11,99
+M00289;06/09/2026;Compra;Bonpreu Esclat;supermercado;-49,55
+M00290;10/09/2026;Fibra y móvil;MOVISTAR;FACTURAS;-42,00
+M00291;11/09/2026;Compra;Bonpreu Esclat;SUPERMERCADO;-58,29
+M00292;2026-09-13;Billete;RENFE;;-16,75
+M00293;13/09/2026;Bizum;BIZUM;transferencias;29,88
+M00272;21/08/2026;Gasolina;REPSOL;Transporte;-69,31
+M00294;14/09/2026;Compra;mercadona ; Supermercado;-56,77
+M00295;15/09/2026;Factura luz;ENDESA;Facturas;-109,84
+M00296;16/09/2026;Compra;LIDL;Supermercado;-67,62
+M00149;06/05/2026;Gasolina;Repsol EESS;Transporte ;-36,18
+M00297;16/09/2026;Compra online;ZARA;Compras;-45,51
+M00298;17/09/2026;Compra;BONPREU;SUPERMERCADO;-54,01
+M00299;17/09/2026;Bizum;BIZUM;TRANSFERENCIAS;-54,53
+M00300;19/09/2026;Comida;BAR PEPE;Restaurantes ;-20,84
+M00301;21/09/2026;Compra;MERCADONA;Supermercado ;-21,89
+M00302;21/09/2026;Billete;Renfe Viajeros;Transporte ;-31,35
+M00303;2026-09-23;Compra online;Amazon.es;COMPRAS;-36,60
+M00304;2026-09-25;Compra;Lidl Supermercados;supermercado;-36,38
+M00305;26/09/2026;Compra;Bonpreu Esclat;Supermercado;-51,72
+M00306;27/09/2026;Bizum;BIZUM;TRANSFERENCIAS;-25,54
+M00307;2026-09-28;Nómina mensual;Nomina;Ingresos ;2143,47
+M00308;28/09/2026;Compra;MERCADONA;;-32,47
+M00309;29/09/2026;Compra;BONPREU; Supermercado;-16,16
+M00310;01/10/2026;Alquiler piso;TRANSF ALQUILER;Vivienda;-850,00
+M00311;01/10/2026;Billete;Renfe Viajeros;transporte;-25,82
+M00312;02/10/2026;Compra;Bonpreu Esclat;SUPERMERCADO;-18,07
+M00313;02/10/2026;T-usual;TMB Barcelona;Transporte;-22,80
+M00314;02/10/2026;Compra online;AMAZON;COMPRAS;-76,94
+M00315;03/10/2026;Cuota gimnasio;DIR GIMNAS;Suscripciones ;-49,90
+M00316;03/10/2026;Compra;Mercadona SA; Supermercado;-48,66
+M00317;05/10/2026;Suscripción;NETFLIX.COM;;-13,99
+M00318;05/10/2026;Suscripción;SPOTIFY; Suscripciones;-11,99
+M00319;05/10/2026;Bizum;BIZUM;Transferencias;20,51
+M00320;07/10/2026;Compra;Mercadona SA;supermercado;-34,43
+M00321;09/10/2026;Comida;Bar Pepe SL;Restaurantes ;-15,81
+M00322;10/10/2026;Fibra y móvil;Telefonica Movistar;Facturas ;-42,00
+M00323;10/10/2026;Compra;BONPREU;SUPERMERCADO;-38,81
+M00324;10/10/2026;Comida;Bar Pepe SL;;-14,35
+M00325;10/10/2026;Bizum;BIZUM; Transferencias;16,66
+M00326;12/10/2026;Compra;Lidl Supermercados;supermercado;-63,24
+M00327;13/10/2026;Compra;Bonpreu Esclat;Supermercado ;-10,87
+M00328;13/10/2026;Billete;Renfe Viajeros;transporte;-31,77
+M00329;2026-10-14;Compra;LIDL;;-42,81
+M00216;02/07/2026;Compra;Mercadona SA;SUPERMERCADO;-70,84
+M00330;14/10/2026;Compra online;AMAZON; Compras;-19,24
+M00331;15/10/2026;Comida;BAR PEPE;RESTAURANTES;-46,31
+M00332;16/10/2026;Compra;Bonpreu Esclat;Supermercado;-55,72
+M00333;16/10/2026;Comida;GLOVO;Restaurantes ;-9,99
+M00224;07/07/2026;Billete;RENFE;Transporte ;-26,30
+M00334;19/10/2026;Compra;MERCADONA;supermercado;-49,68
+M00335;20/10/2026;Factura agua;AIGUES BCN;Facturas ;-33,99
+M00336;20/10/2026;Compra;Bonpreu Esclat;;-52,18
+M00337;21/10/2026;Farmacia;Farmacia Diagonal;Salud;-20,27
+M00193;10/06/2026;Fibra y móvil;Telefonica Movistar;FACTURAS;-42,00
+M00338;22/10/2026;Billete;Renfe Viajeros;Transporte ;-5,71
+M00027;29/01/2026;Compra;MERCADONA; Supermercado;-65,95
+M00339;22/10/2026;Bizum;BIZUM;Transferencias ;-55,20
+M00340;23/10/2026;Compra;BONPREU;Supermercado;-10,29
+M00341;28/10/2026;Nómina mensual;NOMINA EMPRESA;Ingresos ;2155,41
+M00342;28/10/2026;Compra;Lidl Supermercados;Supermercado;-37,74
+M00343;28/10/2026;Comida;GLOVO;restaurantes;-46,77
+M00344;29/10/2026;Compra;Bonpreu Esclat; Supermercado;-59,64
+M00345;01/11/2026;Alquiler piso;TRANSF ALQUILER;VIVIENDA;-850,00
+M00346;01/11/2026;Compra online;AMAZON;Compras ;-95,38
+M00347;02/11/2026;Comida;Glovo App;Restaurantes ;-26,93
+M00348;02/11/2026;T-usual;TMB Barcelona;TRANSPORTE;-22,80
+M00349;03/11/2026;Cuota gimnasio;DIR GIMNAS;Suscripciones ;-49,90
+M00350;03/11/2026;Compra;Mercadona SA;;-74,23
+M00351;04/11/2026;Bizum;BIZUM;Transferencias;14,98
+M00352;05/11/2026;Suscripción;NETFLIX.COM;suscripciones;-13,99
+M00353;05/11/2026;Suscripción;Spotify AB;SUSCRIPCIONES;-11,99
+M00354;2026-11-06;Compra online;Amazon.es;compras;-18,11
+M00355;2026-11-08;Comida;BAR PEPE;Restaurantes;-9,54
+M00356;09/11/2026;Compra;Mercadona SA;;-53,43
+M00357;10/11/2026;Fibra y móvil;Telefonica Movistar;FACTURAS;-42,00
+M00358;10/11/2026;Compra;mercadona ;Supermercado;-35,27
+M00054;21/02/2026;Comida;Bar Pepe SL;RESTAURANTES;-16,14
+M00359;2026-11-12;Compra;Mercadona SA;SUPERMERCADO;-42,16
+M00360;12/11/2026;Billete;Renfe Viajeros; Transporte;-8,52
+M00361;13/11/2026;Compra;mercadona ; Supermercado;-79,45
+M00362;13/11/2026;Comida;GLOVO;RESTAURANTES;-43,02
+M00363;15/11/2026;Factura luz;Endesa Energia;FACTURAS;-82,99
+M00364;15/11/2026;Compra online;AMAZON;Compras;-83,89
+M00365;21/11/2026;Gasolina;Repsol EESS;Transporte;-36,67
+M00366;22/11/2026;Comida;GLOVO;Restaurantes ;-37,62
+M00367;22/11/2026;Compra online;Zara España;compras;-47,53
+M00368;24/11/2026;Compra online;AMZN Mktp ES;Compras ;-97,59
+M00369;25/11/2026;Farmacia;FARMACIA;salud;-12,92
+M00370;26/11/2026;Farmacia;Farmacia Diagonal;;-10,26
+M00371;28/11/2026;Nómina mensual;NOMINA EMPRESA;Ingresos ;2175,98
+M00372;28/11/2026;Compra;Bonpreu Esclat;supermercado;-66,94
+M00373;28/11/2026;Billete;RENFE;Transporte ;-24,07

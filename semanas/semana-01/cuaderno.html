@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 1 Excel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday: cuaderno de trabajo de una semana, claro y con avance visible
+   IDEA el tramo de la Línea 1 (verde, Excel) del plano de metro: 7 estaciones, una por día
+   PICTURE línea de 7 estaciones que se rellena de verde con el % de avance, hitos sobre cada estación
+   COLOUR blanco, negro, verde Excel #00a05a dominante, azul #0a5cff para enlaces, ámbar #ffb400 para "siguiente paso"
+   TYPE Figtree 800 + Figtree
+   LAYOUT % grande y siguiente paso arriba, línea a todo el ancho, luego un bloque por día en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef0f3);--mute:light-dark(#5a6270,#9aa3b2);--rule:light-dark(#e3e6ea,#262c36);--soft:light-dark(#f3f6f4,#161b23);--g:#00a05a;--gs:light-dark(#e3f5ec,#10291d);--b:light-dark(#0a5cff,#6f9bff);--a:#ffb400;--k:light-dark(#111418,#eef0f3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 6px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--b)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.top{border-top:10px solid var(--g)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.pct{text-align:right}
+.pct b{display:block;font-size:clamp(56px,9vw,88px);font-weight:800;line-height:1;color:var(--g);font-variant-numeric:tabular-nums}
+.pct span{color:var(--mute);font-size:14px;white-space:nowrap}
+.next{margin-top:18px;padding:14px 16px;border-left:6px solid var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);border-radius:0 8px 8px 0}
+.next b{display:block;font-size:14px}
+.next a{font-weight:700}
+.map{overflow-x:auto;margin-top:18px}
+.fig{position:relative;height:200px;min-width:640px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:6px}
+.bars a{display:block;text-decoration:none;color:var(--ink);font-size:13px;border-radius:6px;padding:6px;background:var(--soft)}
+.bars i{display:block;height:6px;background:var(--rule);border-radius:3px;margin-top:4px;overflow:hidden}
+.bars i s{display:block;height:100%;background:var(--g);text-decoration:none}
+@media(max-width:600px){.head{grid-template-columns:1fr}.pct{text-align:left}.bars{grid-template-columns:repeat(4,minmax(0,1fr))}}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+@media(max-width:900px){nav.scroll{position:static}}
+.alt{background:var(--soft)}
+.day{border-top:1px solid var(--rule)}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.dh .meta{color:var(--mute);font-weight:600;white-space:nowrap}
+.goal{font-size:18px}
+.hito{display:inline-block;font-weight:800;padding:3px 12px;border:3px solid var(--k);border-radius:999px;font-size:14px;margin-bottom:10px}
+.note{background:var(--gs);border-radius:10px;padding:16px 18px;margin:12px 0}
+.note h3{margin-top:0}
+.note ul{margin:6px 0;padding-left:20px}
+.note li{margin:4px 0}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{border-bottom:1px solid var(--rule)}
+.steps label{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:8px;align-items:start;padding:10px 0;cursor:pointer}
+.steps input{width:22px;height:22px;margin-top:2px;accent-color:var(--g)}
+.steps .m{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps li.ok .t{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--g);text-decoration-thickness:2px}
+.steps .sub{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.steps li.ok .sub{text-decoration:none}
+@media(max-width:600px){.steps label{grid-template-columns:28px minmax(0,1fr)}.steps .m{grid-column:2}.steps .t{grid-column:2}}
+.ex{border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--bg)}
+.ex h3{margin-top:4px}
+.ex ol{padding-left:22px;margin:6px 0}
+.ex li{margin:6px 0}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--b);min-height:32px}
+details div{padding:8px 12px;border-left:4px solid var(--g);margin-top:6px;font-size:15px}
+.mob{margin-top:10px}
+.mob h3{font-size:16px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
+th{color:var(--mute);font-weight:600;font-size:14px}
+.scroll{overflow-x:auto}
+.reset{margin-top:14px;font:inherit;font-size:14px;padding:10px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.reset:focus-visible,summary:focus-visible,.steps input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:10px}
+.files div{border-left:4px solid var(--g);padding:4px 0 4px 12px;font-size:15px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:no-preference){.bars i s{transition:width .4s ease}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<div class="head">
+<div>
+<h1>Semana 1: limpiar y resumir datos bancarios con Excel</h1>
+<p>Del lunes 7 al domingo 13 de diciembre · Línea 1 de la ruta · unas 8 horas en total. Marca cada paso al terminarlo: el porcentaje y la línea avanzan solos.</p>
+</div>
+<div class="pct"><b id="pct">0%</b><span id="pctsub">0 de 0 min</span></div>
+</div>
+<div class="map"><div class="fig" id="fig"><svg id="line" role="img" aria-label="Línea de la semana con 7 días y su avance"></svg></div></div>
+<div class="bars" id="bars"></div>
+<div class="next" id="next"></div>
+</div>
+</header>
+<nav class="scroll" aria-label="Días">
+<a href="#antes">Antes de empezar</a><a href="#lun">Lun</a><a href="#mar">Mar</a><a href="#mie">Mié</a><a href="#jue">Jue</a><a href="#vie">Vie</a><a href="#sab">Sáb</a><a href="#dom">Dom</a><a href="#chuleta">Chuleta</a>
+</nav>
+
+<section class="band alt" id="antes">
+<div class="wrap">
+<h2>Antes de empezar</h2>
+<p><b>Qué programa usar.</b> Excel de escritorio es lo ideal. Si no lo tienes, Excel para la web es gratis con una cuenta de Microsoft, y Google Sheets también sirve para toda la semana. Las fórmulas de este cuaderno están en Excel en español, que separa los argumentos con punto y coma: <code>=SI(A2&gt;0;"Sí";"No")</code>. Si tu Excel está en inglés, usa el nombre de la chuleta del final y comas.</p>
+<p><b>Archivos de la semana</b> (te los mandé en el hilo del proyecto):</p>
+<div class="files">
+<div><b>movimientos_2026.csv</b><br>387 filas de una cuenta ficticia, con errores a propósito</div>
+<div><b>mapa_comercios.csv</b><br>traduce cada nombre de comercio a su nombre limpio y su categoría</div>
+<div><b>anki_datos_semana1.txt</b> y <b>anki_english_semana1.txt</b><br>mazos para importar en Anki</div>
+<div><b>soluciones_reto_viernes.txt</b><br>no lo abras hasta el viernes</div>
+</div>
+<p style="margin-top:12px"><b>Tres reglas para esta semana.</b> Nunca toques los datos originales: trabaja en columnas nuevas. Primero lo intentas tú y solo después preguntas a la IA. Si te atascas más de 10 minutos, mira el resultado esperado, entiende el porqué y sigue.</p>
+</div>
+</section>
+
+<main id="days"></main>
+
+<section class="band alt" id="chuleta">
+<div class="wrap">
+<h2>Chuleta de la semana</h2>
+<p>Las funciones que vas a usar, con su nombre en inglés (el que verás en ofertas, tutoriales y entrevistas).</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Excel en español</th><th>Inglés</th><th>Para qué</th><th>Ejemplo</th></tr></thead>
+<tbody id="cheat"></tbody>
+</table>
+</div>
+<button class="reset" id="reset" type="button">Reiniciar el progreso de la semana</button>
+<p style="margin-top:8px;font-size:14px;color:var(--mute)">El progreso se guarda solo en este navegador.</p>
+</div>
+</section>
+
+<script>
+{
+const R={
+coddy:['Coddy: fórmulas de Excel con hojas editables','https://coddy.tech/docs/es/excel'],
+limpiar:['Microsoft: las diez formas de limpiar los datos','https://support.microsoft.com/es-es/Excel/top-ten-ways-to-clean-your-data'],
+espacios:['Microsoft: función ESPACIOS','https://support.microsoft.com/es-es/office/espacios-funci%C3%B3n-espacios-410388fa-c5df-49c6-b16c-9e5630b479f9'],
+dupl:['Microsoft: quitar valores duplicados','https://support.microsoft.com/es-es/Excel/get-started/filter-for-unique-values-or-remove-duplicate-values'],
+formulas:['Microsoft: ejemplos de fórmulas usadas con frecuencia','https://support.microsoft.com/es-es/Excel/examples-of-commonly-used-formulas'],
+xlookup:['Microsoft: XLOOKUP (en inglés)','https://support.microsoft.com/excel/functions/xlookup-function'],
+xvsv:['Exceljet: XLOOKUP frente a VLOOKUP (en inglés)','https://exceljet.net/articles/xlookup-vs-vlookup'],
+dclean:['DataCamp: limpieza de datos en Excel para principiantes','https://www.datacamp.com/es/tutorial/data-cleaning-in-excel-a-beginners-guide'],
+pivot:['Microsoft: crear una tabla dinámica','https://support.microsoft.com/es-es/Excel/get-started/create-a-pivottable-to-analyze-worksheet-data'],
+anki:['Anki para escritorio','https://apps.ankiweb.net/'],
+bbc:['BBC 6 Minute English','https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'],
+gh:['GitHub: crear un repositorio','https://docs.github.com/es/repositories/creating-and-managing-repositories/creating-a-new-repository']};
+const a=k=>'<a href="'+R[k][1]+'">'+R[k][0]+'</a>';
+const DAYS=[
+{id:'lun',n:'Lunes',d:'7 dic',h:'1 h',hito:'Entorno listo',
+goal:'Montar tu espacio de trabajo y mirar los datos antes de tocarlos.',
+note:`<h3>Apunte: qué hace un analista y qué es un CSV</h3>
+<ul><li><b>El trabajo de un analista tiene 5 pasos:</b> una pregunta de negocio, los datos, la limpieza, el análisis y contarlo. La limpieza suele llevarse más de la mitad del tiempo. Esta semana practicas sobre todo eso.</li>
+<li><b>Un CSV es texto plano:</b> una fila por línea y columnas separadas por un carácter. En España suele ser el punto y coma, porque la coma ya se usa para los decimales. Si importas con el separador equivocado, todo acaba en una sola columna.</li>
+<li><b>Importa todo como texto.</b> Si Excel adivina los tipos, convierte algunas fechas y deja otras como texto sin avisarte. Mejor recibir texto y convertirlo tú: así sabes exactamente qué ha pasado.</li>
+<li><b>Una Tabla (Ctrl+T) no es un rango cualquiera.</b> Tiene nombre, sus fórmulas usan nombres de columna (<code>[@importe]</code> en vez de <code>F2</code>) y crece sola cuando añades filas.</li>
+<li><b>Primera mirada, siempre:</b> cuántas filas hay, qué columnas, qué tipo debería tener cada una y qué está raro.</li></ul>`,
+steps:[
+[10,'Lee el apunte de arriba y la sección «Antes de empezar»'],
+[15,'Crea el repo <b>data-portfolio</b> en GitHub',`Con un README de una línea y las carpetas <code>01-excel</code> a <code>05-final</code>. Si no lo has hecho nunca desde la web: {{gh}}`],
+[20,'Importa <b>movimientos_2026.csv</b> como texto',`Excel: Datos › Desde texto/CSV › Delimitador «Punto y coma» › Detección de tipos «No detectar tipos de datos» › Cargar. Sheets: Archivo › Importar › Subir › separador personalizado <code>;</code> y desmarca «Convertir texto en números, fechas y fórmulas». Llama a la hoja <b>Datos</b> y a la tabla <b>Mov</b>.`],
+[5,'Importa <b>mapa_comercios.csv</b> igual','En una hoja <b>Mapa</b>, con una tabla llamada <b>Mapa</b>.'],
+[5,'Haz la primera mirada: ejercicio 1','Responde las 4 preguntas de abajo con filtros y CONTAR.SI.'],
+[5,'Instala Anki en el PC e importa los dos mazos',`Archivo › Importar, eliges cada .txt y sincronizas. Así los tienes en AnkiDroid. {{anki}}`]],
+ex:[['Ejercicio 1: primera mirada a los datos',`<ol><li>¿Cuántas filas tiene la tabla Mov (sin contar la cabecera)?</li><li>¿Cuántas fechas vienen en formato <code>aaaa-mm-dd</code> en vez de <code>dd/mm/aaaa</code>? Pista: <code>=CONTAR.SI(Mov[fecha];"*-*")</code></li><li>¿Cuántas filas tienen la categoría vacía? Pista: <code>=CONTAR.BLANCO(Mov[categoria])</code></li><li>Abre el filtro de la columna categoria. ¿Cuántas formas distintas de escribir «Supermercado» ves?</li></ol>`,`1) 387 filas. 2) 31 fechas en formato ISO. 3) 26 categorías vacías. 4) Varias: con mayúsculas, minúsculas y espacios delante o detrás. Una persona ve la misma palabra; Excel ve textos distintos. Por eso mañana normalizamos.`]],
+mob:['Anki: primeras 10 tarjetas del mazo English','Lee un titular de economía y piensa qué dato harías falta para comprobarlo']},
+{id:'mar',n:'Martes',d:'8 dic',h:'1 h',hito:'Datos limpios',
+goal:'Convertir textos en fechas y números de verdad, y quitar los duplicados.',
+note:`<h3>Apunte: los 5 problemas de unos datos sucios</h3>
+<ul><li><b>Espacios invisibles:</b> «Mercadona» y «Mercadona␣» no son iguales para Excel. Lo arregla <code>ESPACIOS()</code>.</li>
+<li><b>Mayúsculas inconsistentes:</b> <code>NOMPROPIO()</code> deja la primera letra en mayúscula y el resto en minúscula.</li>
+<li><b>Números guardados como texto:</b> se alinean a la izquierda y no suman. <code>VALOR.NUMERO(texto;",";".")</code> le dice a Excel cuál es el separador decimal, así que funciona en cualquier configuración regional.</li>
+<li><b>Fechas como texto y en dos formatos:</b> para Excel una fecha es un número (los días desde 1900). Como programador, piensa en un parser: si el texto contiene «-», es año-mes-día; si no, es día/mes/año. Con <code>IZQUIERDA</code>, <code>EXTRAE</code> y <code>DERECHA</code> sacas las piezas y <code>FECHA(año;mes;día)</code> las une.</li>
+<li><b>Duplicados:</b> antes de borrar, cuenta. Si no sabes cuántos había, no sabes si has borrado de más.</li></ul>`,
+steps:[
+[10,'Teoría guiada',`Lee de {{limpiar}} solo los apartados de espacios, mayúsculas y números como texto (8 minutos). Ten abierta la página de {{espacios}} como referencia.`],
+[10,'Añade <b>importe_ok</b>','En la tabla Mov: <code>=VALOR.NUMERO([@importe];",";".")</code>. Formato número con 2 decimales.'],
+[15,'Añade <b>fecha_ok</b>','<code>=SI(ESNUMERO(HALLAR("-";[@fecha]));FECHA(IZQUIERDA([@fecha];4);EXTRAE([@fecha];6;2);DERECHA([@fecha];2));FECHA(DERECHA([@fecha];4);EXTRAE([@fecha];4;2);IZQUIERDA([@fecha];2)))</code>. Lee la fórmula en voz alta hasta entenderla. Formato fecha corta.'],
+[5,'Añade <b>categoria_txt</b>','<code>=NOMPROPIO(ESPACIOS([@categoria]))</code>. Vuelve a abrir el filtro: ya solo hay una forma de cada categoría, más los vacíos.'],
+[10,'Duplicados: ejercicio 2',`Primero cuenta y después borra. Referencia: {{dupl}}`],
+[5,'Haz 3 tarjetas de Anki con lo que más te ha costado']],
+ex:[['Ejercicio 2: contar y quitar duplicados',`<ol><li>Añade una columna <b>veces</b>: <code>=CONTAR.SI([id_movimiento];[@id_movimiento])</code>. ¿Cuántas filas muestran un 2?</li><li>Datos › Quitar duplicados, solo con las columnas originales marcadas. ¿Cuántas filas quedan?</li><li>Comprueba: <code>=SUMA(Mov[importe_ok])</code>. Apunta el resultado; lo usarás el jueves.</li></ol>`,`1) 28 filas con un 2: son 14 parejas. 2) Quedan 373 filas (Excel debería decir «se quitaron 14 valores duplicados»). 3) La suma debe ser 1.996,02 €, el saldo neto del año. Si te sale otra cifra, hay importes que no se han convertido: filtra importe_ok buscando #¡VALOR!.`]],
+mob:['Anki: los dos mazos','Inglés: busca 3 palabras del CSV que no sepas decir en inglés y añádelas al mazo English']},
+{id:'mie',n:'Miércoles',d:'9 dic',h:'3 h',hito:'Resumen hecho',
+goal:'Enriquecer los datos con el mapa de comercios y construir tu primera hoja de resumen.',
+note:`<h3>Apunte: buscar y sumar con condiciones</h3>
+<ul><li><b>BUSCARX</b> funciona como un diccionario: <code>=BUSCARX(qué_busco; dónde_lo_busco; qué_devuelvo; "si no existe")</code>. Es como hacer <code>mapa.get(clave, "REVISAR")</code> en Python.</li>
+<li><b>Una tabla de mapeo es mejor que corregir a mano:</b> si mañana aparece «MERCADONA S.A.», añades una fila al mapa y todo se recalcula.</li>
+<li><b>SUMAR.SI.CONJUNTO</b> lleva primero el rango que se suma y después parejas de rango y condición: <code>=SUMAR.SI.CONJUNTO(qué_sumo; rango1; condición1; rango2; condición2)</code>. Es el <code>SUM … WHERE</code> de SQL que verás en la semana 3.</li>
+<li><b>Las columnas auxiliares hacen fáciles las fórmulas difíciles.</b> En vez de pelearte con fechas dentro de cada suma, crea una columna <b>mes</b> con el texto «2026-03» y filtra por ella.</li>
+<li><b>Ingresos y gastos se suman por separado.</b> Si sumas todo junto, el alquiler y la nómina se anulan y no ves nada.</li></ul>`,
+steps:[
+[15,'Bloque 1 · Teoría',`Lee en {{xlookup}} solo los ejemplos 1 y 2, y prueba 3 fórmulas en {{coddy}} (busca BUSCARX y SUMAR.SI.CONJUNTO).`],
+[20,'Bloque 1 · <b>comercio_ok</b> y <b>categoria_ok</b>','<code>=BUSCARX(ESPACIOS([@comercio]);Mapa[comercio_original];Mapa[comercio];"REVISAR")</code> y lo mismo devolviendo <code>Mapa[categoria]</code>. Filtra por «REVISAR»: debe haber cero.'],
+[25,'Bloque 1 · Columnas auxiliares','<b>mes</b>: <code>=TEXTO([@fecha_ok];"aaaa-mm")</code> (en Sheets, <code>"yyyy-mm"</code>). <b>tipo</b>: <code>=SI([@importe_ok]&gt;0;"Ingreso";"Gasto")</code>. <b>gasto</b>: <code>=SI([@importe_ok]&lt;0;-[@importe_ok];0)</code>. <b>dia_semana</b>: <code>=DIASEM([@fecha_ok];2)</code>.'],
+[15,'Bloque 1 · Ejercicio 3: ¿el mapa coincide con la categoría escrita?'],
+[20,'Pausa de verdad, lejos de la pantalla'],
+[30,'Bloque 2 · Hoja <b>Resumen</b> mensual','Columna A: de 2026-01 a 2026-11 (como texto). B ingresos: <code>=SUMAR.SI.CONJUNTO(Mov[importe_ok];Mov[mes];A2;Mov[tipo];"Ingreso")</code>. C gastos: <code>=SUMAR.SI.CONJUNTO(Mov[gasto];Mov[mes];A2)</code>. D ahorro: <code>=B2-C2</code>. E tasa: <code>=D2/B2</code> en %.'],
+[25,'Bloque 2 · Por categoría y comercio',`<code>=UNICOS(Mov[categoria_ok])</code> te da la lista; al lado, <code>=SUMAR.SI.CONJUNTO(Mov[gasto];Mov[categoria_ok];G2#)</code>. Haz lo mismo con comercio_ok y ordena de mayor a menor. Ticket medio del supermercado: <code>=PROMEDIO.SI.CONJUNTO(Mov[gasto];Mov[categoria_ok];"Supermercado")</code>.`],
+[15,'Bloque 2 · Gráfico','Barras de gasto mensual. Título que diga la conclusión, no «Gráfico 1». Por ejemplo: «Mayo fue el mes más caro».'],
+[15,'Bloque 2 · Ejercicio 4: comprueba tu Resumen'],
+[10,'Guarda como <b>01-excel/movimientos_2026.xlsx</b>, súbelo a GitHub y crea 4 tarjetas de Anki']],
+ex:[['Ejercicio 3: control de calidad del mapa',`Añade <b>coincide</b>: <code>=SI([@categoria_txt]="";"vacía";SI([@categoria_txt]=[@categoria_ok];"sí";"NO"))</code>. ¿Cuántos «NO» hay? ¿Y cuántas «vacía»?`,`0 «NO» y 26 «vacía». Las categorías escritas a mano coincidían con el mapa una vez limpias, y las vacías quedan rellenadas por el mapa. Este tipo de comprobación cruzada es lo que distingue un análisis fiable de uno que «parece» correcto.`],
+['Ejercicio 4: comprueba tu hoja Resumen',`<ol><li>Ingresos y gastos de enero</li><li>Total de ingresos y de gastos del año</li><li>Mes con más gasto</li><li>Categoría con más gasto y segunda categoría</li><li>Comercio con más gasto sin contar el alquiler</li><li>Ticket medio del supermercado</li><li>¿Qué pasa en junio con los ingresos?</li></ol>`,`1) Enero: 2.155,02 € de ingresos y 1.998,02 € de gastos. 2) 24.880,74 € de ingresos y 22.884,72 € de gastos. 3) Mayo, con 2.391,41 €. 4) Vivienda (9.350,00 €) y Supermercado (5.168,02 €). 5) Mercadona, con 2.699,42 €. 6) 46,98 € de media en 110 compras. 7) Llegan 3.305,72 € por la paga extra. Esto es un hallazgo: sin ella, la tasa de ahorro media sería bastante menor.`]],
+mob:['Inglés: escribe 3 frases sobre lo que hiciste hoy («I cleaned…», «I created…») y añádelas al mazo English']},
+{id:'jue',n:'Jueves',d:'10 dic',h:'1 h',hito:'Todo cuadra',
+goal:'Añadir el saldo acumulado y comprobar que todos tus totales cuadran entre sí.',
+note:`<h3>Apunte: referencias y cuadres</h3>
+<ul><li><b>Referencias:</b> <code>A1</code> se mueve al copiar la fórmula, <code>$A$1</code> no se mueve nunca y <code>$A1</code> fija solo la columna. F4 alterna entre ellas.</li>
+<li><b>Saldo acumulado:</b> es la suma desde la primera fila hasta la actual. El inicio fijo y el final móvil: <code>=SUMA(INDICE([importe_ok];1):[@importe_ok])</code>. Antes hay que ordenar por fecha.</li>
+<li><b>Cuadrar</b> es lo que en finanzas llamarías conciliar: el mismo total, calculado por dos caminos, tiene que dar lo mismo. Si los gastos por mes y los gastos por categoría no suman igual, algo se ha perdido.</li>
+<li><b>Validación de datos:</b> impide que alguien escriba «supermercados» en el mapa y rompa las sumas. Es el equivalente a una restricción en una base de datos.</li></ul>`,
+steps:[
+[10,'Teoría',`Lee en {{formulas}} la parte de referencias absolutas y relativas, y repasa {{xvsv}} (5 minutos).`],
+[10,'Ordena Mov por fecha_ok y añade <b>saldo</b>','<code>=SUMA(INDICE([importe_ok];1):[@importe_ok])</code>. La última fila debe dar el mismo número que el martes.'],
+[15,'Gasto por día de la semana','En Resumen, del 1 al 7 en una columna y al lado <code>=SUMAR.SI.CONJUNTO(Mov[gasto];Mov[dia_semana];K2)</code>.'],
+[10,'Validación en el mapa','En la hoja Mapa, selecciona la columna categoria › Datos › Validación de datos › Lista, con las 10 categorías. Prueba a escribir una categoría mal y comprueba que Excel la rechaza.'],
+[10,'Ejercicio 5: cuadres'],
+[5,'Anki: 3 tarjetas, una de ellas sobre referencias absolutas']],
+ex:[['Ejercicio 5: tres totales que deben ser iguales',`<ol><li>Suma de la columna de gastos del Resumen mensual</li><li>Suma de los gastos por categoría</li><li>Suma de los gastos por día de la semana</li><li>Haz una celda de control: <code>=SI(Y(ABS(T1-T2)&lt;0,01;ABS(T1-T3)&lt;0,01);"CUADRA";"REVISAR")</code></li><li>¿Qué día de la semana se gasta más y por qué crees que es?</li></ol>`,`Los tres dan 22.884,72 € y la celda dice «CUADRA». El saldo de la última fila es 1.996,02 €. El domingo es el día con más gasto (4.798,38 €), pero ojo: no es porque se salga más. Es porque varios días 1, cuando se paga el alquiler, cayeron en domingo. Antes de sacar conclusiones, mira qué partidas grandes hay detrás de una cifra.`]],
+mob:['Anki: los dos mazos','Escucha un episodio de {{bbc}}']},
+{id:'vie',n:'Viernes',d:'11 dic',h:'1 h',hito:'Reto superado',
+goal:'Demostrarte que sabes contestar preguntas nuevas tú solo, con reloj.',
+note:`<h3>Apunte: cómo escribir un hallazgo</h3>
+<ul><li><b>Un hallazgo tiene tres partes:</b> qué pasa, cuánto (con cifra) y por qué importa. «Vivienda se lleva el 40,9 % del gasto, así que cualquier ahorro real pasa por ahí» es un hallazgo. «Hay muchos gastos» no lo es.</li>
+<li><b>El README empieza por la conclusión,</b> no por el código. Quien lo lea (incluido un reclutador) decide en 30 segundos si sigue leyendo.</li>
+<li><b>Estructura del README:</b> pregunta, datos y qué limpiaste (con cifras: «14 duplicados, 26 categorías vacías»), 3 hallazgos, cómo está hecho y qué harías después.</li></ul>`,
+steps:[
+[25,'Reto cronometrado: ejercicio 6','Sin IA y sin mirar soluciones. Si una pregunta te bloquea más de 4 minutos, pasa a la siguiente.'],
+[10,'Corrige con soluciones_reto_viernes.txt','Cada fallo se convierte en una tarjeta de Anki.'],
+[25,'Escribe <b>01-excel/README.md</b>','Usa la estructura del apunte. Tus 3 hallazgos pueden salir del reto.']],
+ex:[['Ejercicio 6: reto de 8 preguntas en 25 minutos',`<ol><li>¿Cuánto se gastó en Restaurantes en fin de semana?</li><li>¿Qué mes tuvo la tasa de ahorro más baja?</li><li>¿Cuántas compras hay en Amazon?</li><li>¿Cuál es el gasto medio mensual en Suscripciones?</li><li>¿Qué porcentaje del gasto total es Vivienda?</li><li>¿Cuál es el mayor gasto individual que no es el alquiler? (fecha, comercio e importe)</li><li>¿Cuántos Bizum se recibieron y cuánto suman?</li><li>¿Cuánto se gastó en Transporte en el segundo trimestre?</li></ol>`,`Las soluciones están en soluciones_reto_viernes.txt. Pistas, por si te atascas: la 1 usa dia_semana mayor o igual que 6 (<code>"&gt;=6"</code>). La 6 se resuelve con <code>MAX.SI.CONJUNTO</code> o ordenando. En la 7, «recibido» quiere decir importe positivo. La 8 se resuelve con dos condiciones sobre fecha_ok: <code>"&gt;="&amp;FECHA(2026;4;1)</code> y <code>"&lt;"&amp;FECHA(2026;7;1)</code>. Objetivo: 6 de 8.`]],
+mob:['Inglés: traduce al inglés el primer hallazgo de tu README']},
+{id:'sab',n:'Sábado',d:'12 dic',h:'1 h',hito:'Publicado en GitHub',
+goal:'Cerrar la semana publicada y dejar preparada la siguiente.',
+note:`<h3>Apunte: cómo se lee la cuenta de resultados de un banco</h3>
+<ul><li><b>Margen de intereses:</b> lo que el banco cobra por los préstamos menos lo que paga por los depósitos. Es su negocio principal.</li>
+<li><b>Margen bruto:</b> el margen de intereses más las comisiones y otros ingresos.</li>
+<li><b>Gastos de explotación:</b> personal, oficinas y tecnología. Divididos entre el margen bruto dan la <b>ratio de eficiencia</b>: cuanto más baja, mejor.</li>
+<li><b>Provisiones:</b> el dinero que se reserva para préstamos que quizá no se cobren. Enlaza con el proyecto de riesgo de crédito de la semana 9.</li>
+<li><b>Beneficio atribuido:</b> lo que queda para los accionistas. La semana que viene comparas estas cifras en 3 bancos.</li></ul>`,
+steps:[
+[20,'Repaso activo','Abre una hoja en blanco y reescribe sin mirar las 3 fórmulas que más te costaron. Después compáralas con las tuyas.'],
+[15,'Pule el README y sube todo a GitHub','Comprueba que en el README se entiende todo sin abrir el Excel.'],
+[20,'Prepara la semana 2','Descarga los resultados anuales de 2025 de 3 bancos del IBEX (por ejemplo Santander, BBVA y CaixaBank): busca «informe anual 2025» en su web de accionistas e inversores. Apunta dónde están las 5 cifras del apunte.'],
+[5,'Marca la semana 1 como completada en la ruta general']],
+ex:[],
+mob:['Anki: los dos mazos']},
+{id:'dom',n:'Domingo',d:'13 dic',h:'Libre',hito:'Descanso',
+goal:'Descansar. El cerebro consolida lo aprendido cuando paras.',
+note:'',steps:[],ex:[],mob:['Opcional: Anki 5 minutos, solo si te apetece']}];
+const CHEAT=[
+['BUSCARX','XLOOKUP','Buscar un valor en otra tabla','=BUSCARX(D2;Mapa[comercio_original];Mapa[categoria];"REVISAR")'],
+['SUMAR.SI.CONJUNTO','SUMIFS','Sumar con una o varias condiciones','=SUMAR.SI.CONJUNTO(Mov[gasto];Mov[mes];"2026-05")'],
+['CONTAR.SI / CONTAR.SI.CONJUNTO','COUNTIF / COUNTIFS','Contar con condiciones','=CONTAR.SI(Mov[comercio_ok];"Amazon")'],
+['PROMEDIO.SI.CONJUNTO','AVERAGEIFS','Media con condiciones','=PROMEDIO.SI.CONJUNTO(Mov[gasto];Mov[categoria_ok];"Supermercado")'],
+['MAX.SI.CONJUNTO','MAXIFS','Máximo con condiciones','=MAX.SI.CONJUNTO(Mov[gasto];Mov[comercio_ok];"&lt;&gt;Alquiler")'],
+['ESPACIOS','TRIM','Quitar espacios sobrantes','=ESPACIOS(A2)'],
+['NOMPROPIO / MAYUSC / MINUSC','PROPER / UPPER / LOWER','Normalizar mayúsculas','=NOMPROPIO(ESPACIOS(A2))'],
+['VALOR.NUMERO','NUMBERVALUE','Texto a número indicando los separadores','=VALOR.NUMERO("-45,30";",";".")'],
+['FECHA','DATE','Construir una fecha a partir de año, mes y día','=FECHA(2026;4;1)'],
+['IZQUIERDA / EXTRAE / DERECHA','LEFT / MID / RIGHT','Recortar texto','=EXTRAE("2026-03-15";6;2) devuelve "03"'],
+['HALLAR','SEARCH','Posición de un texto dentro de otro, sin distinguir mayúsculas','=ESNUMERO(HALLAR("-";A2))'],
+['TEXTO','TEXT','Dar formato a un número o fecha como texto','=TEXTO(B2;"aaaa-mm")'],
+['DIASEM','WEEKDAY','Día de la semana (con 2, el lunes es 1)','=DIASEM(B2;2)'],
+['SI / SI.ERROR / Y','IF / IFERROR / AND','Condiciones y control de errores','=SI(F2&gt;0;"Ingreso";"Gasto")'],
+['UNICOS / ORDENAR','UNIQUE / SORT','Lista sin repetidos y ordenada (matriz dinámica)','=ORDENAR(UNICOS(Mov[categoria_ok]))'],
+['INDICE','INDEX','Referencia a una posición: sirve para el saldo acumulado','=SUMA(INDICE([importe_ok];1):[@importe_ok])']];
+const fill=s=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>R[k]?a(k):m);
+const KEY='semana1-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const items=[];
+DAYS.forEach(d=>{d.steps.forEach((s,i)=>items.push({id:d.id+'-s'+i,day:d.id,m:s[0],t:s[1]}));d.mob.forEach((s,i)=>items.push({id:d.id+'-m'+i,day:d.id,m:5,t:s}))});
+const TOTAL=items.reduce((x,i)=>x+i.m,0);
+const stepHTML=(id,m,t,sub)=>'<li id="li-'+id+'"'+(st[id]?' class="ok"':'')+'><label><input type="checkbox" id="'+id+'"'+(st[id]?' checked':'')+'><span class="m">'+m+' min</span><span><span class="t">'+fill(t)+'</span>'+(sub?'<span class="sub">'+fill(sub)+'</span>':'')+'</span></label></li>';
+document.getElementById('days').innerHTML=DAYS.map((d,di)=>'<section class="band day'+(di%2?' alt':'')+'" id="'+d.id+'"><div class="wrap"><div class="dh"><h2>'+d.n+' '+d.d+'</h2><span class="meta" id="meta-'+d.id+'">'+d.h+'</span></div><span class="hito">Hito: '+d.hito+'</span><p class="goal">'+d.goal+'</p>'+(d.note?'<div class="note">'+d.note+'</div>':'')+(d.steps.length?'<h3>Pasos</h3><ul class="steps">'+d.steps.map((s,i)=>stepHTML(d.id+'-s'+i,s[0],s[1],s[2])).join('')+'</ul>':'')+d.ex.map(e=>'<div class="ex"><h3>'+e[0]+'</h3>'+e[1]+'<details><summary>Ver resultado esperado</summary><div>'+e[2]+'</div></details></div>').join('')+'<div class="mob"><h3>En el móvil</h3><ul class="steps">'+d.mob.map((s,i)=>stepHTML(d.id+'-m'+i,5,s,'')).join('')+'</ul></div></div></section>').join('');
+document.getElementById('cheat').innerHTML=CHEAT.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><code>'+r[3]+'</code></td></tr>').join('');
+const svg=document.getElementById('line'),box=document.getElementById('fig');
+function dayPct(id){const its=items.filter(i=>i.day===id),t=its.reduce((x,i)=>x+i.m,0),dn=its.filter(i=>st[i.id]).reduce((x,i)=>x+i.m,0);return t?dn/t:0}
+function draw(){
+const W=box.clientWidth,H=box.clientHeight,mx=44,y=H*0.52,n=DAYS.length,step=(W-2*mx)/(n-1),X=i=>mx+i*step;
+let done=0;for(let i=0;i<n;i++){if(dayPct(DAYS[i].id)>=1)done=i;else{done=i-1+dayPct(DAYS[i].id);break}}
+const fx=X(Math.max(0,done));
+let s='<line x1="'+X(0)+'" y1="'+y+'" x2="'+X(n-1)+'" y2="'+y+'" stroke="var(--rule)" stroke-width="10" stroke-linecap="round"/>';
+if(done>0)s+='<line x1="'+X(0)+'" y1="'+y+'" x2="'+fx+'" y2="'+y+'" stroke="var(--g)" stroke-width="10" stroke-linecap="round"/>';
+DAYS.forEach((d,i)=>{const p=dayPct(d.id),x=X(i),full=p>=1,ty=i%2?y-48:y-26;
+s+='<text x="'+x+'" y="'+ty+'" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">'+d.hito+'</text>';
+s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(full?'var(--g)':'var(--bg)')+'" stroke="'+(full?'var(--g)':p>0?'var(--a)':'var(--k)')+'" stroke-width="4"/>';
+s+='<text x="'+x+'" y="'+(y+34)+'" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">'+d.n.slice(0,3)+' '+d.d.split(' ')[0]+'</text>';
+s+='<text x="'+x+'" y="'+(y+54)+'" text-anchor="middle" font-size="13" fill="var(--mute)">'+Math.round(p*100)+'%</text>'});
+svg.innerHTML=s}
+function update(){
+const dn=items.filter(i=>st[i.id]).reduce((x,i)=>x+i.m,0);
+document.getElementById('pct').textContent=Math.round(dn/TOTAL*100)+'%';
+document.getElementById('pctsub').textContent=dn+' de '+TOTAL+' min completados';
+document.getElementById('bars').innerHTML=DAYS.map(d=>{const p=Math.round(dayPct(d.id)*100);return '<a href="#'+d.id+'">'+d.n.slice(0,3)+' · '+p+'%<i><s style="width:'+p+'%"></s></i></a>'}).join('');
+const nx=items.find(i=>!st[i.id]);const ne=document.getElementById('next');
+if(nx){const d=DAYS.find(x=>x.id===nx.day);const tmp=document.createElement('span');tmp.innerHTML=fill(nx.t);ne.innerHTML='<b>Siguiente paso</b><a href="#li-'+nx.id+'">'+d.n+': '+esc(tmp.textContent)+'</a> · '+nx.m+' min'}else{ne.innerHTML='<b>Semana completada</b>Enhorabuena. Marca la semana 1 en la ruta general y descansa.'}
+draw()}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('days').addEventListener('change',e=>{const t=e.target;if(t.type!=='checkbox')return;if(t.checked)st[t.id]=1;else delete st[t.id];document.getElementById('li-'+t.id).classList.toggle('ok',t.checked);save();update()});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();document.querySelectorAll('.steps input').forEach(i=>{i.checked=false;i.closest('li').classList.remove('ok')});update()});
+const ro=new ResizeObserver(draw);ro.observe(box);update();
+}
+</script>
+</body>
+</html>

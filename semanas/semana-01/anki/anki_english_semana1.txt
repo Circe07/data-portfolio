@@ -1,0 +1,38 @@
+#separator:tab
+#html:true
+#deck:English
+We need to <b>clean</b> the dataset before the analysis.	Necesitamos limpiar el dataset antes del análisis.
+This column has a lot of <b>missing values</b>.	Esta columna tiene muchos valores vacíos.
+I removed the <b>duplicates</b> from the table.	Eliminé los duplicados de la tabla.
+The <b>spreadsheet</b> has twelve <b>rows</b> and five <b>columns</b>.	La hoja de cálculo tiene doce filas y cinco columnas.
+Each <b>record</b> is one bank transaction.	Cada registro es un movimiento bancario.
+The <b>revenue</b> grew by 5% last year.	Los ingresos crecieron un 5% el año pasado.
+Our <b>expenses</b> are higher than our <b>income</b>.	Nuestros gastos son más altos que nuestros ingresos.
+The <b>savings rate</b> dropped in July.	La tasa de ahorro bajó en julio.
+I created a <b>pivot table</b> to <b>summarize</b> the data.	Creé una tabla dinámica para resumir los datos.
+Let me <b>filter</b> the data by category.	Déjame filtrar los datos por categoría.
+We <b>sort</b> the results from highest to lowest.	Ordenamos los resultados de mayor a menor.
+The <b>average</b> ticket is 47 euros.	El ticket medio es de 47 euros.
+The <b>total amount</b> spent on groceries was high.	El importe total gastado en supermercado fue alto.
+This <b>formula</b> returns an <b>error</b>.	Esta fórmula devuelve un error.
+The date is stored as <b>text</b>, not as a date.	La fecha está guardada como texto, no como fecha.
+I need to <b>convert</b> this column to a number.	Tengo que convertir esta columna a número.
+What is the main <b>insight</b> from this chart?	¿Cuál es la conclusión principal de este gráfico?
+The <b>trend</b> is clearly upward.	La tendencia es claramente al alza.
+Spending <b>peaks</b> on Sundays.	El gasto alcanza su máximo los domingos.
+I <b>grouped</b> the transactions <b>by</b> month.	Agrupé los movimientos por mes.
+This is a <b>lookup</b> table for categories.	Esta es una tabla de búsqueda de categorías.
+The data comes from a <b>CSV file</b>.	Los datos vienen de un archivo CSV.
+I'm learning <b>data analysis</b> to change careers.	Estoy aprendiendo análisis de datos para cambiar de carrera.
+I'm a web developer moving into <b>data</b>.	Soy desarrollador web y me estoy pasando a datos.
+Can you <b>share</b> the <b>dashboard</b> with the team?	¿Puedes compartir el dashboard con el equipo?
+The numbers don't <b>match</b>.	Los números no cuadran.
+We should <b>double-check</b> the source.	Deberíamos verificar la fuente.
+The <b>budget</b> for this month is 2,000 euros.	El presupuesto de este mes es de 2.000 euros.
+<b>Fixed costs</b> include rent and subscriptions.	Los costes fijos incluyen el alquiler y las suscripciones.
+<b>Variable costs</b> change every month.	Los costes variables cambian cada mes.
+This is an <b>outlier</b>, let's check it.	Esto es un valor atípico, revisémoslo.
+The <b>monthly breakdown</b> shows the details.	El desglose mensual muestra los detalles.
+I <b>uploaded</b> my project to GitHub.	Subí mi proyecto a GitHub.
+The <b>README</b> explains the main <b>findings</b>.	El README explica los hallazgos principales.
+<b>Overall</b>, the results look good.	En general, los resultados se ven bien.
