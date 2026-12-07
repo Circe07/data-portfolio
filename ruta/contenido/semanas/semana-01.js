@@ -86,20 +86,20 @@ steps:[
 'Haz clic en <b>G1</b> y escribe <code>importe_ok</code>. Pulsa <kbd>Tab</kbd> (te mueve a la derecha).',
 'En H1 escribe <code>fecha_ok</code>, <kbd>Tab</kbd>, en I1 <code>categoria_txt</code>, <kbd>Tab</kbd>, en J1 <code>veces</code>, <kbd>Intro</kbd>.'],
 ver:'La fila 1 va de A a J. Las columnas A a F no las vuelves a tocar nunca.'})],
-[10,'Columna G · <b>importe_ok</b>: texto a número','<code>=VALOR.NUMERO(F2;",";".")</code>',H({p:[
+[10,'Columna G · <code>importe_ok</code>: texto a número','<code>=VALOR.NUMERO(F2;",";".")</code>',H({p:[
 'Haz clic en <b>G2</b> y escribe <code>=VALOR.NUMERO(F2;",";".")</code>. Intro.',
 'Copia la fórmula a toda la columna: clic en G2 y <b>doble clic en el cuadradito</b> de la esquina inferior derecha de la celda.',
 'Selecciona la columna G entera (clic en la letra G) y en '+M('Inicio › Formato de número')+' elige <b>Número</b>. Así salen 2 decimales.'],
 ver:'G2 = <b>-850,00</b> alineado a la <b>derecha</b> (ahora es un número). Selecciona G2:G388: en la barra de abajo Excel muestra la «Suma». Con duplicados incluidos todavía no es la cifra final; el ejercicio 2 te da la buena.',
 err:['<code>#¡VALOR!</code>: revisa las comillas de <code>","</code> y <code>"."</code>, y que la fórmula apunta a F2.','Sale <b>-85000</b> en vez de -850,00: has cambiado el orden de los dos últimos argumentos. Primero va la coma (decimal) y después el punto (miles).']})],
-[15,'Columna H · <b>fecha_ok</b>: texto a fecha','<code>=FECHANUMERO(B2)</code>',H({p:[
+[15,'Columna H · <code>fecha_ok</code>: texto a fecha','<code>=FECHANUMERO(B2)</code>',H({p:[
 'En <b>H2</b>: <code>=FECHANUMERO(B2)</code>. Intro. Sale un número como 46023: es la fecha guardada como «días desde 1899».',
 'Doble clic en el cuadradito de la esquina para copiarla hacia abajo.',
 'Selecciona la columna H y en '+M('Inicio › Formato de número')+' elige <b>Fecha corta</b>.',
 'Comprueba las dos clases de fecha: H2 viene de <code>2026-01-01</code> y H3 de <code>02/01/2026</code>.'],
 ver:'H2 = <b>01/01/2026</b> y H3 = <b>02/01/2026</b>, las dos alineadas a la derecha. Con <kbd>Ctrl</kbd>+<kbd>↓</kbd> llegas al final: la última fecha es de noviembre de 2026.',
 err:['<code>#¡VALOR!</code> en las fechas con barras: la configuración regional no es España.','H3 sale como <b>01/02/2026</b> (1 de febrero): Excel está en configuración de Estados Unidos y lee mes/día. Cámbiala a España (paso del lunes).','Si quieres el reto de programador, prueba la versión que no depende de la configuración: <code>=SI(ESNUMERO(HALLAR("-";B2));FECHA(IZQUIERDA(B2;4);EXTRAE(B2;6;2);DERECHA(B2;2));FECHA(DERECHA(B2;4);EXTRAE(B2;4;2);IZQUIERDA(B2;2)))</code>. Si el texto tiene guion es año-mes-día; si no, día/mes/año.']})],
-[5,'Columna I · <b>categoria_txt</b>: limpiar espacios y mayúsculas','<code>=NOMPROPIO(ESPACIOS(E2))</code>',H({p:[
+[5,'Columna I · <code>categoria_txt</code>: limpiar espacios y mayúsculas','<code>=NOMPROPIO(ESPACIOS(E2))</code>',H({p:[
 'En <b>I2</b>: <code>=NOMPROPIO(ESPACIOS(E2))</code>. Se lee de dentro hacia fuera: primero quita espacios, después arregla mayúsculas.',
 'Doble clic en el cuadradito de la esquina.',
 'Comprueba: '+M('Datos › Filtro')+' y abre la flechita de <code>categoria_txt</code>.'],
@@ -137,7 +137,7 @@ note:`<h3>Apunte: buscar y sumar con condiciones</h3>
 <li><b>Ingresos y gastos se suman por separado.</b> Si sumas todo junto, el alquiler y la nómina se anulan y no ves nada.</li></ul>`,
 steps:[
 [15,'Bloque 1 · Teoría',`Lee en {{xlookup}} solo la sintaxis y el primer ejemplo, y en {{sumifs}} la sintaxis. Nada más.`],
-[20,'Bloque 1 · Columnas K y L: <b>comercio_ok</b> y <b>categoria_ok</b>','Buscar cada comercio en la hoja Mapa.',H({p:[
+[20,'Bloque 1 · Columnas K y L: <code>comercio_ok</code> y <code>categoria_ok</code>','Buscar cada comercio en la hoja Mapa.',H({p:[
 'En la hoja Datos, escribe las cabeceras: K1 <code>comercio_ok</code>, L1 <code>categoria_ok</code>.',
 'En <b>K2</b>: <code>=BUSCARX(ESPACIOS(D2);Mapa!$A$2:$A$100;Mapa!$B$2:$B$100;"REVISAR")</code>',
 'Léela así: «busca el comercio de esta fila sin espacios, en la columna A del Mapa, y devuélveme lo que haya en la columna B de esa misma fila; si no está, escribe REVISAR». <code>Mapa!</code> quiere decir «de la hoja Mapa».',
@@ -217,7 +217,7 @@ ver:'Con <code>$C$1</code>, B1:B3 = 10, 20, 30.'})],
 [10,'Ordena Datos por fecha y añade la columna R · <b>saldo</b>','',H({p:[
 'En la hoja Datos, haz clic en A1 y pulsa <kbd>Ctrl</kbd>+<kbd>A</kbd>.',
 'Menú '+M('Datos › Ordenar personalizado')+'.',
-'Marca «Mis datos tienen encabezados». Ordenar por: <b>fecha_ok</b>, criterio <b>De más antiguo a más reciente</b>. Pulsa Aceptar.',
+'Marca «Mis datos tienen encabezados». Ordenar por: <code>fecha_ok</code>, criterio <b>De más antiguo a más reciente</b>. Pulsa Aceptar.',
 'Cabecera R1 <code>saldo</code>. En <b>R2</b>: <code>=SUMA($G$2:G2)</code>. Doble clic en el cuadradito de la esquina.',
 'Pulsa <kbd>Ctrl</kbd>+<kbd>↓</kbd> en la columna R para ir a la última fila.'],
 ver:'La primera fila es del 1 de enero (el alquiler) y R2 = <b>-850</b>. La última fila (374) da <b>1.996,02</b>, el mismo número que sumaste el martes.',
@@ -261,7 +261,7 @@ steps:[
 'Casi todo se resuelve con SUMAR.SI.CONJUNTO, CONTAR.SI.CONJUNTO o PROMEDIO.SI.CONJUNTO sobre las columnas de Datos. Mira el <a href="#columnas" data-scroll>mapa de columnas</a>.',
 'Si te atascas, abre «Pistas» dentro del ejercicio, no las soluciones.']})],
 [10,'Corrige con soluciones_reto_viernes.txt','Cada fallo se convierte en una tarjeta de Anki: la pregunta delante y la fórmula correcta detrás.'],
-[25,'Escribe <b>README.md</b> en mis-ejercicios','Usa la estructura del apunte. Tus 3 hallazgos pueden salir del reto.',H({p:[
+[25,'Escribe <code>README.md</code> en mis-ejercicios','Usa la estructura del apunte. Tus 3 hallazgos pueden salir del reto.',H({p:[
 'Crea el archivo <code>semanas/semana-01/mis-ejercicios/README.md</code> en tu editor (VS Code o el que uses).',
 'Copia este esqueleto y rellénalo:<br><code>## Gastos personales 2026: ¿en qué se va el dinero?</code><br><code>**Conclusión:** …</code><br><code>### Datos y limpieza</code> (373 movimientos únicos de 387, 14 duplicados, 26 categorías vacías, 31 fechas en otro formato…)<br><code>### 3 hallazgos</code> (qué pasa + cifra + por qué importa)<br><code>### Cómo está hecho</code> (Excel: BUSCARX, SUMAR.SI.CONJUNTO…)<br><code>### Qué haría después</code>',
 'Añade el enlace a tu libro: en Excel para la web, botón <b>Compartir</b> › <b>Copiar vínculo</b>, con la opción «Cualquier persona con el vínculo puede ver» (sin permiso de edición). Pégalo en el README.',
@@ -374,10 +374,10 @@ export default {
 </ol>
 <p><b>Archivos de la semana</b> (en tu repo, en <code>semanas/semana-01/</code>):</p>
 <div class="files">
-<div><b>datos/movimientos_2026.xlsx</b><br>el libro con el que trabajas: 387 movimientos de una cuenta ficticia, con errores a propósito, y la hoja Mapa</div>
-<div><b>datos/movimientos_2026.csv</b> y <b>mapa_comercios.csv</b><br>los mismos datos en texto plano, para ver cómo es un CSV por dentro</div>
-<div><b>anki/</b><br>dos mazos para importar en Anki</div>
-<div><b>soluciones_reto_viernes.txt</b><br>no lo abras hasta el viernes</div>
+<div><code>datos/movimientos_2026.xlsx</code><br>el libro con el que trabajas: 387 movimientos de una cuenta ficticia, con errores a propósito, y la hoja Mapa</div>
+<div><code>datos/movimientos_2026.csv</code> y <code>mapa_comercios.csv</code><br>los mismos datos en texto plano, para ver cómo es un CSV por dentro</div>
+<div><code>anki/</code><br>dos mazos para importar en Anki</div>
+<div><code>soluciones_reto_viernes.txt</code><br>no lo abras hasta el viernes</div>
 </div>
 <p style="margin-top:12px"><b>Tres reglas para esta semana.</b> Nunca toques las columnas originales (A a F): trabaja en columnas nuevas a la derecha. Primero lo intentas tú y solo después preguntas a la IA. Si te atascas más de 10 minutos, abre «Si algo falla» y luego el resultado esperado, entiende el porqué y sigue.</p>
 <p><b>Si ya empezaste esta semana en Google Sheets:</b> empieza de nuevo aquí en Excel desde el lunes. Irás más rápido porque ya conoces los datos.</p>

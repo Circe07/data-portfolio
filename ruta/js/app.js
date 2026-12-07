@@ -39,7 +39,12 @@ function alRedimensionar(box, draw) { const ro = new ResizeObserver(draw); ro.ob
 function cargar() {
   let p = {};
   try { p = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { p = {}; }
-  return { inicio: p.inicio || RUTA.INICIO_POR_DEFECTO, pasos: p.pasos || {}, semanas: p.semanas || {}, tema: p.tema || 'auto' };
+  return normalizar(p);
+}
+/** Estado completo con valores por defecto (también para importar). actividad: {fecha: nº de pasos}, logros: {id: fecha}. */
+function normalizar(p, base = {}) {
+  return { inicio: p.inicio || base.inicio || RUTA.INICIO_POR_DEFECTO, pasos: p.pasos || {}, semanas: p.semanas || {}, tema: p.tema || base.tema || 'auto',
+    actividad: p.actividad || {}, logros: p.logros || {}, mejorRacha: p.mejorRacha || 0 };
 }
 let P = cargar();
 const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { toast('No se ha podido guardar el progreso en este navegador'); } };
@@ -48,7 +53,8 @@ const lunesDe = i => addDays(inicio(), 7 * i); // i: índice 0
 const hoy = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 /** Índice (0..) de la semana en curso. Negativo si aún no ha empezado. */
 const idxActual = () => Math.floor((hoy() - inicio()) / 864e5 / 7);
-const rango = i => fmt(lunesDe(i)) + ' – ' + fmt(addDays(lunesDe(i), 6));
+/** «7–13 dic» o, si cambia de mes, «28 dic – 3 ene». */
+const rango = i => { const a = lunesDe(i), b = addDays(a, 6); return a.getMonth() === b.getMonth() ? a.getDate() + '–' + fmt(b) : fmt(a) + ' – ' + fmt(b); };
 
 /* ---------------- contenido detallado ---------------- */
 const cache = {};
@@ -84,6 +90,83 @@ function siguientePaso(sem) {
 }
 const pie = () => '<footer class="app-foot"><p>Ruta creada por Alejandro mientras la recorre, para que sirva de guía a quien venga detrás. Tu progreso se guarda solo en este navegador: puedes exportarlo o pasarlo al móvil en <a href="#/ajustes">Ajustes</a>.</p></footer>';
 
+/* ---------------- rachas y logros ---------------- */
+/** Apunta que hoy has avanzado (se llama al marcar un paso). */
+function registrarActividad() {
+  const k = toISO(hoy()); P.actividad[k] = (P.actividad[k] || 0) + 1;
+  P.mejorRacha = Math.max(P.mejorRacha || 0, racha());
+}
+/** Días seguidos con al menos un paso marcado. El domingo es descanso: no suma, pero tampoco rompe la racha.
+    Si hoy aún no has marcado nada, la racha sigue viva desde ayer. */
+function racha() {
+  let d = hoy(), n = 0;
+  if (!P.actividad[toISO(d)]) d = addDays(d, -1);
+  for (let i = 0; i < 400; i++, d = addDays(d, -1)) {
+    if (P.actividad[toISO(d)]) n++;
+    else if (d.getDay() !== 0) break;
+  }
+  return n;
+}
+const semanasHechas = () => { let n = 0; for (let i = 1; i <= N; i++) if (pctSemana(i) >= 1) n++; return n; };
+const diasCompletos = () => Object.values(cache).reduce((t, sem) => t + sem.dias.filter(d => (d.steps.length || d.mob.length) && pctDia(sem, d.id) >= 1).length, 0);
+/** Lista de logros. ok() dice si ya está conseguido con el progreso actual. */
+function listaLogros() {
+  const L = [
+    { id: 'paso1', ico: '👣', t: 'Primer paso', d: 'Marca tu primer paso', ok: () => Object.keys(P.pasos).length > 0 },
+    { id: 'dia1', ico: '✅', t: 'Primer día', d: 'Completa un día entero', ok: () => diasCompletos() >= 1 },
+    { id: 'racha3', ico: '🔥', t: 'Racha de 3', d: '3 días seguidos', ok: () => P.mejorRacha >= 3 },
+    { id: 'racha7', ico: '🔥', t: 'Racha de 7', d: '7 días seguidos', ok: () => P.mejorRacha >= 7 },
+    { id: 'racha14', ico: '🏅', t: 'Racha de 14', d: '14 días seguidos', ok: () => P.mejorRacha >= 14 },
+    { id: 'racha30', ico: '🏆', t: 'Racha de 30', d: '30 días seguidos', ok: () => P.mejorRacha >= 30 },
+    { id: 'sem1', ico: '📗', t: 'Primera semana', d: 'Termina una semana', ok: () => semanasHechas() >= 1 },
+    { id: 'sem5', ico: '📘', t: '5 semanas', d: 'Termina 5 semanas', ok: () => semanasHechas() >= 5 },
+    { id: 'sem10', ico: '🎯', t: 'Mitad de la ruta', d: 'Termina 10 semanas', ok: () => semanasHechas() >= 10 },
+    { id: 'sem20', ico: '🎓', t: 'Ruta completa', d: 'Termina las 20 semanas', ok: () => semanasHechas() >= 20 },
+  ];
+  let k = 0;
+  RUTA.SEMANAS.forEach((w, i) => { if (w.h) { k++; const n = i + 1; L.push({ id: 'hito' + n, ico: '⭐', t: hitoCorto(w.h), d: 'Hito ' + k + ' · semana ' + n, ok: () => pctSemana(n) >= 1 }); } });
+  return L;
+}
+/** Tras marcar un paso: celebra los días terminados y los logros nuevos (una sola vez cada uno). */
+function premiar() {
+  const nuevos = [];
+  Object.values(cache).forEach(sem => sem.dias.forEach(d => {
+    const id = 'dia:' + sem.num + ':' + d.id;
+    if ((d.steps.length || d.mob.length) && !P.logros[id] && pctDia(sem, d.id) >= 1) nuevos.push({ id, dia: true, ico: '✅', t: d.n + ' completado', d: 'Hito del día: ' + d.hito });
+  }));
+  listaLogros().forEach(l => { if (!P.logros[l.id] && l.ok()) nuevos.push(l); });
+  if (!nuevos.length) return;
+  nuevos.forEach(l => { P.logros[l.id] = toISO(hoy()); });
+  guardar();
+  celebrar(nuevos);
+}
+function confeti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('div'); c.className = 'confeti'; c.setAttribute('aria-hidden', 'true');
+  const col = ['#00a05a', '#0a5cff', '#ffb400', '#e6261f', '#7c4dff'];
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('i');
+    s.style.cssText = 'left:' + Math.random() * 100 + '%;background:' + col[i % col.length] + ';animation-delay:' + (Math.random() * .4).toFixed(2) + 's;animation-duration:' + (1.4 + Math.random() * 1.2).toFixed(2) + 's;transform:rotate(' + Math.round(Math.random() * 360) + 'deg)';
+    c.appendChild(s);
+  }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3200);
+}
+/** Días terminados → confeti y aviso corto. Logros → confeti y tarjeta con el premio. */
+function celebrar(nuevos) {
+  confeti();
+  const logros = nuevos.filter(l => !l.dia);
+  if (!logros.length) { toast(nuevos.map(l => l.ico + ' ' + l.t).join(' · ') + ' · 🔥 ' + racha()); return; }
+  const m = document.createElement('div'); m.className = 'premio'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Logro conseguido');
+  m.innerHTML = '<div class="caja"><div class="ico">' + logros[0].ico + '</div><p class="k">Logro conseguido</p><h2>' + esc(logros[0].t) + '</h2><p>' + esc(logros[0].d) + '</p>' +
+    (nuevos.length > 1 ? '<ul>' + nuevos.slice(logros[0] === nuevos[0] ? 1 : 0).filter(l => l !== logros[0]).map(l => '<li>' + l.ico + ' ' + esc(l.t) + '</li>').join('') + '</ul>' : '') +
+    '<p class="rk">🔥 Racha: ' + racha() + (racha() === 1 ? ' día' : ' días') + '</p><button class="btn" type="button">¡A por el siguiente!</button></div>';
+  const cerrar = () => { m.remove(); document.removeEventListener('keydown', esc_); };
+  const esc_ = e => { if (e.key === 'Escape') cerrar(); };
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('button')) cerrar(); });
+  document.addEventListener('keydown', esc_);
+  document.body.appendChild(m); m.querySelector('button').focus();
+}
+
 /* =====================================================================
    PORTADA · corta: progreso, siguiente paso, plano y semanas en tarjetas
    ===================================================================== */
@@ -112,10 +195,15 @@ async function paginaInicio() {
           '<span class="tags">' + (i === cur ? '<em class="cur">Esta semana</em>' : '') + (p >= 1 ? '<em class="ok">Hecha ✓</em>' : det ? '<em class="full">Cuaderno</em>' : '<em>Esquema</em>') + (w.h ? '<em class="hit">' + esc(hitoCorto(w.h)) + '</em>' : '') + '</span></a>'; }).join('') + '</div></details>';
   }).join('');
 
+  const rc = racha(), LG = listaLogros(), hechosL = LG.filter(l => l.ok()).length;
+  const chips = '<div class="chips"><span class="chip racha' + (rc ? '' : ' cero') + '">🔥 ' + (rc ? rc + (rc === 1 ? ' día seguido' : ' días seguidos') : 'Empieza hoy tu racha') + '</span><a class="chip" href="#logros">🏅 ' + hechosL + ' de ' + LG.length + ' logros</a></div>';
+  const logrosHTML = '<section class="logros" id="logros"><h2>Logros</h2><p class="mute">Tu mejor racha: ' + (P.mejorRacha || 0) + (P.mejorRacha === 1 ? ' día' : ' días') + '. El domingo es descanso: no rompe la racha.</p><div class="lgrid">' +
+    LG.map(l => { const ok = l.ok(); return '<div class="lg' + (ok ? ' ok' : '') + '" title="' + esc(l.d) + '"><span class="ico">' + (ok ? l.ico : '🔒') + '</span><b>' + esc(l.t) + '</b><small>' + esc(l.d) + '</small></div>'; }).join('') + '</div></section>';
   app.innerHTML = `<div class="pg-plan inicio">
 <header class="band top"><div class="wrap">
   <p class="kicker">${esc(estado)}</p>
   <h1>Tu ruta a analista de datos</h1>
+  ${chips}
   <div class="hero-next"><div class="big">${Math.round(pctRuta() * 100)}%<small>de la ruta</small></div><div class="nx">${nx}</div>
   <div class="btns"><a class="btn" href="#/hoy">Ir a lo de hoy</a><a class="btn ghost" href="#/semana/${curN}">Semana ${curN}</a></div></div>
   ${dias}
@@ -125,6 +213,7 @@ async function paginaInicio() {
 <section class="band alt"><div class="wrap">
   <h2>Semana a semana</h2>
   ${fasesHTML}
+  ${logrosHTML}
   <a class="guia-link" href="#/guia"><b>Guía de la ruta</b><span>Semana tipo, proyectos, sector y salarios, stack, inglés, móvil, CV y recursos</span></a>
 </div></section></div>` + pie();
 
@@ -202,7 +291,8 @@ function enlazarCasillas(raiz, despues) {
     const t = e.target; if (!t.dataset || !t.dataset.id) return;
     if (t.checked) P.pasos[t.dataset.id] = 1; else delete P.pasos[t.dataset.id];
     const li = document.getElementById('li-' + t.dataset.id); if (li) li.classList.toggle('ok', t.checked);
-    guardar(); despues(t.dataset.id, t.checked);
+    if (t.checked) registrarActividad();
+    guardar(); despues(t.dataset.id, t.checked); premiar();
   });
 }
 /** Día que conviene abrir: hoy si la semana está en curso; si no, el primero sin terminar. */
@@ -328,7 +418,7 @@ async function paginaDia(n, diaId) {
     document.getElementById('fin-dia').innerHTML = fin ? '<div class="celebrate">Día completado. ' + (next ? 'Siguiente: ' + esc(next.n) + ', «' + esc(next.hito) + '».' : 'Semana terminada.') + '</div>' : '';
     document.getElementById('tabs').innerHTML = tabs();
     if (tot) {
-      document.getElementById('bh-t').textContent = dn + ' de ' + tot + ' min';
+      const rc = racha(); document.getElementById('bh-t').textContent = dn + ' de ' + tot + ' min' + (rc ? ' · 🔥 ' + rc : '');
       document.querySelector('#barra .pbar s').style.width = Math.round(dn / tot * 100) + '%';
       const b = document.getElementById('hecho'); b.textContent = fin ? (next ? 'Ir a ' + next.n.toLowerCase() + ' →' : 'Ver la semana →') : 'Hecho, siguiente';
     }
@@ -338,7 +428,7 @@ async function paginaDia(n, diaId) {
   if (tot) document.getElementById('hecho').addEventListener('click', () => {
     const a = actual();
     if (!a) { location.hash = next ? sig : '#/semana/' + n + '#archivos'; return; }
-    P.pasos[a.id] = 1; guardar();
+    P.pasos[a.id] = 1; registrarActividad(); guardar(); setTimeout(premiar, 50);
     const inp = app.querySelector('input[data-id="' + a.id + '"]'); if (inp) inp.checked = true;
     document.getElementById('li-' + a.id).classList.add('ok');
     actualizar(); marcarActual(true);
@@ -402,13 +492,13 @@ function paginaAjustes() {
     try {
       const d = JSON.parse(await f.text());
       if (d.app !== 'ruta-analista') throw new Error('formato');
-      P = { inicio: d.inicio || P.inicio, pasos: d.pasos || {}, semanas: d.semanas || {}, tema: d.tema || P.tema };
+      P = normalizar(d, P);
       guardar(); toast('Progreso importado'); paginaAjustes();
     } catch (err) { toast('Ese archivo no es un progreso exportado de esta web'); }
   });
   document.getElementById('borrar').addEventListener('click', () => {
     if (!confirmar('¿Borrar todo tu progreso de la ruta? No se puede deshacer (exporta antes si quieres una copia).')) return;
-    P = { inicio: P.inicio, pasos: {}, semanas: {}, tema: P.tema }; guardar(); toast('Progreso borrado');
+    P = normalizar({ inicio: P.inicio, tema: P.tema }); guardar(); toast('Progreso borrado');
   });
 }
 
@@ -429,13 +519,14 @@ async function render() {
   let h = location.hash.replace(/^#\/?/, '');
   const hi = h.indexOf('#'); if (hi >= 0) { pendiente = h.slice(hi + 1); h = h.slice(0, hi); }
   const [r, a, b] = h.split('/');
-  const seccion = r || 'inicio';
+  const seccion = !r ? 'inicio' : r === 'semana' && b ? 'hoy' : r;
   document.querySelectorAll('[data-nav]').forEach(x => { if (x.dataset.nav === seccion) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   observadores.forEach(o => o.disconnect()); observadores = [];
   try {
     if (!r) await paginaInicio();
     else if (r === 'hoy') return irAHoy();
     else if (r === 'semana' && b) await paginaDia(+a, b);
+    else if (r === 'semana' && !a) return location.replace('#/semana/' + Math.max(1, Math.min(N, idxActual() + 1)));
     else if (r === 'semana') await paginaSemana(+a);
     else if (r === 'guia') paginaGuia(a);
     else if (r === 'recursos') return location.replace('#/guia/recursos');

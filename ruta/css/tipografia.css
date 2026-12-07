@@ -1,0 +1,48 @@
+/* Sistema tipográfico único para toda la web (se carga el último).
+   Pesos: 400 texto · 600 énfasis, etiquetas y botones · 700 títulos de bloque · 800 solo h1 y cifras grandes.
+   Tamaños: 13 etiquetas · 14 secundario · 16 texto · 18 entradilla y h3 · 22–28 h2 · 30–44 h1. */
+body{font-size:16px;line-height:1.6;font-weight:400}
+b,strong{font-weight:600}
+.pg-plan h1,.pg-cuaderno h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.pg-plan h2,.pg-cuaderno h2{font-size:clamp(22px,2.6vw,28px);line-height:1.18;font-weight:700;letter-spacing:-.01em}
+.pg-plan h3,.pg-cuaderno h3{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:0}
+.pg-plan b,.pg-cuaderno b,.pg-plan strong,.pg-cuaderno strong{font-weight:600}
+.pg-plan p,.pg-cuaderno p,.pg-plan li,.pg-cuaderno li{line-height:1.6}
+.pg-plan .lead,.pg-cuaderno .goal{font-size:18px;line-height:1.5}
+
+/* cifras grandes: el único sitio con 800 además del h1 */
+.pg-cuaderno .pct b,.pg-plan .hero-next .big,.pg-plan .figs b{font-weight:800}
+.pg-plan .figs b{font-size:clamp(22px,2.6vw,28px)}
+
+/* etiquetas pequeñas en mayúsculas: mismo estilo en toda la web */
+.pg-plan.inicio .kicker,.pg-cuaderno .how b.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pg-cuaderno .how b.lbl{margin-bottom:2px}
+
+/* enlaces, desplegables y botones: énfasis medio, no negrita */
+.pg-cuaderno summary,.pg-plan summary{font-weight:600}
+.pg-cuaderno .next a,.pg-plan .hero-next .nx a,.pg-cuaderno .focus{font-weight:600}
+.pg-cuaderno .next b,.pg-plan .hero-next .nx b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.btn{font-weight:600}
+.pg-cuaderno .menu{font-weight:600}
+.pg-cuaderno kbd{font-weight:600}
+.pg-cuaderno code,.pg-plan code{font-size:.9em}
+
+/* pasos: los minutos en segundo plano, el texto del paso manda */
+.pg-cuaderno .steps .m{font-weight:600;color:var(--mute);font-size:14px;padding-top:1px}
+.pg-cuaderno .steps .t{font-weight:400}
+.pg-cuaderno .steps .sub{font-size:14px}
+
+/* chapas e hitos más finas */
+.pg-plan .hito,.pg-cuaderno .hito{font-weight:600;border-width:2px;font-size:13px;padding:2px 10px}
+.pg-plan a.wkc em{font-weight:600}
+.pg-plan a.wkc .t{font-weight:600}
+.pg-plan details.fase>summary{font-weight:700;font-size:17px}
+.pg-plan td.d{font-weight:600}
+.pg-plan .wk .when b{font-weight:700}
+.pg-cuaderno .check,.pg-cuaderno .celebrate{font-weight:600}
+.pg-cuaderno details.blq>summary h2{font-size:20px;font-weight:700}
+.pg-cuaderno details.dia .dn b{font-size:17px;font-weight:700}
+.pg-cuaderno details.dia .dp,.pg-plan .semdias a.ok span{font-weight:700}
+.pg-cuaderno .note h3{font-size:17px}
+.pg-cuaderno .ex h3{font-size:17px}
+.brand{font-weight:700}
