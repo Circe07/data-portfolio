@@ -16,7 +16,8 @@ bbva:['BBVA: informe enero-diciembre 2025 (PDF)','https://accionistaseinversores
 caixa:['CaixaBank: nota de prensa de resultados 2025 (PDF)','https://www.caixabank.com/StaticFiles/pdfs/260130_OIR_Nota_prensa_2025_es.pdf'],
 pg:['PostgreSQL: descargas para Windows','https://www.postgresql.org/download/windows/'],
 dbeaver:['DBeaver Community: descarga','https://dbeaver.io/download/'],
-bbc:['BBC 6 Minute English','https://www.bbc.co.uk/learningenglish/english/features/6-minute-english']};
+bbc:['BBC 6 Minute English','https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'],
+saylor:['Saylor Academy: PRDV006 Spreadsheets II (examen final gratis)','https://learn.saylor.org/course/PRDV006']};
 const a = enlazador(R);
 
 const DAYS=[
@@ -262,7 +263,23 @@ mob:['Anki: los dos mazos','Celebra el hito 1: cuéntaselo a alguien']},
 
 {id:'dom',n:'Domingo',d:'20 dic',h:'Libre',hito:'Descanso',
 goal:'Descansar. La semana que viene es más suave, pero empieza algo nuevo.',
-note:'',steps:[],ex:[],mob:['Opcional: Anki 5 minutos, solo si te apetece']}];
+note:`<h3>Opcional: tu primer certificado</h3>
+<ul><li><b>Saylor Academy PRDV006 Spreadsheets II</b> evalúa justo lo de las semanas 1 y 2: funciones lógicas, de búsqueda, estadísticas y financieras, referencias absolutas y libros con varias hojas.</li>
+<li><b>Es gratis</b> y no obliga a hacer el curso: puedes ir directo al examen final. Se aprueba con un 70 % y, si no sale, se repite a los 7 días.</li>
+<li><b>Está en inglés</b> y es para cualquier hoja de cálculo. No hay ningún certificado oficial de Excel gratis (el de Microsoft cuesta unos 104 $), así que este es el que vale la pena.</li>
+<li>Si hoy prefieres descansar, hazlo cualquier día de la semana 3 o 4. No corre prisa.</li></ul>`,
+steps:[
+[60,'Opcional: examen Saylor PRDV006 Spreadsheets II','Solo si te apetece. Si no, descansa.',H({p:[
+'Ve a '+a('saylor')+' y crea una cuenta gratis en Saylor Academy (botón «Log in» › crear cuenta).',
+'Pulsa «Enroll me» para apuntarte al curso.',
+'Antes de empezar, hojea el temario de las unidades (5 minutos) para ver qué preguntan. La mayoría ya lo has hecho estas dos semanas.',
+'Abre el apartado del examen final (Final Exam). El examen va supervisado por webcam: sigue las instrucciones de la página para activar la supervisión antes de empezar.',
+'Ten a mano una hoja de Excel en blanco para probar fórmulas si una pregunta te hace dudar.',
+'Al terminar, descarga el certificado o la insignia y guárdalo en tu repo, en <code>certificaciones/</code>. Sirve para la sección «Certificaciones» del CV (semana 13).'],
+ver:'Una nota de 70 % o más y el certificado descargable en tu perfil de Saylor.',
+err:['Si no llegas al 70 %, apunta los temas que fallaste y repítelo pasados 7 días.','Si la webcam no funciona en el navegador, prueba con Chrome o Edge y da permiso a la cámara.'],
+xl:'las preguntas usan los nombres en inglés: BUSCARV es VLOOKUP, SUMAR.SI es SUMIF y SI es IF. Tienes la chuleta ES/EN al final de esta semana.'})]],
+ex:[],mob:['Opcional: Anki 5 minutos, solo si te apetece']}];
 
 const COLS=[
 ['Datos A–D','banco · ejercicio · concepto · importe_meur','vienen del CSV, no se tocan','Mié'],
