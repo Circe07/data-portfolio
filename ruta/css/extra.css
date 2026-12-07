@@ -1,0 +1,61 @@
+/* Añadidos de la web sobre los diseños originales del plan y del cuaderno. */
+
+/* portada: progreso y siguiente paso bajo el plano */
+.pg-plan .hero-next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;margin-top:12px}
+.pg-plan .hero-next .big{font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1;color:var(--g);font-variant-numeric:tabular-nums}
+.pg-plan .hero-next .big small{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+.pg-plan .hero-next .nx{padding:12px 16px;border-left:6px solid var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);border-radius:0 8px 8px 0}
+.pg-plan .hero-next .nx b{display:block;font-size:14px}
+.pg-plan .hero-next .nx a{font-weight:700}
+.pg-plan .hero-next .btns{grid-column:1/-1;margin-top:4px}
+@media(max-width:600px){.pg-plan .hero-next{grid-template-columns:1fr}}
+
+/* portada: semanas como enlaces */
+.pg-plan .wk .ttl a{color:inherit;text-decoration:none}
+.pg-plan .wk .ttl a:hover{text-decoration:underline}
+.pg-plan .wk .when a{color:inherit;text-decoration:none}
+.pg-plan .wk .open{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
+.pg-plan .wk .open .pbar{flex:1 1 140px;max-width:260px}
+.pg-plan .wk .open .pct{font-weight:800;font-variant-numeric:tabular-nums;color:var(--c)}
+.pg-plan .tag.full{background:color-mix(in srgb,var(--c) 16%,transparent);border-color:transparent}
+.pg-plan .tag.cur{background:var(--a);border-color:var(--a);color:#111}
+.pg-plan svg a{cursor:pointer}
+.pg-plan svg a:hover circle{stroke-width:6}
+.pg-plan .day h3 a{color:inherit}
+
+/* cuaderno: migas, pager y semana sin cuaderno */
+.pg-cuaderno .crumbs{margin-bottom:12px}
+.pg-cuaderno .notice{border:2px dashed var(--rule);border-radius:10px;padding:14px 16px;margin:16px 0 0;background:var(--bg)}
+.pg-cuaderno .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:12px}
+.pg-cuaderno .plan>div{border:1px solid var(--rule);border-top:6px solid var(--g);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.pg-cuaderno .plan h3{margin-top:0}
+.pg-cuaderno .plan ul{padding-left:18px;margin:6px 0}
+.pg-cuaderno .plan li{margin:4px 0}
+.pg-cuaderno .check{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:16px;cursor:pointer;min-height:44px}
+.pg-cuaderno .check input{width:22px;height:22px;accent-color:var(--g)}
+.pg-cuaderno .focus{font-size:14px;font-weight:700;white-space:nowrap}
+.pg-cuaderno .celebrate{border-radius:10px;padding:14px 16px;background:var(--gs);font-weight:700;margin-top:16px}
+.pg-cuaderno .files a{color:var(--ink);text-decoration:none}
+.pg-cuaderno .files a b{color:var(--b);text-decoration:underline}
+
+/* día en modo foco: pestañas de días */
+.pg-cuaderno .daytabs{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,12px)}
+.pg-cuaderno .daytabs a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:8px;font-weight:600;font-size:15px;text-align:center;min-width:56px}
+.pg-cuaderno .daytabs a small{display:block;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pg-cuaderno .daytabs a[aria-current=page]{background:var(--g);color:#fff}
+.pg-cuaderno .daytabs a[aria-current=page] small{color:#fff}
+.pg-cuaderno .daytabs a.done small{color:var(--g)}
+.pg-cuaderno .daytabs a.all{margin-left:auto;color:var(--b)}
+
+/* tablet: más aire en los cuadernos y semanas de la portada en dos columnas de texto */
+@media(min-width:700px) and (max-width:1024px){
+  .pg-plan .wk{grid-template-columns:110px minmax(0,1fr)}
+  .pg-cuaderno .steps label{grid-template-columns:28px 64px minmax(0,1fr)}
+}
+
+/* los botones conservan su color aunque los diseños originales pinten todos los enlaces de azul */
+.pg-plan a.btn,.pg-cuaderno a.btn{color:var(--bg)}
+.pg-plan a.btn.ghost,.pg-cuaderno a.btn.ghost{color:var(--ink)}
+
+/* móvil: la línea de 7 días se sustituye por las barras de cada día (ya muestran lo mismo) */
+@media(max-width:600px){.pg-cuaderno header .map{display:none}}

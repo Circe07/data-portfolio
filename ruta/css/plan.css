@@ -1,0 +1,81 @@
+/* Diseño del plan general (portada, recursos, ajustes). Copiado del plan original y limitado a .pg-plan. */
+.pg-plan{
+  .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+  .wrap{max-width:1240px;margin:0 auto}
+  h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-wrap:balance}
+  h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+  h3{font-size:18px;margin:0 0 4px}
+  p{margin:0 0 12px;max-width:70ch}
+  .lead{font-size:18px;max-width:62ch}
+  .top{border-top:10px solid var(--k)}
+  .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:20px 0 8px}
+  .figs div{border-left:4px solid var(--k);padding:2px 0 2px 12px}
+  .figs b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;white-space:nowrap}
+  .figs span{color:var(--mute);font-size:14px}
+  .map{overflow-x:auto;margin-top:16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .fig{position:relative;height:250px;min-width:880px}
+  .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+  svg text{font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:14px}
+  .legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .now{margin-top:16px;padding:12px 16px;background:var(--soft);border-radius:8px;font-weight:600}
+  nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+  nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
+  nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+  @media(max-width:900px){nav.scroll{position:static}}
+  .alt{background:var(--soft)}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-size:14px;color:var(--mute);font-weight:600}
+  td.d{font-weight:800;white-space:nowrap}
+  .phase{margin-top:28px}
+  .phase h3{display:flex;align-items:center;gap:10px;font-size:20px}
+  .phase h3 i{width:28px;height:8px;border-radius:4px;flex:none}
+  .wk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .wk .when b{display:block;font-size:28px;font-weight:800;line-height:1}
+  .wk .when span{font-size:14px;color:var(--mute);white-space:nowrap}
+  .wk.cur{background:color-mix(in srgb,var(--a) 14%,transparent);border-radius:8px;padding-inline:8px}
+  .wk ul{margin:6px 0 0;padding-left:20px}
+  .wk li{margin:2px 0}
+  .wk li.en::marker{color:var(--b)}
+  .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--rule);margin-right:6px}
+  .hito{display:inline-block;margin-top:8px;font-weight:800;padding:4px 10px;border:3px solid var(--k);border-radius:999px;font-size:14px}
+  .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;cursor:pointer;min-height:44px}
+  .chk input{width:22px;height:22px;accent-color:var(--g)}
+  .wk.done .ttl{text-decoration:line-through;text-decoration-thickness:2px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+  .card{border:1px solid var(--rule);border-radius:10px;padding:16px;background:var(--bg);border-top:8px solid var(--c)}
+  .card p{font-size:15px}
+  .card small{color:var(--mute);font-size:14px}
+  .rows{margin-top:16px}
+  .row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+  .track{position:relative;height:18px;background:var(--soft);border-radius:4px}
+  .bar{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--mute)}
+  .bar.hi{background:var(--g)}
+  .goal{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--r)}
+  .row .v{text-align:right;font-weight:600;white-space:nowrap}
+  .scale{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 92px;gap:12px;font-size:13px;color:var(--mute)}
+  .scale div{display:flex;justify-content:space-between}
+  @media(max-width:600px){.row,.scale{grid-template-columns:minmax(0,1fr) 72px}.row .track,.scale div{grid-column:1/-1;grid-row:2}.scale>span{display:none}.wk{grid-template-columns:64px minmax(0,1fr);gap:10px}.wk .when b{font-size:22px}table{font-size:14px}th,td{padding:8px 4px}}
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+  .day{border:1px solid var(--rule);border-radius:10px;padding:16px;background:var(--bg);border-top:8px solid var(--g)}
+  .day.wed{border-top-color:var(--k)}
+  .day.off{border-top-color:var(--rule)}
+  .day h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .day h3 span{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
+  .blk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--rule);font-size:15px}
+  .blk:last-of-type{border-bottom:0}
+  .blk b.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .res{margin-top:8px;font-size:14px;line-height:1.6}
+  .res a{overflow-wrap:anywhere}
+  .day .mob{margin-top:10px;padding:8px 10px;background:var(--soft);border-radius:6px;font-size:14px}
+  .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+  .files div{border-left:4px solid var(--g);padding:4px 0 4px 12px;font-size:15px}
+  .files code{font-weight:600}
+  ul.k{padding-left:20px}
+  ul.k li{margin:6px 0}
+  .src{font-size:14px;color:var(--mute)}
+  .src a{color:inherit}
+  a{color:var(--b)}
+}
