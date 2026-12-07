@@ -19,10 +19,14 @@ python -m http.server 8000
 ```
 ruta/
   index.html               esqueleto de la página
-  css/estilos.css          estilos (claro/oscuro, móvil primero)
+  css/base.css             colores, tipografía y barra de la app
+  css/plan.css             diseño del plan general (portada, recursos, ajustes)
+  css/cuaderno.css         diseño del cuaderno semanal (semana y día)
+  css/extra.css            añadidos de la web y ajustes para móvil y tablet
   js/app.js                router por hash, páginas y progreso (localStorage)
   contenido/
     ruta.js                calendario: líneas, 22 semanas, proyectos, recursos
+    portada.js             texto de la portada (plan general) y resumen de la semana 1
     helpers.js             H() para los desplegables «Cómo hacerlo», M() para menús
     semanas/semana-01.js   cuaderno día a día de la semana 1
   datos/semana-01/         CSV, mazos de Anki y soluciones de la semana 1
