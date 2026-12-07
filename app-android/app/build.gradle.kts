@@ -7,12 +7,13 @@ plugins {
 // nuevo se instale encima del anterior sin desinstalar (y sin perder el progreso).
 val codigoVersion = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
 
-// Firma: si hay secretos en GitHub (ANDROID_KEYSTORE_*), se usan; si no, la clave del repo.
-// Importante: firmar SIEMPRE con la misma clave, o Android no deja actualizar la app.
-val ficheroClave = System.getenv("ANDROID_KEYSTORE_PATH") ?: "${rootDir}/firma/ruta-datos.jks"
-val claveAlmacen = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: "rutadatos"
-val aliasClave = System.getenv("ANDROID_KEY_ALIAS") ?: "ruta"
-val claveAlias = System.getenv("ANDROID_KEY_PASSWORD") ?: "rutadatos"
+// Firma del APK de release: la clave vive en los secretos de GitHub (nunca en el repo).
+// GitHub Actions la escribe en un archivo temporal y pasa su ruta y contraseñas por variables
+// de entorno. Importante: firmar SIEMPRE con la misma clave, o Android no deja actualizar la app.
+val ficheroClave: String? = System.getenv("ANDROID_KEYSTORE_PATH")
+val claveAlmacen: String? = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+val aliasClave: String = System.getenv("ANDROID_KEY_ALIAS") ?: "ruta"
+val claveAlias: String? = System.getenv("ANDROID_KEY_PASSWORD") ?: claveAlmacen
 
 android {
     namespace = "es.circe07.rutadatos"
@@ -27,11 +28,13 @@ android {
     }
 
     signingConfigs {
-        create("ruta") {
-            storeFile = file(ficheroClave)
-            storePassword = claveAlmacen
-            keyAlias = aliasClave
-            keyPassword = claveAlias
+        if (ficheroClave != null) {
+            create("ruta") {
+                storeFile = file(ficheroClave)
+                storePassword = claveAlmacen
+                keyAlias = aliasClave
+                keyPassword = claveAlias
+            }
         }
     }
 
@@ -40,10 +43,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("ruta")
-        }
-        debug {
-            signingConfig = signingConfigs.getByName("ruta")
+            // Sin clave (por ejemplo, compilando en local) sale un APK de release sin firmar.
+            signingConfig = signingConfigs.findByName("ruta")
         }
     }
 

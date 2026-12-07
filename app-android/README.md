@@ -32,6 +32,15 @@ Para pasarlo del navegador a la app (o al revés): *Ajustes › Exportar* en uno
 GitHub Actions (`.github/workflows/app-android.yml`) compila el APK en cada PR (artefacto descargable)
 y publica una Release al llegar a `main`. En local: abrir `app-android/` con Android Studio, o `./gradlew assembleRelease`.
 
-**Firma**: el APK se firma siempre con `firma/ruta-datos.jks` (o con los secretos `ANDROID_KEYSTORE_*` si se configuran),
-porque Android solo deja actualizar una app firmada con la misma clave. No cambies la clave o habrá que desinstalar
-(y se perdería el progreso guardado en la app).
+**Firma**: el APK se firma con una clave que vive solo en los secretos del repo
+(*Settings › Secrets and variables › Actions*), nunca en el código:
+
+| Secreto | Qué es |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | El archivo `.jks` en base64 |
+| `ANDROID_KEYSTORE_PASSWORD` | Contraseña del almacén |
+| `ANDROID_KEY_ALIAS` | Alias de la clave (`ruta`) |
+| `ANDROID_KEY_PASSWORD` | Contraseña de la clave (la misma que la del almacén) |
+
+Guarda una copia de esos valores en un gestor de contraseñas: Android solo deja actualizar una app firmada
+con la misma clave. Si se pierde, habría que desinstalar (y se perdería el progreso guardado en la app).
