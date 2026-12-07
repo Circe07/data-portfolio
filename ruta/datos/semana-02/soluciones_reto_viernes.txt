@@ -1,0 +1,19 @@
+Soluciones del reto del viernes (semana 2). No las mires hasta terminar.
+
+Proyecto 1 (bancos, millones de euros):
+1. Mejor eficiencia en 2025: BBVA, 38,8 % (CaixaBank 39,4 %, Santander 42,1 %)
+2. Beneficio de los tres bancos en 2025: 30.503 M€ (14.101 + 10.511 + 5.891)
+3. Más crecimiento del beneficio 2023-2025: BBVA, +31,1 % (Santander +27,3 %, CaixaBank +22,3 %)
+4. Bajó el margen de intereses en 2025: Santander (-3,3 %) y CaixaBank (-3,9 %). BBVA subió (+4,0 %)
+5. Provisiones / margen bruto de Santander en 2025: 21,2 % (12.411 / 58.670)
+
+Semana 1 (movimientos):
+6. Mes con menos gasto en Supermercado: julio, 280,49 €
+7. Comercio con más movimientos de gasto sin contar el alquiler: Mercadona, 54
+8. Trimestre con más gasto en Compras: el 3.º (julio a septiembre), 721,42 €
+
+Para comprobar tu libro P1:
+- Ratios 2025 · Santander: eficiencia 42,1 %, peso intereses 72,2 %, provisiones/ingresos 21,2 %, margen neto 24,0 %
+- Ratios 2025 · BBVA: 38,8 % · 71,2 % · 16,4 % · 28,5 %
+- Ratios 2025 · CaixaBank: 39,4 % · 65,6 % · 5,6 % · 36,2 %
+- Beneficio total de los 3 bancos: 2023 = 23.911 · 2024 = 28.415 · 2025 = 30.503

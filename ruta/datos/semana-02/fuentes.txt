@@ -1,0 +1,30 @@
+Fuentes de bancos_ibex.csv (millones de euros, cuentas consolidadas de cada grupo)
+Consultadas el 7 de diciembre de 2026.
+
+Conceptos:
+- Margen de intereses, Margen bruto, Gastos de explotación y Beneficio atribuido: cifras estatutarias (oficiales).
+- Provisiones: Santander = "Dotaciones por insolvencias" de la cuenta ORDINARIA (la estatutaria no tiene esa línea);
+  BBVA = "Deterioro de activos financieros no valorados a valor razonable con cambios en resultados";
+  CaixaBank = "Pérdidas por deterioro de activos financieros".
+- Gastos de explotación: Santander "Costes de explotación"; BBVA "Gastos de explotación";
+  CaixaBank "Gastos de administración y amortización".
+- Gastos y provisiones se guardan en positivo (en los informes salen entre paréntesis, en negativo).
+
+Años 2025 y 2024 (2024 tal como aparece en el informe de 2025):
+- Santander, informe financiero 4T 2025:
+  https://www.santander.com/content/dam/santander-com/es/documentos/resultados-trimestrales/2025/4t/rt-4t-2025-informe-financiero-banco-santander-es.pdf
+- BBVA, informe enero-diciembre 2025:
+  https://accionistaseinversores.bbva.com/wp-content/uploads/2026/02/Informe-Enero-Diciembre-2025_esp.pdf
+- CaixaBank, nota de prensa de resultados 2025:
+  https://www.caixabank.com/StaticFiles/pdfs/260130_OIR_Nota_prensa_2025_es.pdf
+
+Año 2023:
+- Santander, informe financiero 4T 2023:
+  https://www.santander.com/content/dam/santander-com/es/documentos/resultados-trimestrales/2023/4t/rt-4t-2023-informe-financiero-banco-santander-es.pdf
+- BBVA, informe de resultados 4T 2024 (comparativa 2023):
+  https://shareholdersandinvestors.bbva.com/informes/4q24-report-group-results/
+- CaixaBank, informe financiero 2024 (comparativa 2023):
+  https://www.caixabank.com/StaticFiles/pdfs/250130_OIR_Informe_Financiero_2024_es.pdf
+
+Limitación: las cifras de un año pueden variar ligeramente entre el informe de ese año y el del año siguiente
+(reexpresiones). Se usa la versión indicada arriba.
