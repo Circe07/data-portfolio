@@ -1,0 +1,23 @@
+#separator:tab
+#html:true
+#deck:English
+I created a <b>pivot table</b> to summarise the data.	He creado una tabla dinámica para resumir los datos.
+Use a <b>slicer</b> to filter the dashboard by month.	Usa una segmentación para filtrar el dashboard por mes.
+The <b>grand total</b> matches the summary sheet.	El total general coincide con la hoja de resumen.
+<b>Net interest income</b> fell in 2025.	El margen de intereses bajó en 2025.
+<b>Gross income</b> grew by 3% <b>year over year</b>.	El margen bruto creció un 3 % interanual.
+BBVA has the best <b>efficiency ratio</b>.	BBVA tiene la mejor ratio de eficiencia.
+<b>Operating expenses</b> include staff and IT costs.	Los gastos de explotación incluyen personal y tecnología.
+Santander sets aside more <b>loan-loss provisions</b>.	Santander reserva más provisiones para insolvencias.
+<b>Net attributable profit</b> reached a record high.	El beneficio atribuido alcanzó un récord.
+The ECB <b>cut interest rates</b> in 2025.	El BCE bajó los tipos de interés en 2025.
+I <b>double-checked</b> the figures against the annual report.	He comprobado las cifras con el informe anual.
+This is a <b>limitation</b> of the dataset.	Esta es una limitación del dataset.
+The chart <b>title</b> should state the <b>key takeaway</b>.	El título del gráfico debe decir la conclusión principal.
+Each row is one <b>record</b>; each column is one <b>field</b>.	Cada fila es un registro; cada columna, un campo.
+The formula <b>spills</b> into the cells below.	La fórmula se derrama en las celdas de abajo.
+<b>Filter</b> the rows where the amount is greater than 100.	Filtra las filas en las que el importe es mayor que 100.
+<b>Sort</b> the results <b>in descending order</b>.	Ordena los resultados de mayor a menor.
+Which bank <b>performs best</b>?	¿Qué banco lo hace mejor?
+<b>KPI</b> stands for key performance indicator.	KPI significa indicador clave de rendimiento.
+I <b>published</b> my first dashboard on GitHub.	He publicado mi primer dashboard en GitHub.

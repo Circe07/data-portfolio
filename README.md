@@ -4,13 +4,13 @@ Mi ruta para convertirme en **analista de datos** en el sector financiero (banca
 de diciembre de 2026 a mayo de 2027. Aquí guardo el material de cada semana, mis ejercicios
 y los proyectos de portfolio.
 
-**Stack:** Excel / Google Sheets · SQL (PostgreSQL, BigQuery) · Power BI · Python (pandas) · Estadística · Git
+**Stack:** Excel · SQL (PostgreSQL, BigQuery) · Power BI · Python (pandas) · Estadística · Git
 
 ## Plan resumido (20 semanas + 2 de colchón)
 
 | Semanas | Fase | Hito |
 |---|---|---|
-| S1 – S2 | Excel / Sheets | S2: primer dashboard |
+| S1 – S2 | Excel (para la web) | S2: primer dashboard |
 | S3 – S7 | SQL (S3-4 más suaves por Navidad) | S7: SQL dominado |
 | S8 – S10 | Power BI | S10: mitad del camino |
 | S11 – S13 | Python + estadística | S13: CV listo |
@@ -26,7 +26,7 @@ Plan completo: [plan/plan-general.html](plan/plan-general.html) (descárgalo y �
 
 | # | Proyecto | Herramienta |
 |---|---|---|
-| P1 | [Cuentas de empresas del IBEX](proyectos/P1-cuentas-ibex/) | Excel |
+| P1 | [Los tres grandes bancos del IBEX](proyectos/P1-bancos-ibex/) | Excel |
 | P2 | [Detección de fraude en transacciones](proyectos/P2-fraude-transacciones/) | PostgreSQL |
 | P3 | [Riesgo de crédito (Lending Club)](proyectos/P3-riesgo-credito/) | Power BI |
 | P4 | [Rentabilidad y riesgo del IBEX 35](proyectos/P4-rentabilidad-riesgo-ibex/) | Python |
@@ -49,3 +49,4 @@ ruta/            web de la ruta (GitHub Pages)
 ## Progreso
 
 - [ ] Semana 1 · Excel: limpieza de movimientos bancarios
+- [ ] Semana 2 · Excel: tablas dinámicas y primer dashboard (P1)
