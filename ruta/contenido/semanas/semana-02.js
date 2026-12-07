@@ -336,10 +336,10 @@ export default {
 <p><b>El proyecto 1, en una frase:</b> ¿cuál de los tres grandes bancos españoles lo hace mejor? Con las cifras reales de sus informes de resultados de 2023, 2024 y 2025. El miércoles compruebas las de 2025 tú mismo en los PDF que descargaste el sábado.</p>
 <p><b>Novedad de la semana: tablas dinámicas y fórmulas que devuelven tablas enteras</b> (FILTRAR, UNICOS, ORDENAR). Son la versión Excel del SQL que empiezas la semana que viene.</p>
 <div class="files">
-<div><b>bancos_ibex.xlsx</b><br>3 bancos × 3 años × 5 conceptos, en millones de euros (también en .csv)</div>
-<div><b>fuentes.txt</b><br>de qué informe sale cada cifra</div>
-<div><b>anki/</b><br>dos mazos para importar en Anki</div>
-<div><b>soluciones_reto_viernes.txt</b><br>no lo abras hasta el viernes</div>
+<div><code>bancos_ibex.xlsx</code><br>3 bancos × 3 años × 5 conceptos, en millones de euros (también en .csv)</div>
+<div><code>fuentes.txt</code><br>de qué informe sale cada cifra</div>
+<div><code>anki/</code><br>dos mazos para importar en Anki</div>
+<div><code>soluciones_reto_viernes.txt</code><br>no lo abras hasta el viernes</div>
 </div>
 <p style="margin-top:12px"><b>Las tres reglas siguen:</b> no toques las columnas originales, primero lo intentas tú y luego la IA, y si te atascas más de 10 minutos abre «Si algo falla».</p>
 <p>Al final del cuaderno tienes el <a href="#columnas" data-scroll>mapa de columnas</a> de las hojas Datos, Ratios y Dashboard del proyecto.</p>`,
