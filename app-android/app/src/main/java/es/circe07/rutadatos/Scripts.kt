@@ -53,7 +53,8 @@ object Scripts {
   var CLAVE = 'ruta-app:offline';
   var ultima = +localStorage.getItem(CLAVE) || 0;
   if (Date.now() - ultima < 6 * 3600 * 1000) return;
-  navigator.serviceWorker.ready.then(function () {
+  // Espera a que el service worker controle la página (o 5 s como mucho) para que lo guarde.
+  Promise.race([navigator.serviceWorker.ready, new Promise(function (ok) { setTimeout(ok, 5000); })]).then(function () {
     return import('./contenido/ruta.js');
   }).then(function (m) {
     var pad = function (n) { return String(n).padStart(2, '0'); };
