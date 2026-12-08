@@ -191,3 +191,9 @@
 .confeti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .confeti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:cae 2s cubic-bezier(.3,.6,.5,1) forwards}
 @keyframes cae{to{top:105%;transform:translateX(40px) rotate(540deg);opacity:.9}}
+
+/* ajustes: cuenta para sincronizar el progreso */
+.pg-plan #cuenta .mute,.pg-plan #nube-estado{color:var(--mute);font-size:14px}
+.pg-plan #nube-estado:empty{display:none}
+.pg-plan .cuenta{max-width:420px}
+.pg-plan .cuenta .field{margin:10px 0}

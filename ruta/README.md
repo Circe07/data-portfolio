@@ -1,7 +1,8 @@
 # Web de la ruta de analista de datos
 
 Web estática (sin backend ni build) con toda la ruta: portada con el plano de las 22 semanas,
-una página por semana y una por día, con casillas de progreso que se guardan en el navegador.
+una página por semana y una por día, con casillas de progreso que se guardan en el navegador
+y, si creas una cuenta en *Ajustes*, también en la nube para verlas igual en todos tus dispositivos.
 Se puede instalar en el móvil como app y funciona sin conexión.
 
 ## Verla en local
@@ -23,7 +24,8 @@ ruta/
   css/plan.css             diseño del plan general (portada, recursos, ajustes)
   css/cuaderno.css         diseño del cuaderno semanal (semana y día)
   css/extra.css            añadidos de la web y ajustes para móvil y tablet
-  js/app.js                router por hash, páginas y progreso (localStorage)
+  js/app.js                router por hash, páginas y progreso (localStorage + sincronización)
+  js/nube.js               cuenta y progreso en Supabase (solo fetch, sin librerías)
   contenido/
     ruta.js                calendario: líneas, 22 semanas, proyectos, recursos
     portada.js             texto de la portada (plan general) y resumen de la semana 1
@@ -49,3 +51,16 @@ Las semanas que no están en `SEMANAS_DETALLADAS` se muestran como esquema con l
 
 La Action `.github/workflows/pages-ruta.yml` publica esta carpeta en GitHub Pages en cada push a `main`
 que la toque. Solo hay que activar una vez **Settings › Pages › Source: GitHub Actions**.
+
+## Cuenta y sincronización
+
+- Proyecto de Supabase `ruta-analista` (plan gratuito). Tabla `public.progreso` con una fila por usuario
+  (`user_id`, `datos` jsonb, `actualizado`) y Row Level Security: cada cuenta solo ve y cambia su fila.
+- En `js/nube.js` solo va la clave *publishable* (pública por diseño). Ninguna clave secreta en el repo.
+- Login con correo y contraseña (funciona igual en el navegador y en la app Android).
+- `localStorage` sigue siendo la copia de trabajo y la caché sin conexión. Cada cambio guarda `editado`
+  (hora) y se sube a los 1,5 s. Al abrir, al volver a la pestaña o al recuperar conexión se compara con la
+  nube y gana lo más reciente. Al iniciar sesión en un dispositivo se **fusionan** los dos progresos
+  (casillas, actividad y logros de ambos), así no se pierde nada.
+- Para que el enlace del correo de confirmación vuelva a la web: Supabase › Authentication ›
+  URL Configuration › *Site URL* = `https://circe07.github.io/data-portfolio/`.

@@ -1,9 +1,11 @@
 // Ruta de analista de datos · aplicación sin backend ni build.
 // Rutas (hash): #/  ·  #/hoy  ·  #/semana/N  ·  #/semana/N/dia  ·  #/guia/pestaña  ·  #/ajustes
-// El progreso se guarda en localStorage (solo en este navegador). En Ajustes se exporta/importa.
+// El progreso se guarda en localStorage y, si inicias sesión en Ajustes, también en la nube (js/nube.js)
+// para verlo igual en el PC, el móvil y la app. En Ajustes también se exporta/importa.
 // Diseño: portada, guía y ajustes usan el del plan general (.pg-plan); semanas y días, el del cuaderno (.pg-cuaderno).
 import * as RUTA from '../contenido/ruta.js';
 import * as PORTADA from '../contenido/portada.js';
+import * as NUBE from './nube.js';
 
 const app = document.getElementById('app');
 const KEY = 'ruta-analista:v1';
@@ -44,10 +46,61 @@ function cargar() {
 /** Estado completo con valores por defecto (también para importar). actividad: {fecha: nº de pasos}, logros: {id: fecha}. */
 function normalizar(p, base = {}) {
   return { inicio: p.inicio || base.inicio || RUTA.INICIO_POR_DEFECTO, pasos: p.pasos || {}, semanas: p.semanas || {}, tema: p.tema || base.tema || 'auto',
-    actividad: p.actividad || {}, logros: p.logros || {}, mejorRacha: p.mejorRacha || 0 };
+    actividad: p.actividad || {}, logros: p.logros || {}, mejorRacha: p.mejorRacha || 0, editado: p.editado || 0 };
 }
 let P = cargar();
-const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { toast('No se ha podido guardar el progreso en este navegador'); } };
+/** Guarda en este dispositivo y, con sesión iniciada, sube el cambio a la nube unos segundos después. */
+const guardar = () => { P.editado = Date.now(); guardarLocal(); programarSubida(); };
+const guardarLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { toast('No se ha podido guardar el progreso en este navegador'); } };
+
+/* ---------------- sincronización con la cuenta ---------------- */
+const nube = { estado: '', ultima: 0 }; // estado: '', 'sincronizando', 'ok', 'error'
+let tSubida = 0;
+function programarSubida() { if (!NUBE.sesion()) return; clearTimeout(tSubida); tSubida = setTimeout(sincronizar, 1500); }
+/** Junta dos progresos sin perder nada: casillas, actividad y logros de ambos; ajustes del más reciente. */
+function fusionar(a, b) {
+  const [viejo, nuevo] = (a.editado || 0) > (b.editado || 0) ? [b, a] : [a, b];
+  const r = normalizar({ ...viejo, ...nuevo });
+  r.pasos = { ...a.pasos, ...b.pasos }; r.semanas = { ...a.semanas, ...b.semanas };
+  r.actividad = { ...a.actividad }; for (const [k, v] of Object.entries(b.actividad || {})) r.actividad[k] = Math.max(v, r.actividad[k] || 0);
+  r.logros = { ...a.logros }; for (const [k, v] of Object.entries(b.logros || {})) if (!r.logros[k] || v < r.logros[k]) r.logros[k] = v;
+  r.mejorRacha = Math.max(a.mejorRacha || 0, b.mejorRacha || 0);
+  r.editado = Date.now();
+  return r;
+}
+/** Compara con la nube: si allí hay algo más nuevo lo trae; si lo nuevo está aquí, lo sube.
+    fusion=true (al iniciar sesión en este dispositivo) junta los dos en vez de elegir uno. */
+async function sincronizar(fusion = false) {
+  if (!NUBE.sesion()) return;
+  if (nube.estado === 'sincronizando') { nube.otraVez = true; return; }
+  nube.estado = 'sincronizando'; pintarNube();
+  try {
+    const remoto = await NUBE.leer();
+    let cambiado = false;
+    if (remoto && fusion) { P = fusionar(P, normalizar(remoto)); guardarLocal(); cambiado = true; await NUBE.escribir(P); }
+    else if (remoto && (remoto.editado || 0) > (P.editado || 0)) { P = normalizar(remoto); guardarLocal(); cambiado = true; }
+    else if (!remoto || (P.editado || 0) > (remoto.editado || 0)) await NUBE.escribir(P);
+    nube.estado = 'ok'; nube.ultima = Date.now();
+    if (cambiado) {
+      if (P.tema === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = P.tema;
+      render(true);
+    }
+  } catch (e) {
+    nube.estado = 'error'; nube.error = e.message;
+    if (e.caducada) toast('Tu sesión ha caducado. Vuelve a entrar en Ajustes.');
+  }
+  pintarNube();
+  if (nube.otraVez) { nube.otraVez = false; sincronizar(); }
+}
+/** Actualiza la línea de estado de la cuenta en Ajustes (si está abierta). */
+function pintarNube() {
+  const s = NUBE.sesion();
+  document.documentElement.classList.toggle('con-cuenta', !!s);
+  const el = document.getElementById('nube-estado'); if (!el || !s) return;
+  el.textContent = nube.estado === 'sincronizando' ? 'Sincronizando…'
+    : nube.estado === 'error' ? 'No se ha podido sincronizar: ' + nube.error + ' Se guarda aquí y se subirá cuando vuelva la conexión.'
+    : nube.ultima ? 'Sincronizado a las ' + new Date(nube.ultima).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + '.' : '';
+}
 const inicio = () => parseISO(P.inicio);
 const lunesDe = i => addDays(inicio(), 7 * i); // i: índice 0
 const hoy = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
@@ -461,18 +514,23 @@ function paginaAjustes() {
 <option value="light"${P.tema === 'light' ? ' selected' : ''}>Claro</option>
 <option value="dark"${P.tema === 'dark' ? ' selected' : ''}>Oscuro</option></select></div></div>
 </div></div></header>
-<section class="band alt"><div class="wrap">
-<h2>Tu progreso</h2>
-<p>Se guarda solo en este navegador. Para pasarlo del PC al móvil (o hacer una copia), expórtalo en un archivo e impórtalo en el otro dispositivo.</p>
+<section class="band alt" id="cuenta"><div class="wrap">
+<h2>Tu cuenta</h2>
+${cuentaHTML()}
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Copia de tu progreso</h2>
+<p>${NUBE.sesion() ? 'Tu progreso ya se guarda en tu cuenta. Si además quieres una copia en un archivo, expórtala aquí.' : 'Sin cuenta, el progreso se guarda solo en este navegador. Para pasarlo a otro dispositivo sin cuenta, expórtalo en un archivo e impórtalo allí.'}</p>
 <div class="btns"><button class="btn" id="exportar" type="button">Exportar progreso</button>
 <label class="btn ghost" for="importar">Importar progreso<input type="file" id="importar" accept="application/json,.json" hidden></label>
 <button class="btn ghost" id="borrar" type="button">Borrar todo el progreso</button></div>
 </div></section>
-<section class="band"><div class="wrap cols">
+<section class="band alt"><div class="wrap cols">
 <div><h2>Úsala como una app en el móvil</h2><ul class="k"><li><b>Android (Chrome):</b> menú ⋮ › «Añadir a pantalla de inicio» o «Instalar aplicación».</li><li><b>iPhone (Safari):</b> botón Compartir › «Añadir a pantalla de inicio».</li></ul><p>Se abre directamente en lo que toca hoy y funciona sin conexión con lo último que hayas visto.</p></div>
 <div><h2>¿Quieres seguir esta ruta?</h2><p>Es gratuita y abierta. Pon tu fecha de inicio y empieza por la semana 1. Para tener tu propia copia y adaptarla, haz un fork del repositorio en GitHub: el calendario está en <code>contenido/ruta.js</code> y cada cuaderno en <code>contenido/semanas/</code>.</p></div>
 </div></section></div>` + pie();
 
+  enlazarCuenta();
   document.getElementById('f-inicio').addEventListener('change', e => {
     const v = e.target.value; if (!v) return;
     let d = parseISO(v); const dow = (d.getDay() + 6) % 7;
@@ -502,6 +560,44 @@ function paginaAjustes() {
   });
 }
 
+function cuentaHTML() {
+  const s = NUBE.sesion();
+  if (s) return `<p>Has entrado como <b>${esc(s.email)}</b>. Tu progreso se guarda en tu cuenta y se ve igual en el PC, el móvil y la app: entra con el mismo correo en cada uno.</p>
+<p class="mute" id="nube-estado" role="status"></p>
+<div class="btns"><button class="btn" id="nube-sinc" type="button">Sincronizar ahora</button><button class="btn ghost" id="nube-salir" type="button">Cerrar sesión</button></div>`;
+  return `<p>Crea una cuenta gratis (solo correo y contraseña) y tu progreso se guardará en la nube: lo verás igual en el PC, el móvil y la app, sin depender del navegador. Lo que ya hayas marcado aquí se conserva.</p>
+<form class="cuenta" id="f-cuenta" autocomplete="on">
+<div class="field"><label for="f-email"><b>Correo</b></label><input type="email" id="f-email" autocomplete="username" required></div>
+<div class="field"><label for="f-pass"><b>Contraseña</b> <span class="mute">(mínimo 6 caracteres)</span></label><input type="password" id="f-pass" autocomplete="current-password" minlength="6" required></div>
+<div class="btns"><button class="btn" type="submit" value="entrar">Entrar</button><button class="btn ghost" type="submit" value="crear">Crear cuenta</button></div>
+<p class="mute" id="nube-estado" role="status"></p></form>`;
+}
+function enlazarCuenta() {
+  pintarNube();
+  const f = document.getElementById('f-cuenta');
+  if (!f) {
+    document.getElementById('nube-sinc').addEventListener('click', () => sincronizar());
+    document.getElementById('nube-salir').addEventListener('click', () => {
+      NUBE.salir(); nube.estado = ''; nube.ultima = 0; pintarNube();
+      toast('Sesión cerrada. Tu progreso sigue guardado en este dispositivo y en tu cuenta.'); paginaAjustes();
+    });
+    return;
+  }
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const crear = e.submitter && e.submitter.value === 'crear';
+    const email = f.querySelector('#f-email').value.trim(), pass = f.querySelector('#f-pass').value;
+    const st = document.getElementById('nube-estado'), bs = f.querySelectorAll('button');
+    bs.forEach(b => { b.disabled = true; }); st.textContent = crear ? 'Creando tu cuenta…' : 'Entrando…';
+    try {
+      const s = crear ? await NUBE.registrar(email, pass) : await NUBE.entrar(email, pass);
+      if (!s) { st.textContent = 'Te hemos enviado un correo a ' + email + '. Abre el enlace para confirmarlo y después vuelve aquí y pulsa «Entrar».'; bs.forEach(b => { b.disabled = false; }); return; }
+      paginaAjustes(); toast(crear ? 'Cuenta creada. Tu progreso ya está en la nube.' : 'Has entrado. Juntando tu progreso…');
+      await sincronizar(true);
+    } catch (err) { st.textContent = err.message; bs.forEach(b => { b.disabled = false; }); }
+  });
+}
+
 function noEncontrada() {
   app.innerHTML = '<div class="pg-plan"><header class="band top"><div class="wrap"><h1>No encuentro esa página</h1><p><a href="#/">Volver a la ruta</a></p></div></header></div>';
 }
@@ -515,7 +611,8 @@ function desplazar(id) {
 }
 let pendiente = null; // sección a la que ir tras cambiar de página (p. ej. «#/semana/1#antes»)
 
-async function render() {
+async function render(quieto = false) {
+  const y = window.scrollY;
   let h = location.hash.replace(/^#\/?/, '');
   const hi = h.indexOf('#'); if (hi >= 0) { pendiente = h.slice(hi + 1); h = h.slice(0, hi); }
   const [r, a, b] = h.split('/');
@@ -537,7 +634,8 @@ async function render() {
     app.innerHTML = '<div class="pg-plan"><header class="band top"><div class="wrap"><h1>Algo ha fallado al cargar</h1><p>' + esc(err.message) + '</p><p><a href="#/">Volver a la ruta</a></p></div></header></div>';
   }
   const t = app.querySelector('h1'); document.title = (t ? t.textContent + ' · ' : '') + 'Ruta de analista de datos';
-  if (!(pendiente && desplazar(pendiente))) window.scrollTo(0, 0);
+  if (quieto) window.scrollTo(0, y);
+  else if (!(pendiente && desplazar(pendiente))) window.scrollTo(0, 0);
   pendiente = null;
 }
 
@@ -554,7 +652,15 @@ document.addEventListener('click', e => {
   if (m) location.hash = '#/semana/' + m[1] + '#' + id;
 });
 
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => render());
+const vieneDelCorreo = NUBE.sesionDesdeURL();
 render();
+// Con cuenta: al abrir, al volver a la pestaña/app y al recuperar la conexión, trae o sube lo último.
+if (NUBE.sesion()) {
+  sincronizar(vieneDelCorreo);
+  if (vieneDelCorreo) toast('Correo confirmado. Ya tienes cuenta y tu progreso se sincroniza.');
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
+window.addEventListener('online', () => sincronizar());
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

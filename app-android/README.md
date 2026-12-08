@@ -24,8 +24,9 @@ Para actualizar la app, repite los pasos: se instala encima y conservas el progr
 
 ## El progreso
 
-El progreso se guarda en el móvil, dentro de la app (igual que en el navegador, pero por separado).
-Para pasarlo del navegador a la app (o al revés): *Ajustes › Exportar* en uno e *Importar* en el otro.
+El progreso se guarda en el móvil, dentro de la app. Para tenerlo igual que en el PC o el navegador,
+entra en *Ajustes › Tu cuenta* con el mismo correo en todos: se sincroniza solo.
+Sin cuenta sigue funcionando *Ajustes › Exportar* en uno e *Importar* en el otro.
 
 ## Compilar
 
