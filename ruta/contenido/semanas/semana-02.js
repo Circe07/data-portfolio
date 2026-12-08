@@ -54,9 +54,9 @@ err:['El total no coincide: la selección no llegaba a la fila 374. Borra la hoj
 'Vuelve a ponerlo en <b>Sin cálculo</b> para el ejercicio.'],
 ver:'Con «% del total general», el total de Vivienda dice <b>40,9 %</b> y el de Supermercado <b>22,6 %</b>. En euros, la celda Restaurantes / 2026-05 dice <b>233,28</b>.',
 err:['Los meses salen desordenados: clic en la flechita de «Etiquetas de columna» › Ordenar de A a Z.','Salen más de 2 decimales: selecciona los números y '+M('Inicio › Formato de número › Número')+'.']})],
-[10,'Importa los mazos de Anki de la semana','Y añade 2 tarjetas tuyas.',H({p:[
-'En Anki de escritorio: '+M('Archivo › Importar')+' y elige <code>ruta/datos/semana-02/anki/anki_datos_semana2.txt</code>. El mazo es <b>Datos</b>. Repite con <code>anki_english_semana2.txt</code> (mazo <b>English</b>).',
-'Añade 2 tarjetas tuyas con lo que más te haya costado hoy.',
+[10,'Importa las tarjetas de Anki de la semana','Un solo archivo con las tarjetas de todas las clases.',H({p:[
+'En Anki de escritorio: '+M('Archivo › Importar')+' y elige <code>ruta/datos/semana-02/anki/tarjetas_semana2.txt</code>. Trae 5 tarjetas de datos y 5 de inglés por día y ya sabe a qué mazo va cada una (<b>Datos</b> o <b>English</b>): solo pulsa Importar.',
+'Repasa las 10 de hoy al final de la clase (también las ves en la web).',
 'Sincroniza (botón de arriba) para tenerlas en el móvil.']})]],
 ex:[['Ejercicio 1: lee tu tabla dinámica','<ol><li>¿Qué categoría tiene más gasto en marzo (sin contar Vivienda)?</li><li>¿En qué mes se gastó menos en Supermercado? ¿Por qué crees que pasa?</li><li>¿Cuánto se gastó en Restaurantes en mayo?</li><li>¿Qué porcentaje del gasto total es Supermercado?</li></ol>',
 '1: Supermercado, 599,28 €. 2: julio, 280,49 € (mes de vacaciones: se compra fuera o se viaja). 3: 233,28 €. 4: 22,6 %.']],
@@ -154,9 +154,9 @@ err:['Sale 0 en una columna entera: la cabecera de esa columna no es idéntica a
 'Crea una hoja <b>Notas</b>. Escribe 3 frases con la estructura del viernes pasado: qué pasa + cifra + por qué importa.',
 'Pistas para mirar: ¿qué banco es más eficiente?, ¿cuál reserva más provisiones y por qué puede ser?, ¿qué pasó con el margen de intereses en 2025?, ¿cuál convierte más ingresos en beneficio?'],
 ver:'Por ejemplo: «En 2025, el margen de intereses bajó en Santander (−3,3 %) y CaixaBank (−3,9 %), en un año de bajadas de tipos del BCE, pero los dos subieron el beneficio. BBVA, con mucho negocio en México y Turquía, siguió creciendo en intereses (+4,0 %)».'})],
-[20,'Repaso y Anki','Cierra la sesión fijando lo que has aprendido.',H({p:[
+[20,'Repaso y tarjetas','Cierra la sesión fijando lo que has aprendido.',H({p:[
 'Escribe de memoria en un papel la fórmula de C2 de la hoja Ratios. Compárala.',
-'Crea 3 tarjetas: una de la fórmula con $ mixtos, una del ratio de eficiencia y una de algo que te haya costado.',
+'Repasa las 10 tarjetas de hoy (al final de la clase). Las de $ mixtos y eficiencia, respóndelas en voz alta antes de abrirlas.',
 'Descarga una copia de P1 ('+M('Archivo › Guardar como › Descargar una copia')+') y guárdala en <code>proyectos/P1-bancos-ibex/</code>. Commit y push.']})]],
 ex:[['Ejercicio 3: compara los tres bancos','<ol><li>¿Qué banco fue el más eficiente en 2025 y con qué ratio?</li><li>¿Qué banco reserva una parte mayor de sus ingresos para provisiones? ¿Cuánto en 2025?</li><li>¿Cuánto creció el beneficio de cada banco entre 2023 y 2025, en %?</li><li>¿Cuál convierte más ingresos en beneficio (margen neto 2025)?</li></ol>',
 '1: BBVA, 38,8 % (CaixaBank 39,4 %, Santander 42,1 %). 2: Santander, 21,2 % (BBVA 16,4 %, CaixaBank 5,6 %). 3: Santander +27,3 %, BBVA +31,1 %, CaixaBank +22,3 %. 4: CaixaBank, 36,2 %.',
@@ -222,7 +222,7 @@ steps:[
 'Crea una hoja <b>Reto</b> en P1. Columna A: números del 1 al 8; B: respuesta; C: fórmula o pasos que usaste.',
 'Las preguntas 6 a 8 son de tus movimientos de la semana 1: hazlas en tu libro de la semana 1 (tabla dinámica o fórmulas de matriz).',
 'Temporizador de 25 minutos y adelante.']})],
-[10,'Corrige con soluciones_reto_viernes.txt','Cada fallo, una tarjeta de Anki.'],
+[10,'Corrige con soluciones_reto_viernes.txt','Entiende cada fallo y rehaz la fórmula sin mirar.'],
 [25,'Escribe el README del proyecto 1','Con la estructura del apunte. Tus hallazgos pueden salir del miércoles y del reto.',H({p:[
 'Crea <code>proyectos/P1-bancos-ibex/README.md</code>.',
 'Copia este esqueleto y rellénalo:<br><code>## ¿Qué gran banco español lo hace mejor? Santander, BBVA y CaixaBank (2023-2025)</code><br><code>**Conclusión:** …</code><br><code>![Dashboard](dashboard.png)</code><br><code>### Datos y fuentes</code> (informes de resultados 2024 y 2025 de cada banco, enlaces; cifras estatutarias, provisiones de Santander de la cuenta ordinaria)<br><code>### 3 hallazgos</code><br><code>### Cómo está hecho</code> (Excel: tabla dinámica, SUMAR.SI.CONJUNTO con referencias mixtas, validación de datos, gráficos)<br><code>### Limitaciones y siguientes pasos</code>',
@@ -244,7 +244,7 @@ note:`<h3>Apunte: qué viene la semana que viene</h3>
 steps:[
 [15,'Repaso activo','Escribe de memoria antes de mirar.',H({p:[
 'Abre un libro en blanco y escribe de memoria: la fórmula de FILTRAR con dos condiciones, la fórmula de C2 de Ratios y la de la eficiencia.',
-'Compara con tus hojas. Lo que no te salió, a Anki.']})],
+'Compara con tus hojas. Lo que no te salió, rehazlo hasta que salga.']})],
 [15,'Pulido final y publicación del proyecto 1','Léelo como si fueras un reclutador.',H({p:[
 'Repasa el README: ¿se entiende la conclusión sin abrir la hoja? ¿Las cifras cuadran con el dashboard?',
 'Sube la versión final del .xlsx a <code>proyectos/P1-bancos-ibex/</code>.',
@@ -313,6 +313,89 @@ const CHEAT=[
 ['Provisiones','Loan-loss provisions','Reserva para préstamos dudosos','—'],
 ['Beneficio atribuido','Net attributable profit','Lo que queda para los accionistas','—']];
 
+// Tarjetas de repaso de cada clase: 5 de datos y 5 de inglés por día, ya hechas.
+// Se ven en la web al final de cada día y se descargan para Anki (por día o la semana entera).
+//   datos: [pregunta, respuesta]      en: [frase en inglés, traducción]
+// Los archivos de datos/semana-NN/anki/ se generan con: node herramientas/anki.mjs
+const TARJETAS={
+lun:{datos:[
+['¿Qué es una tabla dinámica, en una frase?','Un GROUP BY con ratón: eliges qué va en filas, columnas y valores, y Excel agrupa y resume. · PivotTable'],
+['Tabla dinámica: ¿cuáles son sus 4 áreas?','Filas, Columnas, Valores y Filtros.'],
+['Tabla dinámica: ver cada importe como peso sobre el total','Valores › Configuración de campo de valor › Mostrar valores como › % del total general.'],
+['¿Qué forma tienen que tener los datos para una tabla dinámica?','«En largo»: una fila por movimiento, una columna por campo y la cabecera en la fila 1.'],
+['Han cambiado los datos y la tabla dinámica no lo refleja','Clic derecho en la tabla › <b>Actualizar</b>. La tabla no toca los datos: si sale rara, bórrala y créala de nuevo.']],
+en:[
+['I created a <b>pivot table</b> to summarise the data.','He creado una tabla dinámica para resumir los datos.'],
+['Each row is one <b>record</b>; each column is one <b>field</b>.','Cada fila es un registro; cada columna, un campo.'],
+['Drag the category to <b>Rows</b> and the month to <b>Columns</b>.','Arrastra la categoría a Filas y el mes a Columnas.'],
+['Show the values as a <b>percentage of the grand total</b>.','Muestra los valores como porcentaje del total general.'],
+['The <b>grand total</b> matches the summary sheet.','El total general coincide con la hoja de resumen.']]},
+
+mar:{datos:[
+['¿Qué es una segmentación de datos?','Un panel de botones que filtra una tabla dinámica y su gráfico a la vez (Insertar › Segmentación de datos). · slicer'],
+['FILTRAR con dos condiciones a la vez («y»)','Se multiplican: <code>=FILTRAR(A2:O374;(L2:L374="Restaurantes")*(M2:M374="2026-05"))</code> · FILTER'],
+['¿Qué significa A2# en una fórmula?','Toda la lista que derrama la fórmula de A2, crezca o encoja (referencia de desbordamiento).'],
+['Ordeno un bloque por su 2.ª columna, de mayor a menor','<code>=ORDENAR(A2:C20;2;-1)</code> · SORT'],
+['Equivalente en SQL de FILTRAR / UNICOS + SUMAR.SI.CONJUNTO / ORDENAR','WHERE / GROUP BY / ORDER BY']],
+en:[
+['Use a <b>slicer</b> to filter the dashboard by month.','Usa una segmentación para filtrar el dashboard por mes.'],
+['The formula <b>spills</b> into the cells below.','La fórmula se derrama en las celdas de abajo.'],
+['<b>Filter</b> the rows where the amount is greater than 100.','Filtra las filas en las que el importe es mayor que 100.'],
+['<b>Sort</b> the results <b>in descending order</b>.','Ordena los resultados de mayor a menor.'],
+['I got a <b>#SPILL!</b> error because the cells below weren\'t empty.','Me salió #¡DESBORDAMIENTO! porque las celdas de abajo no estaban vacías.']]},
+
+mie:{datos:[
+['¿Qué fija $A2? ¿Y C$1?','$A2 fija la columna A (la fila se mueve). C$1 fija la fila 1 (la columna se mueve). Así una sola fórmula rellena toda una tabla.'],
+['Ratio de eficiencia de un banco','Gastos de explotación / margen bruto. Cuanto más baja, mejor (gran banca española ≈ 40 %).'],
+['Peso del margen de intereses','Margen de intereses / margen bruto: cuánto depende el banco de prestar dinero. Si el BCE baja los tipos, lo nota más.'],
+['Margen neto de un banco','Beneficio atribuido / margen bruto: de cada 100 € de ingresos, cuántos acaban como beneficio.'],
+['Cifras «estatutarias» frente a «ordinarias»','Estatutarias = las oficiales. Ordinarias = sin efectos extraordinarios. Anota siempre cuál usas.']],
+en:[
+['<b>Net interest income</b> fell at some banks in 2025.','El margen de intereses bajó en algunos bancos en 2025.'],
+['<b>Gross income</b> grew <b>year over year</b>.','El margen bruto creció interanualmente.'],
+['<b>Operating expenses</b> include staff and IT costs.','Los gastos de explotación incluyen personal y tecnología.'],
+['The bank sets aside <b>loan-loss provisions</b>.','El banco reserva provisiones para insolvencias.'],
+['I <b>double-checked</b> the figures against the annual report.','He comprobado las cifras con el informe anual.']]},
+
+jue:{datos:[
+['Dashboard: ¿cuántas preguntas responde?','Una. Todo lo que no ayude a contestarla, fuera.'],
+['Dashboard: ¿qué va arriba y qué abajo?','Arriba los KPI en grande; debajo, los gráficos que los explican. Se lee de arriba abajo y de izquierda a derecha.'],
+['¿Gráfico de columnas o de líneas?','Columnas para comparar categorías (bancos); líneas para la evolución en el tiempo (años).'],
+['Título de un gráfico','La conclusión, no la descripción: «BBVA es el más eficiente desde 2023» mejor que «Eficiencia por banco».'],
+['Crecimiento respecto al año anterior (2024 en C3, 2023 en C2)','<code>=C3/C2-1</code> con formato %. El primer año se deja vacío.']],
+en:[
+['Which bank <b>performs best</b>?','¿Qué banco lo hace mejor?'],
+['<b>KPI</b> stands for key performance indicator.','KPI significa indicador clave de rendimiento.'],
+['Pick a bank from the <b>drop-down list</b>.','Elige un banco en la lista desplegable.'],
+['Use a <b>line chart</b> to show the <b>trend</b> over time.','Usa un gráfico de líneas para mostrar la evolución en el tiempo.'],
+['The chart <b>title</b> should state the <b>key takeaway</b>.','El título del gráfico debe decir la conclusión principal.']]},
+
+vie:{datos:[
+['¿Qué tiene que ver primero un reclutador en tu README?','La pregunta, la conclusión y una captura del dashboard. Le dedica unos 30 segundos.'],
+['Estructura del README de un proyecto de portfolio','Pregunta · conclusión en 2 líneas · captura · datos y fuentes · 3 hallazgos con cifra · cómo está hecho · limitaciones · qué harías después.'],
+['¿Por qué poner limitaciones en el README?','Demuestran que entiendes los datos: nadie espera datos perfectos, esperan que sepas dónde fallan.'],
+['Crecimiento del beneficio entre 2023 (G2) y 2025 (G4), en %','<code>=G4/G2-1</code> con formato %.'],
+['¿Cuántos elementos tiene la lista que derrama I2?','<code>=FILAS(I2#)</code> · ROWS']],
+en:[
+['This is a <b>limitation</b> of the dataset.','Esta es una limitación del dataset.'],
+['The <b>bottom line</b> is that BBVA is the most efficient bank.','La conclusión es que BBVA es el banco más eficiente.'],
+['The data <b>comes from</b> the banks\' annual reports.','Los datos salen de los informes anuales de los bancos.'],
+['<b>Net attributable profit</b> reached a record high.','El beneficio atribuido alcanzó un récord.'],
+['In <b>next steps</b>, I explain what I would do with more time.','En «próximos pasos» explico qué haría con más tiempo.']]},
+
+sab:{datos:[
+['¿Para qué sirve PostgreSQL y para qué DBeaver?','PostgreSQL es la base de datos donde viven los datos; DBeaver, el programa donde escribes las consultas y ves los resultados.'],
+['En SQL, ¿cómo te refieres a una columna?','Por su nombre (<code>categoria</code>), no por su letra (L).'],
+['FILTRAR los movimientos de Restaurantes, en SQL','<code>SELECT * FROM movimientos WHERE categoria = \'Restaurantes\';</code>'],
+['Gasto por categoría (UNICOS + SUMAR.SI.CONJUNTO), en SQL','<code>SELECT categoria, SUM(gasto) FROM movimientos GROUP BY categoria;</code>'],
+['Gasto por categoría de mayor a menor, en SQL','<code>SELECT categoria, SUM(gasto) AS total FROM movimientos GROUP BY categoria ORDER BY total DESC;</code>']],
+en:[
+['I <b>published</b> my first dashboard on GitHub.','He publicado mi primer dashboard en GitHub.'],
+['I <b>reached</b> my first <b>milestone</b>.','He alcanzado mi primer hito.'],
+['A <b>database</b> stores data in <b>tables</b>.','Una base de datos guarda los datos en tablas.'],
+['Next week I will write my first SQL <b>query</b>.','La semana que viene escribiré mi primera consulta SQL.'],
+['The ECB <b>cut interest rates</b> in 2025.','El BCE bajó los tipos de interés en 2025.']]}};
+
 export default {
   num: 2,
   titulo: 'Tablas dinámicas, fórmulas de matriz y primer dashboard: los tres grandes bancos',
@@ -326,8 +409,7 @@ export default {
   archivos: [
     ['bancos_ibex.xlsx', 'datos/semana-02/bancos_ibex.xlsx', 'El libro con el que trabajas: 45 filas, Santander, BBVA y CaixaBank, 2023-2025, 5 conceptos de la cuenta de resultados, en millones de euros'],
     ['bancos_ibex.csv', 'datos/semana-02/bancos_ibex.csv', 'Los mismos datos en CSV (separador ;)'],
-    ['Mazo Anki «Datos»', 'datos/semana-02/anki/anki_datos_semana2.txt', 'Para importar en Anki (Archivo › Importar)'],
-    ['Mazo Anki «English»', 'datos/semana-02/anki/anki_english_semana2.txt', 'Vocabulario de banca y dashboards en inglés'],
+    ['Tarjetas de cada clase', 'datos/semana-02/anki/tarjetas_semana2.txt', '5 de datos y 5 de inglés por día, para importar en Anki (Archivo › Importar)'],
     ['Fuentes de las cifras', 'datos/semana-02/fuentes.txt', 'De qué informe sale cada cifra'],
     ['Soluciones del reto', 'datos/semana-02/soluciones_reto_viernes.txt', 'No lo abras hasta terminar el reto del viernes'],
   ],
@@ -338,13 +420,14 @@ export default {
 <div class="files">
 <div><code>bancos_ibex.xlsx</code><br>3 bancos × 3 años × 5 conceptos, en millones de euros (también en .csv)</div>
 <div><code>fuentes.txt</code><br>de qué informe sale cada cifra</div>
-<div><code>anki/</code><br>dos mazos para importar en Anki</div>
+<div><code>anki/</code><br>las tarjetas de cada clase, para importar en Anki</div>
 <div><code>soluciones_reto_viernes.txt</code><br>no lo abras hasta el viernes</div>
 </div>
 <p style="margin-top:12px"><b>Las tres reglas siguen:</b> no toques las columnas originales, primero lo intentas tú y luego la IA, y si te atascas más de 10 minutos abre «Si algo falla».</p>
 <p>Al final del cuaderno tienes el <a href="#columnas" data-scroll>mapa de columnas</a> de las hojas Datos, Ratios y Dashboard del proyecto.</p>`,
   R,
   dias: DAYS,
+  tarjetas: TARJETAS,
   columnas: {
     intro: 'Hojas del proyecto 1 (P1 Bancos IBEX). Las fórmulas del cuaderno usan estas letras: si una columna tuya acaba en otra letra, cámbiala en la fórmula.',
     cabecera: ['Hoja y col.', 'Nombre (fila 1)', 'Fórmula en la fila 2', 'Día'],

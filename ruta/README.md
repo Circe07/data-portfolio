@@ -32,6 +32,7 @@ ruta/
     helpers.js             H() para los desplegables «Cómo hacerlo», M() para menús
     semanas/semana-01.js   cuaderno día a día de la semana 1
   datos/semana-01/         CSV, mazos de Anki y soluciones de la semana 1
+  herramientas/anki.mjs    genera los .txt de Anki de cada semana a partir de sus tarjetas
   manifest.webmanifest, sw.js, icons/   para instalarla como app
 ```
 
@@ -40,6 +41,13 @@ ruta/
 1. Copia `contenido/semanas/semana-01.js` como `semana-NN.js` y cambia `num`, `titulo`, días, pasos y ejercicios.
 2. Pon sus archivos en `datos/semana-NN/`.
 3. Añade `NN` a `SEMANAS_DETALLADAS` en `contenido/ruta.js`.
+4. **Tarjetas de repaso (obligatorio):** cada día con clase (lunes a sábado) lleva 5 tarjetas de datos y 5 de inglés
+   ya hechas sobre lo que se ve ese día, en `TARJETAS` dentro de `semana-NN.js` (exportado como `tarjetas`):
+   `lun:{datos:[[pregunta, respuesta]×5], en:[[frase en inglés con la palabra clave en <b>, traducción]×5]}`.
+   Las de datos, con la fórmula en español y su nombre en inglés; nada de pedirle al alumno que cree tarjetas.
+   La web las muestra al final del día (con descarga del día para Anki). Después ejecuta
+   `node herramientas/anki.mjs` para generar `datos/semana-NN/anki/tarjetas_semanaN.txt` (mazos Datos y English,
+   etiquetas por día, id fijo para que reimportar no duplique) y añádelo a `archivos`.
 
 Las semanas que no están en `SEMANAS_DETALLADAS` se muestran como esquema con lo que dice `ruta.js`.
 
