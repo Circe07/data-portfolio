@@ -1,0 +1,65 @@
+#separator:tab
+#html:true
+#deck column:3
+#tags column:4
+#guid column:5
+¿Qué es una tabla dinámica, en una frase?	Un GROUP BY con ratón: eliges qué va en filas, columnas y valores, y Excel agrupa y resume. · PivotTable	Datos	ruta s02 s02-lun	ruta-s02-lun-d1
+Tabla dinámica: ¿cuáles son sus 4 áreas?	Filas, Columnas, Valores y Filtros.	Datos	ruta s02 s02-lun	ruta-s02-lun-d2
+Tabla dinámica: ver cada importe como peso sobre el total	Valores › Configuración de campo de valor › Mostrar valores como › % del total general.	Datos	ruta s02 s02-lun	ruta-s02-lun-d3
+¿Qué forma tienen que tener los datos para una tabla dinámica?	«En largo»: una fila por movimiento, una columna por campo y la cabecera en la fila 1.	Datos	ruta s02 s02-lun	ruta-s02-lun-d4
+Han cambiado los datos y la tabla dinámica no lo refleja	Clic derecho en la tabla › <b>Actualizar</b>. La tabla no toca los datos: si sale rara, bórrala y créala de nuevo.	Datos	ruta s02 s02-lun	ruta-s02-lun-d5
+I created a <b>pivot table</b> to summarise the data.	He creado una tabla dinámica para resumir los datos.	English	ruta s02 s02-lun	ruta-s02-lun-e1
+Each row is one <b>record</b>; each column is one <b>field</b>.	Cada fila es un registro; cada columna, un campo.	English	ruta s02 s02-lun	ruta-s02-lun-e2
+Drag the category to <b>Rows</b> and the month to <b>Columns</b>.	Arrastra la categoría a Filas y el mes a Columnas.	English	ruta s02 s02-lun	ruta-s02-lun-e3
+Show the values as a <b>percentage of the grand total</b>.	Muestra los valores como porcentaje del total general.	English	ruta s02 s02-lun	ruta-s02-lun-e4
+The <b>grand total</b> matches the summary sheet.	El total general coincide con la hoja de resumen.	English	ruta s02 s02-lun	ruta-s02-lun-e5
+¿Qué es una segmentación de datos?	Un panel de botones que filtra una tabla dinámica y su gráfico a la vez (Insertar › Segmentación de datos). · slicer	Datos	ruta s02 s02-mar	ruta-s02-mar-d1
+FILTRAR con dos condiciones a la vez («y»)	Se multiplican: <code>=FILTRAR(A2:O374;(L2:L374="Restaurantes")*(M2:M374="2026-05"))</code> · FILTER	Datos	ruta s02 s02-mar	ruta-s02-mar-d2
+¿Qué significa A2# en una fórmula?	Toda la lista que derrama la fórmula de A2, crezca o encoja (referencia de desbordamiento).	Datos	ruta s02 s02-mar	ruta-s02-mar-d3
+Ordeno un bloque por su 2.ª columna, de mayor a menor	<code>=ORDENAR(A2:C20;2;-1)</code> · SORT	Datos	ruta s02 s02-mar	ruta-s02-mar-d4
+Equivalente en SQL de FILTRAR / UNICOS + SUMAR.SI.CONJUNTO / ORDENAR	WHERE / GROUP BY / ORDER BY	Datos	ruta s02 s02-mar	ruta-s02-mar-d5
+Use a <b>slicer</b> to filter the dashboard by month.	Usa una segmentación para filtrar el dashboard por mes.	English	ruta s02 s02-mar	ruta-s02-mar-e1
+The formula <b>spills</b> into the cells below.	La fórmula se derrama en las celdas de abajo.	English	ruta s02 s02-mar	ruta-s02-mar-e2
+<b>Filter</b> the rows where the amount is greater than 100.	Filtra las filas en las que el importe es mayor que 100.	English	ruta s02 s02-mar	ruta-s02-mar-e3
+<b>Sort</b> the results <b>in descending order</b>.	Ordena los resultados de mayor a menor.	English	ruta s02 s02-mar	ruta-s02-mar-e4
+I got a <b>#SPILL!</b> error because the cells below weren't empty.	Me salió #¡DESBORDAMIENTO! porque las celdas de abajo no estaban vacías.	English	ruta s02 s02-mar	ruta-s02-mar-e5
+¿Qué fija $A2? ¿Y C$1?	$A2 fija la columna A (la fila se mueve). C$1 fija la fila 1 (la columna se mueve). Así una sola fórmula rellena toda una tabla.	Datos	ruta s02 s02-mie	ruta-s02-mie-d1
+Ratio de eficiencia de un banco	Gastos de explotación / margen bruto. Cuanto más baja, mejor (gran banca española ≈ 40 %).	Datos	ruta s02 s02-mie	ruta-s02-mie-d2
+Peso del margen de intereses	Margen de intereses / margen bruto: cuánto depende el banco de prestar dinero. Si el BCE baja los tipos, lo nota más.	Datos	ruta s02 s02-mie	ruta-s02-mie-d3
+Margen neto de un banco	Beneficio atribuido / margen bruto: de cada 100 € de ingresos, cuántos acaban como beneficio.	Datos	ruta s02 s02-mie	ruta-s02-mie-d4
+Cifras «estatutarias» frente a «ordinarias»	Estatutarias = las oficiales. Ordinarias = sin efectos extraordinarios. Anota siempre cuál usas.	Datos	ruta s02 s02-mie	ruta-s02-mie-d5
+<b>Net interest income</b> fell at some banks in 2025.	El margen de intereses bajó en algunos bancos en 2025.	English	ruta s02 s02-mie	ruta-s02-mie-e1
+<b>Gross income</b> grew <b>year over year</b>.	El margen bruto creció interanualmente.	English	ruta s02 s02-mie	ruta-s02-mie-e2
+<b>Operating expenses</b> include staff and IT costs.	Los gastos de explotación incluyen personal y tecnología.	English	ruta s02 s02-mie	ruta-s02-mie-e3
+The bank sets aside <b>loan-loss provisions</b>.	El banco reserva provisiones para insolvencias.	English	ruta s02 s02-mie	ruta-s02-mie-e4
+I <b>double-checked</b> the figures against the annual report.	He comprobado las cifras con el informe anual.	English	ruta s02 s02-mie	ruta-s02-mie-e5
+Dashboard: ¿cuántas preguntas responde?	Una. Todo lo que no ayude a contestarla, fuera.	Datos	ruta s02 s02-jue	ruta-s02-jue-d1
+Dashboard: ¿qué va arriba y qué abajo?	Arriba los KPI en grande; debajo, los gráficos que los explican. Se lee de arriba abajo y de izquierda a derecha.	Datos	ruta s02 s02-jue	ruta-s02-jue-d2
+¿Gráfico de columnas o de líneas?	Columnas para comparar categorías (bancos); líneas para la evolución en el tiempo (años).	Datos	ruta s02 s02-jue	ruta-s02-jue-d3
+Título de un gráfico	La conclusión, no la descripción: «BBVA es el más eficiente desde 2023» mejor que «Eficiencia por banco».	Datos	ruta s02 s02-jue	ruta-s02-jue-d4
+Crecimiento respecto al año anterior (2024 en C3, 2023 en C2)	<code>=C3/C2-1</code> con formato %. El primer año se deja vacío.	Datos	ruta s02 s02-jue	ruta-s02-jue-d5
+Which bank <b>performs best</b>?	¿Qué banco lo hace mejor?	English	ruta s02 s02-jue	ruta-s02-jue-e1
+<b>KPI</b> stands for key performance indicator.	KPI significa indicador clave de rendimiento.	English	ruta s02 s02-jue	ruta-s02-jue-e2
+Pick a bank from the <b>drop-down list</b>.	Elige un banco en la lista desplegable.	English	ruta s02 s02-jue	ruta-s02-jue-e3
+Use a <b>line chart</b> to show the <b>trend</b> over time.	Usa un gráfico de líneas para mostrar la evolución en el tiempo.	English	ruta s02 s02-jue	ruta-s02-jue-e4
+The chart <b>title</b> should state the <b>key takeaway</b>.	El título del gráfico debe decir la conclusión principal.	English	ruta s02 s02-jue	ruta-s02-jue-e5
+¿Qué tiene que ver primero un reclutador en tu README?	La pregunta, la conclusión y una captura del dashboard. Le dedica unos 30 segundos.	Datos	ruta s02 s02-vie	ruta-s02-vie-d1
+Estructura del README de un proyecto de portfolio	Pregunta · conclusión en 2 líneas · captura · datos y fuentes · 3 hallazgos con cifra · cómo está hecho · limitaciones · qué harías después.	Datos	ruta s02 s02-vie	ruta-s02-vie-d2
+¿Por qué poner limitaciones en el README?	Demuestran que entiendes los datos: nadie espera datos perfectos, esperan que sepas dónde fallan.	Datos	ruta s02 s02-vie	ruta-s02-vie-d3
+Crecimiento del beneficio entre 2023 (G2) y 2025 (G4), en %	<code>=G4/G2-1</code> con formato %.	Datos	ruta s02 s02-vie	ruta-s02-vie-d4
+¿Cuántos elementos tiene la lista que derrama I2?	<code>=FILAS(I2#)</code> · ROWS	Datos	ruta s02 s02-vie	ruta-s02-vie-d5
+This is a <b>limitation</b> of the dataset.	Esta es una limitación del dataset.	English	ruta s02 s02-vie	ruta-s02-vie-e1
+The <b>bottom line</b> is that BBVA is the most efficient bank.	La conclusión es que BBVA es el banco más eficiente.	English	ruta s02 s02-vie	ruta-s02-vie-e2
+The data <b>comes from</b> the banks' annual reports.	Los datos salen de los informes anuales de los bancos.	English	ruta s02 s02-vie	ruta-s02-vie-e3
+<b>Net attributable profit</b> reached a record high.	El beneficio atribuido alcanzó un récord.	English	ruta s02 s02-vie	ruta-s02-vie-e4
+In <b>next steps</b>, I explain what I would do with more time.	En «próximos pasos» explico qué haría con más tiempo.	English	ruta s02 s02-vie	ruta-s02-vie-e5
+¿Para qué sirve PostgreSQL y para qué DBeaver?	PostgreSQL es la base de datos donde viven los datos; DBeaver, el programa donde escribes las consultas y ves los resultados.	Datos	ruta s02 s02-sab	ruta-s02-sab-d1
+En SQL, ¿cómo te refieres a una columna?	Por su nombre (<code>categoria</code>), no por su letra (L).	Datos	ruta s02 s02-sab	ruta-s02-sab-d2
+FILTRAR los movimientos de Restaurantes, en SQL	<code>SELECT * FROM movimientos WHERE categoria = 'Restaurantes';</code>	Datos	ruta s02 s02-sab	ruta-s02-sab-d3
+Gasto por categoría (UNICOS + SUMAR.SI.CONJUNTO), en SQL	<code>SELECT categoria, SUM(gasto) FROM movimientos GROUP BY categoria;</code>	Datos	ruta s02 s02-sab	ruta-s02-sab-d4
+Gasto por categoría de mayor a menor, en SQL	<code>SELECT categoria, SUM(gasto) AS total FROM movimientos GROUP BY categoria ORDER BY total DESC;</code>	Datos	ruta s02 s02-sab	ruta-s02-sab-d5
+I <b>published</b> my first dashboard on GitHub.	He publicado mi primer dashboard en GitHub.	English	ruta s02 s02-sab	ruta-s02-sab-e1
+I <b>reached</b> my first <b>milestone</b>.	He alcanzado mi primer hito.	English	ruta s02 s02-sab	ruta-s02-sab-e2
+A <b>database</b> stores data in <b>tables</b>.	Una base de datos guarda los datos en tablas.	English	ruta s02 s02-sab	ruta-s02-sab-e3
+Next week I will write my first SQL <b>query</b>.	La semana que viene escribiré mi primera consulta SQL.	English	ruta s02 s02-sab	ruta-s02-sab-e4
+The ECB <b>cut interest rates</b> in 2025.	El BCE bajó los tipos de interés en 2025.	English	ruta s02 s02-sab	ruta-s02-sab-e5

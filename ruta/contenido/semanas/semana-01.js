@@ -57,6 +57,7 @@ err:['Ver triángulos verdes es normal: no pulses «Convertir en número». Mañ
 'En Anki: '+M('Archivo › Importar')+' y elige <code>anki_datos_semana1.txt</code> (en <code>semanas/semana-01/anki/</code>).',
 'El archivo ya trae el mazo y el separador configurados: solo pulsa <b>Importar</b>.',
 'Repite con <code>anki_english_semana1.txt</code>.',
+'Importa también <code>tarjetas_semana1.txt</code> (en <code>ruta/datos/semana-01/anki/</code>): son las tarjetas de cada clase, 5 de datos y 5 de inglés por día, que también ves al final de cada día en la web.',
 'Pulsa <b>Sincronizar</b> (arriba a la derecha) con la misma cuenta de AnkiWeb que usas en AnkiDroid. En el móvil, sincroniza también.'],
 ver:'Dos mazos nuevos, <b>Datos</b> y <b>English</b>, en el PC y en el móvil. Si ya los importaste el lunes, Anki no los duplica: puedes saltarte este paso.',
 err:['Si te pide iniciar sesión al sincronizar, usa la cuenta de AnkiWeb del móvil. Si no tienes, créala gratis en ankiweb.net.']})]],
@@ -106,11 +107,11 @@ err:['<code>#¡VALOR!</code> en las fechas con barras: la configuración regiona
 ver:'En el filtro de categoria_txt, cada categoría sale <b>una sola vez</b> (Compras, Facturas, Ingresos, Restaurantes…) más «(Vacías)». Compáralo con la flechita de la columna E. Después quita el filtro con el mismo botón.',
 err:['Si sigue habiendo dos «Supermercado» iguales, revisa que la fórmula apunta a E2 y no a otra columna.']})],
 [15,'Duplicados: ejercicio 2','Primero cuentas (columna J), después borras. Todo el detalle está en el desplegable del ejercicio.'],
-[10,'Guarda una copia en tu repo y crea 3 tarjetas de Anki','',H({p:[
+[10,'Guarda una copia en tu repo y repasa las tarjetas de hoy','',H({p:[
 'Excel para la web guarda solo en OneDrive, pero conviene dejar una copia en GitHub: menú '+M('Archivo › Guardar como › Descargar una copia')+'.',
 'Mueve el archivo descargado a <code>data-portfolio/semanas/semana-01/mis-ejercicios/</code> y llámalo <code>movimientos_2026.xlsx</code>.',
 'En la terminal, desde la carpeta del repo: <code>git add .</code>, después <code>git commit -m "Semana 1: limpieza martes"</code> y <code>git push</code>.',
-'En Anki (PC), pulsa <b>Añadir</b>, elige el mazo Datos y crea 3 tarjetas con lo que más te ha costado. Ejemplo: «¿Por qué un número sale a la izquierda?» / «Porque es texto».'],
+'Repasa las 10 tarjetas de hoy (al final de la clase): intenta responder antes de abrir cada una.'],
 ver:'En github.com/Circe07/data-portfolio aparece el .xlsx dentro de <code>semanas/semana-01/mis-ejercicios/</code>.'})]],
 ex:[['Ejercicio 2: contar y quitar duplicados',`<ol><li>Cuenta cuántas veces aparece cada id. ¿Cuántas filas muestran un 2?</li><li>Quita los duplicados. ¿Cuántas filas quedan?</li><li>Suma importe_ok. Apunta el resultado: lo usarás el jueves.</li></ol>`,
 `1) 28 filas con un 2: son 14 parejas. 2) Quedan 373 filas de datos (la última fila con datos pasa a ser la 374). 3) La suma debe ser 1.996,02 €, el saldo neto del año. Si te sale otra cifra, hay importes que no se han convertido: filtra la columna G buscando #¡VALOR!.`,
@@ -125,7 +126,7 @@ H({p:[
 '<b>Sumar.</b> En una celda vacía, por ejemplo <b>L1</b>: <code>=SUMA(G2:G388)</code>. Apunta el resultado y borra L1.'],
 ver:'Paso 3: <b>28</b>. Paso 7: un mensaje del tipo «Se encontraron y quitaron 14 valores duplicados; quedan 373 valores únicos». La columna J pasa a tener solo unos. Paso 8: <b>1996,02</b>.',
 err:['Si Quitar duplicados dice que no encontró duplicados, habías marcado también las columnas G a J. Deshaz con <kbd>Ctrl</kbd>+<kbd>Z</kbd> y repite marcando solo A a F.','Si eliminó muchas más de 14, no marcaste «Mis datos tienen encabezados» o no seleccionaste todas las columnas: <kbd>Ctrl</kbd>+<kbd>Z</kbd> y repite.']})]],
-mob:['Anki: los dos mazos','Inglés: busca 3 palabras del CSV que no sepas decir en inglés y añádelas al mazo English']},
+mob:['Anki: los dos mazos','Inglés: lee en voz alta las 5 frases en inglés de las tarjetas de hoy']},
 
 {id:'mie',n:'Miércoles',d:'9 dic',h:'3 h',hito:'Resumen hecho',
 goal:'Enriquecer los datos con el mapa de comercios y construir tu primera hoja de resumen.',
@@ -186,7 +187,7 @@ err:['G2 incluye «Ingresos» con gasto 0: es correcto, la nómina es un ingreso
 ver:'11 columnas, una por mes, y la de mayo es la más alta. El título cuenta qué pasa, no «gastos frente a mes».',
 err:['Si salen dos series o los meses como números, revisa que seleccionaste A y C (no B) y que A son textos tipo 2026-01.']})],
 [15,'Bloque 2 · Ejercicio 4: comprueba tu Resumen','Compara cada cifra con el resultado esperado.'],
-[10,'Sube la versión del miércoles y crea 4 tarjetas de Anki','Igual que el martes: Archivo › Guardar como › Descargar una copia, lo guardas en mis-ejercicios (sustituye al anterior) y haces add, commit y push.']],
+[10,'Sube la versión del miércoles y repasa las tarjetas de hoy','Igual que el martes: Archivo › Guardar como › Descargar una copia, lo guardas en mis-ejercicios (sustituye al anterior) y haces add, commit y push.']],
 ex:[['Ejercicio 3: control de calidad del mapa',`Compara la categoría que escribió la persona (limpia, columna I) con la que da el mapa (columna L). ¿Cuántos «NO» hay? ¿Y cuántas «vacía»?`,
 `0 «NO» y 26 «vacía». Las categorías escritas a mano coincidían con el mapa una vez limpias, y las vacías quedan rellenadas por el mapa. Este tipo de comprobación cruzada es lo que distingue un análisis fiable de uno que «parece» correcto.`,
 H({p:[
@@ -198,7 +199,7 @@ ver:'0 y 26.'})],
 ['Ejercicio 4: comprueba tu hoja Resumen',`<ol><li>Ingresos y gastos de enero</li><li>Total de ingresos y de gastos del año</li><li>Mes con más gasto</li><li>Categoría con más gasto y segunda categoría</li><li>Comercio con más gasto sin contar el alquiler</li><li>Ticket medio del supermercado</li><li>¿Qué pasa en junio con los ingresos?</li></ol>`,
 `1) Enero: 2.155,02 € de ingresos y 1.998,02 € de gastos. 2) 24.880,74 € de ingresos y 22.884,72 € de gastos. 3) Mayo, con 2.391,41 €. 4) Vivienda (9.350,00 €) y Supermercado (5.168,02 €). 5) Mercadona, con 2.699,42 €. 6) 46,98 € de media en 110 compras. 7) Llegan 3.305,72 € por la paga extra. Esto es un hallazgo: sin ella, la tasa de ahorro media sería bastante menor.`,
 H({p:['1, 2, 3 y 7 salen de las columnas A a E y la fila 13.','4 sale de J2:K3, 5 de P2:Q3 (la primera fila es Alquiler, mira la segunda) y 6 de B16.','¿Cuántas compras de supermercado hay? <code>=CONTAR.SI(Datos!L2:L374;"Supermercado")</code>.']})]],
-mob:['Inglés: escribe 3 frases sobre lo que hiciste hoy («I cleaned…», «I created…») y añádelas al mazo English']},
+mob:['Inglés: escribe 3 frases sobre lo que hiciste hoy («I cleaned…», «I created…») usando palabras de las tarjetas']},
 
 {id:'jue',n:'Jueves',d:'10 dic',h:'1 h',hito:'Todo cuadra',
 goal:'Añadir el saldo acumulado y comprobar que todos tus totales cuadran entre sí.',
@@ -237,7 +238,7 @@ ver:'T8 (domingo) es el más alto: <b>4.798,38</b>. T9 = <b>22.884,72</b>.'})],
 ver:'Excel rechaza el texto y muestra un aviso. Al hacer clic en una celda de la columna C aparece un desplegable con las 10 categorías. Pulsa <kbd>Esc</kbd> o <kbd>Ctrl</kbd>+<kbd>Z</kbd> para dejar la celda como estaba.',
 err:['Si deja escribirlo después de un aviso, el estilo de error es «Advertencia» o «Información» en vez de «Detener».']})],
 [10,'Ejercicio 5: cuadres','Una celda que te dice sola si todo cuadra.'],
-[5,'Anki: 3 tarjetas, una de ellas sobre referencias absolutas']],
+[5,'Repasa las tarjetas de hoy, sobre todo la de referencias absolutas']],
 ex:[['Ejercicio 5: tres totales que deben ser iguales',`<ol><li>Gastos sumados por mes (Resumen!C13)</li><li>Gastos sumados por categoría (Resumen!H12)</li><li>Gastos sumados por día de la semana (Resumen!T9)</li><li>Haz una celda de control que diga CUADRA o REVISAR</li><li>¿Qué día de la semana se gasta más y por qué crees que es?</li></ol>`,
 `Los tres dan 22.884,72 € y la celda dice «CUADRA». El saldo de la última fila es 1.996,02 €. El domingo es el día con más gasto (4.798,38 €), pero ojo: no es porque se salga más. Es porque varios días 1, cuando se paga el alquiler, cayeron en domingo. Antes de sacar conclusiones, mira qué partidas grandes hay detrás de una cifra.`,
 H({p:[
@@ -260,7 +261,7 @@ steps:[
 'Pon un temporizador de 25 minutos en el móvil.',
 'Casi todo se resuelve con SUMAR.SI.CONJUNTO, CONTAR.SI.CONJUNTO o PROMEDIO.SI.CONJUNTO sobre las columnas de Datos. Mira el <a href="#columnas" data-scroll>mapa de columnas</a>.',
 'Si te atascas, abre «Pistas» dentro del ejercicio, no las soluciones.']})],
-[10,'Corrige con soluciones_reto_viernes.txt','Cada fallo se convierte en una tarjeta de Anki: la pregunta delante y la fórmula correcta detrás.'],
+[10,'Corrige con soluciones_reto_viernes.txt','Entiende cada fallo y vuelve a escribir la fórmula correcta sin mirar.'],
 [25,'Escribe <code>README.md</code> en mis-ejercicios','Usa la estructura del apunte. Tus 3 hallazgos pueden salir del reto.',H({p:[
 'Crea el archivo <code>semanas/semana-01/mis-ejercicios/README.md</code> en tu editor (VS Code o el que uses).',
 'Copia este esqueleto y rellénalo:<br><code>## Gastos personales 2026: ¿en qué se va el dinero?</code><br><code>**Conclusión:** …</code><br><code>### Datos y limpieza</code> (373 movimientos únicos de 387, 14 duplicados, 26 categorías vacías, 31 fechas en otro formato…)<br><code>### 3 hallazgos</code> (qué pasa + cifra + por qué importa)<br><code>### Cómo está hecho</code> (Excel: BUSCARX, SUMAR.SI.CONJUNTO…)<br><code>### Qué haría después</code>',
@@ -292,7 +293,7 @@ steps:[
 [20,'Repaso activo','Escribir de memoria fija mucho más que releer.',H({p:[
 'Abre un libro en blanco en Excel para la web (en OneDrive: + Agregar nuevo › Libro de Excel). No mires el de la semana.',
 'Escribe de memoria las 3 fórmulas que más te costaron (por ejemplo BUSCARX, SUMAR.SI.CONJUNTO con dos condiciones y el saldo acumulado).',
-'Ahora ábrelas en tu hoja de la semana y compara. Lo que no te salió, a Anki.']})],
+'Ahora ábrelas en tu hoja de la semana y compara. Lo que no te salió, rehazlo hasta que salga.']})],
 [15,'Pule el README y sube la versión final','Léelo como si fueras un reclutador: ¿se entiende sin abrir la hoja?',H({p:[
 'Descarga la versión final (Archivo › Guardar como › Descargar una copia) y sustituye la de mis-ejercicios.',
 'Repasa el README: conclusión arriba, cifras concretas, 3 hallazgos.',
@@ -344,6 +345,89 @@ const CHEAT=[
 ['UNICOS / ORDENAR','UNIQUE / SORT','Lista sin repetidos y ordenada (-1 = de mayor a menor)','=ORDENAR(G2:H11;2;-1)'],
 ['SUMA con $','SUM','Saldo acumulado: inicio fijo, final móvil','=SUMA($G$2:G2)']];
 
+// Tarjetas de repaso de cada clase: 5 de datos y 5 de inglés por día, ya hechas.
+// Se ven en la web al final de cada día y se descargan para Anki (por día o la semana entera).
+//   datos: [pregunta, respuesta]      en: [frase en inglés, traducción]
+// Los archivos de datos/semana-NN/anki/ se generan con: node herramientas/anki.mjs
+const TARJETAS={
+lun:{datos:[
+['¿Cuáles son los 5 pasos del trabajo de un analista?','Pregunta de negocio › datos › limpieza › análisis › contarlo. La limpieza suele llevarse más de la mitad del tiempo.'],
+['¿Por qué en España los CSV suelen ir separados por punto y coma?','Porque la coma ya se usa para los decimales (<code>-45,30</code>). Con el separador equivocado, todo acaba en una sola columna.'],
+['Un importe sale pegado a la izquierda de la celda y con un triangulito verde. ¿Qué pasa?','Excel lo trata como <b>texto</b>, no como número: no suma. Es un «número almacenado como texto».'],
+['Cuento las celdas que no están vacías en A2:A388','<code>=CONTARA(A2:A388)</code> · COUNTA'],
+['Cuento cuántas fechas de B2:B388 llevan guion (formato aaaa-mm-dd)','<code>=CONTAR.SI(B2:B388;"*-*")</code> · COUNTIF. El <code>*</code> es un comodín: «cualquier texto».']],
+en:[
+['Let\'s take a <b>first look</b> at the data before we <b>clean</b> it.','Echemos un primer vistazo a los datos antes de limpiarlos.'],
+['A CSV file is <b>plain text</b>: one <b>row</b> per line.','Un CSV es texto plano: una fila por línea.'],
+['The columns are separated by a <b>semicolon</b>, not a <b>comma</b>.','Las columnas van separadas por punto y coma, no por coma.'],
+['This number is <b>stored as text</b>, so SUM ignores it.','Este número está guardado como texto, así que SUMA no lo tiene en cuenta.'],
+['How many <b>blank cells</b> are there in this column?','¿Cuántas celdas vacías hay en esta columna?']]},
+
+mar:{datos:[
+['Convierto el texto <code>-850,00</code> de F2 en número, sin depender de la configuración regional','<code>=VALOR.NUMERO(F2;",";".")</code> · NUMBERVALUE. Primero el separador decimal, después el de miles.'],
+['Convierto la fecha escrita como texto en B2 en una fecha real','<code>=FECHANUMERO(B2)</code> · DATEVALUE. Para Excel una fecha es un número: los días desde 1899.'],
+['Quito los espacios sobrantes de E2 y dejo la primera letra en mayúscula','<code>=NOMPROPIO(ESPACIOS(E2))</code> · PROPER(TRIM()). Se lee de dentro hacia fuera.'],
+['Cuento cuántas veces aparece el id de esta fila en toda la columna A','<code>=CONTAR.SI($A$2:$A$388;A2)</code> · COUNTIF. Si da 2, la fila está duplicada.'],
+['¿Qué haces siempre antes de quitar duplicados?','<b>Contarlos.</b> Si no sabes cuántos había, no sabes si has borrado de más. Luego Datos › Quitar duplicados, marcando solo las columnas originales.']],
+en:[
+['I <b>converted</b> the text into a real <b>date</b>.','Convertí el texto en una fecha real.'],
+['There are <b>leading and trailing spaces</b> in this column.','Hay espacios al principio y al final en esta columna.'],
+['I <b>removed</b> 14 <b>duplicate rows</b>.','Eliminé 14 filas duplicadas.'],
+['Never <b>overwrite</b> the <b>raw data</b>: work in new columns.','Nunca sobrescribas los datos originales: trabaja en columnas nuevas.'],
+['The category names are <b>inconsistent</b>: some are <b>upper case</b> and some <b>lower case</b>.','Los nombres de categoría son incoherentes: unos en mayúsculas y otros en minúsculas.']]},
+
+mie:{datos:[
+['Busco el nombre limpio del comercio de D2 en la hoja Mapa y pongo «REVISAR» si no está','<code>=BUSCARX(ESPACIOS(D2);Mapa!$A$2:$A$100;Mapa!$B$2:$B$100;"REVISAR")</code> · XLOOKUP. Como <code>mapa.get(clave, "REVISAR")</code> en Python.'],
+['¿En qué orden van los argumentos de SUMAR.SI.CONJUNTO?','Primero el rango que se suma y después parejas de rango y condición: <code>=SUMAR.SI.CONJUNTO(qué_sumo; rango1; cond1; rango2; cond2)</code> · SUMIFS'],
+['Saco el mes de la fecha de H2 como texto ordenable («2026-03»)','<code>=TEXTO(H2;"aaaa-mm")</code> · TEXT. Una columna auxiliar de mes simplifica todas las sumas por mes.'],
+['Calculo el ticket medio del supermercado','<code>=PROMEDIO.SI.CONJUNTO(Datos!O2:O374;Datos!L2:L374;"Supermercado")</code> · AVERAGEIFS'],
+['¿Por qué se suman ingresos y gastos por separado?','Porque juntos se anulan (la nómina y el alquiler) y no ves nada. Columna tipo: <code>=SI(G2&gt;0;"Ingreso";"Gasto")</code>.']],
+en:[
+['I used a <b>lookup</b> to bring the category from the <b>mapping table</b>.','Usé una búsqueda para traer la categoría desde la tabla de mapeo.'],
+['I built a <b>summary sheet</b> with monthly <b>totals</b>.','Hice una hoja de resumen con totales mensuales.'],
+['What is the <b>average ticket</b> at the supermarket?','¿Cuál es el ticket medio en el supermercado?'],
+['<b>Housing</b> is the category with the <b>highest spending</b>.','Vivienda es la categoría con más gasto.'],
+['The chart <b>title</b> should state the <b>conclusion</b>.','El título del gráfico debería decir la conclusión.']]},
+
+jue:{datos:[
+['¿Qué diferencia hay entre A1, $A$1 y $A1?','A1 se mueve al copiar, $A$1 no se mueve nunca y $A1 fija solo la columna. <kbd>F4</kbd> alterna entre ellas.'],
+['Calculo el saldo acumulado fila a fila','<code>=SUMA($G$2:G2)</code> · SUM. Inicio fijo, final móvil. Antes, ordena por fecha.'],
+['¿Qué es «cuadrar» (conciliar) unos totales?','Calcular el mismo total por dos caminos y comprobar que da lo mismo. Si no coincide, algo se ha perdido.'],
+['Celda de control que dice si tres totales coinciden','<code>=SI(Y(ABS(C13-H12)&lt;0,01;ABS(C13-T9)&lt;0,01);"CUADRA";"REVISAR")</code> · IF, AND, ABS. Se deja un margen por los decimales.'],
+['¿Para qué sirve la validación de datos en el mapa?','Para que solo se puedan escribir las categorías buenas (Datos › Validación de datos › Lista). Es como una restricción en una base de datos.']],
+en:[
+['The <b>running balance</b> is the sum from the first row to the current one.','El saldo acumulado es la suma desde la primera fila hasta la actual.'],
+['Use an <b>absolute reference</b> so the range doesn\'t move.','Usa una referencia absoluta para que el rango no se mueva.'],
+['The totals <b>match</b>: everything <b>reconciles</b>.','Los totales coinciden: todo cuadra.'],
+['I added <b>data validation</b> to the category column.','Añadí validación de datos a la columna de categoría.'],
+['On which <b>day of the week</b> do we spend the most?','¿Qué día de la semana gastamos más?']]},
+
+vie:{datos:[
+['¿Cuáles son las 3 partes de un hallazgo?','Qué pasa, cuánto (con cifra) y por qué importa. «Vivienda se lleva el 40,9 % del gasto, así que cualquier ahorro real pasa por ahí».'],
+['¿Por dónde empieza el README de un análisis?','Por la conclusión, no por el código: quien lo lee decide en 30 segundos si sigue.'],
+['Estructura del README de la semana 1','Pregunta · datos y qué limpiaste (con cifras) · 3 hallazgos · cómo está hecho · qué harías después.'],
+['Sumo el gasto de Restaurantes solo en fin de semana (dia_semana con DIASEM(fecha;2))','<code>=SUMAR.SI.CONJUNTO(gasto;categoria;"Restaurantes";dia_semana;"&gt;=6")</code> · SUMIFS. Con el 2, sábado es 6 y domingo 7.'],
+['¿Qué porcentaje del gasto total es Vivienda?','Gasto de la categoría entre gasto total, con formato %: <code>=SUMAR.SI.CONJUNTO(gasto;categoria;"Vivienda")/SUMA(gasto)</code>']],
+en:[
+['Our <b>key finding</b> is that housing takes 41% of spending.','Nuestro hallazgo principal es que la vivienda se lleva el 41 % del gasto.'],
+['The <b>README</b> starts with the <b>conclusion</b>.','El README empieza por la conclusión.'],
+['I answered six out of eight questions <b>against the clock</b>.','Respondí seis de ocho preguntas contrarreloj.'],
+['What is the <b>largest single expense</b> apart from rent?','¿Cuál es el mayor gasto individual aparte del alquiler?'],
+['Which month had the lowest <b>savings rate</b>?','¿Qué mes tuvo la tasa de ahorro más baja?']]},
+
+sab:{datos:[
+['Margen de intereses de un banco','Lo que cobra por los préstamos menos lo que paga por los depósitos. Su negocio principal. · net interest income'],
+['Margen bruto','Margen de intereses + comisiones + otros ingresos. · gross income'],
+['Ratio de eficiencia','Gastos de explotación / margen bruto. Cuanto más baja, mejor. · efficiency ratio'],
+['Provisiones','El dinero que el banco reserva para préstamos que quizá no se cobren. · loan-loss provisions'],
+['Beneficio atribuido','Lo que queda para los accionistas. · attributable profit']],
+en:[
+['<b>Net interest income</b> is the bank\'s main business.','El margen de intereses es el negocio principal del banco.'],
+['A lower <b>efficiency ratio</b> means a more efficient bank.','Una ratio de eficiencia más baja significa un banco más eficiente.'],
+['The bank <b>set aside</b> provisions for <b>bad loans</b>.','El banco reservó provisiones para préstamos dudosos.'],
+['<b>Attributable profit</b> is what is left for <b>shareholders</b>.','El beneficio atribuido es lo que queda para los accionistas.'],
+['I <b>pushed</b> the final version to GitHub.','Subí la versión final a GitHub.']]}};
+
 export default {
   num: 1,
   titulo: 'Limpiar y resumir datos bancarios con Excel',
@@ -360,6 +444,7 @@ export default {
     ['mapa_comercios.csv', 'datos/semana-01/mapa_comercios.csv', 'Traduce cada comercio a su nombre limpio y su categoría'],
     ['Mazo Anki «Datos»', 'datos/semana-01/anki/anki_datos_semana1.txt', 'Para importar en Anki (Archivo › Importar)'],
     ['Mazo Anki «English»', 'datos/semana-01/anki/anki_english_semana1.txt', 'Vocabulario de datos en inglés'],
+    ['Tarjetas de cada clase', 'datos/semana-01/anki/tarjetas_semana1.txt', '5 de datos y 5 de inglés por día, para importar en Anki (van a los mazos Datos y English)'],
     ['Soluciones del reto', 'datos/semana-01/soluciones_reto_viernes.txt', 'No lo abras hasta terminar el reto del viernes'],
   ],
   antes: `<p><b>Programa: Excel para la web</b> (gratis, en el navegador, con tu cuenta Microsoft). Es el estándar en banca y finanzas. Todo el cuaderno está escrito para Excel para la web con los menús en español; si tienes Excel de escritorio, los pasos son los mismos.</p>
@@ -376,7 +461,7 @@ export default {
 <div class="files">
 <div><code>datos/movimientos_2026.xlsx</code><br>el libro con el que trabajas: 387 movimientos de una cuenta ficticia, con errores a propósito, y la hoja Mapa</div>
 <div><code>datos/movimientos_2026.csv</code> y <code>mapa_comercios.csv</code><br>los mismos datos en texto plano, para ver cómo es un CSV por dentro</div>
-<div><code>anki/</code><br>dos mazos para importar en Anki</div>
+<div><code>anki/</code><br>dos mazos base y las tarjetas de cada clase, para importar en Anki</div>
 <div><code>soluciones_reto_viernes.txt</code><br>no lo abras hasta el viernes</div>
 </div>
 <p style="margin-top:12px"><b>Tres reglas para esta semana.</b> Nunca toques las columnas originales (A a F): trabaja en columnas nuevas a la derecha. Primero lo intentas tú y solo después preguntas a la IA. Si te atascas más de 10 minutos, abre «Si algo falla» y luego el resultado esperado, entiende el porqué y sigue.</p>
@@ -384,6 +469,7 @@ export default {
 <p>Al final del cuaderno tienes un <a href="#columnas" data-scroll>mapa de columnas</a>: qué letra es cada columna que vas a crear. Tenlo a mano, todas las fórmulas lo usan.</p>`,
   R,
   dias: DAYS,
+  tarjetas: TARJETAS,
   columnas: {
     intro: 'Las fórmulas del cuaderno usan estas letras. Si una columna tuya acaba en otra letra, cambia la letra en la fórmula.',
     cabecera: ['Col.', 'Nombre (fila 1)', 'Fórmula en la fila 2', 'Día'],

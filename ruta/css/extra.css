@@ -197,3 +197,17 @@
 .pg-plan #nube-estado:empty{display:none}
 .pg-plan .cuenta{max-width:420px}
 .pg-plan .cuenta .field{margin:10px 0}
+
+/* Tarjetas de repaso de cada clase (5 de datos y 5 de inglés) */
+.pg-cuaderno .tarjetas{border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--soft)}
+.pg-cuaderno .tarjetas h3{margin-top:4px}
+.pg-cuaderno .tarjetas .sub{font-size:15px;color:var(--mute);margin:4px 0 8px}
+.pg-cuaderno .tarj-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pg-cuaderno .tarj-cols h4{margin:6px 0 4px;font-size:15px}
+.pg-cuaderno details.tarjeta{margin:6px 0;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 12px}
+.pg-cuaderno details.tarjeta summary{font-weight:400;color:var(--ink);list-style:none}
+.pg-cuaderno details.tarjeta summary b{font-weight:700}
+.pg-cuaderno details.tarjeta summary::-webkit-details-marker{display:none}
+.pg-cuaderno details.tarjeta[open] summary{color:var(--mute)}
+.pg-cuaderno details.tarjeta>div{margin-top:6px}
+.pg-cuaderno .enlace{font:inherit;color:var(--b);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}

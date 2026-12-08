@@ -1,0 +1,65 @@
+#separator:tab
+#html:true
+#deck column:3
+#tags column:4
+#guid column:5
+¿Cuáles son los 5 pasos del trabajo de un analista?	Pregunta de negocio › datos › limpieza › análisis › contarlo. La limpieza suele llevarse más de la mitad del tiempo.	Datos	ruta s01 s01-lun	ruta-s01-lun-d1
+¿Por qué en España los CSV suelen ir separados por punto y coma?	Porque la coma ya se usa para los decimales (<code>-45,30</code>). Con el separador equivocado, todo acaba en una sola columna.	Datos	ruta s01 s01-lun	ruta-s01-lun-d2
+Un importe sale pegado a la izquierda de la celda y con un triangulito verde. ¿Qué pasa?	Excel lo trata como <b>texto</b>, no como número: no suma. Es un «número almacenado como texto».	Datos	ruta s01 s01-lun	ruta-s01-lun-d3
+Cuento las celdas que no están vacías en A2:A388	<code>=CONTARA(A2:A388)</code> · COUNTA	Datos	ruta s01 s01-lun	ruta-s01-lun-d4
+Cuento cuántas fechas de B2:B388 llevan guion (formato aaaa-mm-dd)	<code>=CONTAR.SI(B2:B388;"*-*")</code> · COUNTIF. El <code>*</code> es un comodín: «cualquier texto».	Datos	ruta s01 s01-lun	ruta-s01-lun-d5
+Let's take a <b>first look</b> at the data before we <b>clean</b> it.	Echemos un primer vistazo a los datos antes de limpiarlos.	English	ruta s01 s01-lun	ruta-s01-lun-e1
+A CSV file is <b>plain text</b>: one <b>row</b> per line.	Un CSV es texto plano: una fila por línea.	English	ruta s01 s01-lun	ruta-s01-lun-e2
+The columns are separated by a <b>semicolon</b>, not a <b>comma</b>.	Las columnas van separadas por punto y coma, no por coma.	English	ruta s01 s01-lun	ruta-s01-lun-e3
+This number is <b>stored as text</b>, so SUM ignores it.	Este número está guardado como texto, así que SUMA no lo tiene en cuenta.	English	ruta s01 s01-lun	ruta-s01-lun-e4
+How many <b>blank cells</b> are there in this column?	¿Cuántas celdas vacías hay en esta columna?	English	ruta s01 s01-lun	ruta-s01-lun-e5
+Convierto el texto <code>-850,00</code> de F2 en número, sin depender de la configuración regional	<code>=VALOR.NUMERO(F2;",";".")</code> · NUMBERVALUE. Primero el separador decimal, después el de miles.	Datos	ruta s01 s01-mar	ruta-s01-mar-d1
+Convierto la fecha escrita como texto en B2 en una fecha real	<code>=FECHANUMERO(B2)</code> · DATEVALUE. Para Excel una fecha es un número: los días desde 1899.	Datos	ruta s01 s01-mar	ruta-s01-mar-d2
+Quito los espacios sobrantes de E2 y dejo la primera letra en mayúscula	<code>=NOMPROPIO(ESPACIOS(E2))</code> · PROPER(TRIM()). Se lee de dentro hacia fuera.	Datos	ruta s01 s01-mar	ruta-s01-mar-d3
+Cuento cuántas veces aparece el id de esta fila en toda la columna A	<code>=CONTAR.SI($A$2:$A$388;A2)</code> · COUNTIF. Si da 2, la fila está duplicada.	Datos	ruta s01 s01-mar	ruta-s01-mar-d4
+¿Qué haces siempre antes de quitar duplicados?	<b>Contarlos.</b> Si no sabes cuántos había, no sabes si has borrado de más. Luego Datos › Quitar duplicados, marcando solo las columnas originales.	Datos	ruta s01 s01-mar	ruta-s01-mar-d5
+I <b>converted</b> the text into a real <b>date</b>.	Convertí el texto en una fecha real.	English	ruta s01 s01-mar	ruta-s01-mar-e1
+There are <b>leading and trailing spaces</b> in this column.	Hay espacios al principio y al final en esta columna.	English	ruta s01 s01-mar	ruta-s01-mar-e2
+I <b>removed</b> 14 <b>duplicate rows</b>.	Eliminé 14 filas duplicadas.	English	ruta s01 s01-mar	ruta-s01-mar-e3
+Never <b>overwrite</b> the <b>raw data</b>: work in new columns.	Nunca sobrescribas los datos originales: trabaja en columnas nuevas.	English	ruta s01 s01-mar	ruta-s01-mar-e4
+The category names are <b>inconsistent</b>: some are <b>upper case</b> and some <b>lower case</b>.	Los nombres de categoría son incoherentes: unos en mayúsculas y otros en minúsculas.	English	ruta s01 s01-mar	ruta-s01-mar-e5
+Busco el nombre limpio del comercio de D2 en la hoja Mapa y pongo «REVISAR» si no está	<code>=BUSCARX(ESPACIOS(D2);Mapa!$A$2:$A$100;Mapa!$B$2:$B$100;"REVISAR")</code> · XLOOKUP. Como <code>mapa.get(clave, "REVISAR")</code> en Python.	Datos	ruta s01 s01-mie	ruta-s01-mie-d1
+¿En qué orden van los argumentos de SUMAR.SI.CONJUNTO?	Primero el rango que se suma y después parejas de rango y condición: <code>=SUMAR.SI.CONJUNTO(qué_sumo; rango1; cond1; rango2; cond2)</code> · SUMIFS	Datos	ruta s01 s01-mie	ruta-s01-mie-d2
+Saco el mes de la fecha de H2 como texto ordenable («2026-03»)	<code>=TEXTO(H2;"aaaa-mm")</code> · TEXT. Una columna auxiliar de mes simplifica todas las sumas por mes.	Datos	ruta s01 s01-mie	ruta-s01-mie-d3
+Calculo el ticket medio del supermercado	<code>=PROMEDIO.SI.CONJUNTO(Datos!O2:O374;Datos!L2:L374;"Supermercado")</code> · AVERAGEIFS	Datos	ruta s01 s01-mie	ruta-s01-mie-d4
+¿Por qué se suman ingresos y gastos por separado?	Porque juntos se anulan (la nómina y el alquiler) y no ves nada. Columna tipo: <code>=SI(G2&gt;0;"Ingreso";"Gasto")</code>.	Datos	ruta s01 s01-mie	ruta-s01-mie-d5
+I used a <b>lookup</b> to bring the category from the <b>mapping table</b>.	Usé una búsqueda para traer la categoría desde la tabla de mapeo.	English	ruta s01 s01-mie	ruta-s01-mie-e1
+I built a <b>summary sheet</b> with monthly <b>totals</b>.	Hice una hoja de resumen con totales mensuales.	English	ruta s01 s01-mie	ruta-s01-mie-e2
+What is the <b>average ticket</b> at the supermarket?	¿Cuál es el ticket medio en el supermercado?	English	ruta s01 s01-mie	ruta-s01-mie-e3
+<b>Housing</b> is the category with the <b>highest spending</b>.	Vivienda es la categoría con más gasto.	English	ruta s01 s01-mie	ruta-s01-mie-e4
+The chart <b>title</b> should state the <b>conclusion</b>.	El título del gráfico debería decir la conclusión.	English	ruta s01 s01-mie	ruta-s01-mie-e5
+¿Qué diferencia hay entre A1, $A$1 y $A1?	A1 se mueve al copiar, $A$1 no se mueve nunca y $A1 fija solo la columna. <kbd>F4</kbd> alterna entre ellas.	Datos	ruta s01 s01-jue	ruta-s01-jue-d1
+Calculo el saldo acumulado fila a fila	<code>=SUMA($G$2:G2)</code> · SUM. Inicio fijo, final móvil. Antes, ordena por fecha.	Datos	ruta s01 s01-jue	ruta-s01-jue-d2
+¿Qué es «cuadrar» (conciliar) unos totales?	Calcular el mismo total por dos caminos y comprobar que da lo mismo. Si no coincide, algo se ha perdido.	Datos	ruta s01 s01-jue	ruta-s01-jue-d3
+Celda de control que dice si tres totales coinciden	<code>=SI(Y(ABS(C13-H12)&lt;0,01;ABS(C13-T9)&lt;0,01);"CUADRA";"REVISAR")</code> · IF, AND, ABS. Se deja un margen por los decimales.	Datos	ruta s01 s01-jue	ruta-s01-jue-d4
+¿Para qué sirve la validación de datos en el mapa?	Para que solo se puedan escribir las categorías buenas (Datos › Validación de datos › Lista). Es como una restricción en una base de datos.	Datos	ruta s01 s01-jue	ruta-s01-jue-d5
+The <b>running balance</b> is the sum from the first row to the current one.	El saldo acumulado es la suma desde la primera fila hasta la actual.	English	ruta s01 s01-jue	ruta-s01-jue-e1
+Use an <b>absolute reference</b> so the range doesn't move.	Usa una referencia absoluta para que el rango no se mueva.	English	ruta s01 s01-jue	ruta-s01-jue-e2
+The totals <b>match</b>: everything <b>reconciles</b>.	Los totales coinciden: todo cuadra.	English	ruta s01 s01-jue	ruta-s01-jue-e3
+I added <b>data validation</b> to the category column.	Añadí validación de datos a la columna de categoría.	English	ruta s01 s01-jue	ruta-s01-jue-e4
+On which <b>day of the week</b> do we spend the most?	¿Qué día de la semana gastamos más?	English	ruta s01 s01-jue	ruta-s01-jue-e5
+¿Cuáles son las 3 partes de un hallazgo?	Qué pasa, cuánto (con cifra) y por qué importa. «Vivienda se lleva el 40,9 % del gasto, así que cualquier ahorro real pasa por ahí».	Datos	ruta s01 s01-vie	ruta-s01-vie-d1
+¿Por dónde empieza el README de un análisis?	Por la conclusión, no por el código: quien lo lee decide en 30 segundos si sigue.	Datos	ruta s01 s01-vie	ruta-s01-vie-d2
+Estructura del README de la semana 1	Pregunta · datos y qué limpiaste (con cifras) · 3 hallazgos · cómo está hecho · qué harías después.	Datos	ruta s01 s01-vie	ruta-s01-vie-d3
+Sumo el gasto de Restaurantes solo en fin de semana (dia_semana con DIASEM(fecha;2))	<code>=SUMAR.SI.CONJUNTO(gasto;categoria;"Restaurantes";dia_semana;"&gt;=6")</code> · SUMIFS. Con el 2, sábado es 6 y domingo 7.	Datos	ruta s01 s01-vie	ruta-s01-vie-d4
+¿Qué porcentaje del gasto total es Vivienda?	Gasto de la categoría entre gasto total, con formato %: <code>=SUMAR.SI.CONJUNTO(gasto;categoria;"Vivienda")/SUMA(gasto)</code>	Datos	ruta s01 s01-vie	ruta-s01-vie-d5
+Our <b>key finding</b> is that housing takes 41% of spending.	Nuestro hallazgo principal es que la vivienda se lleva el 41 % del gasto.	English	ruta s01 s01-vie	ruta-s01-vie-e1
+The <b>README</b> starts with the <b>conclusion</b>.	El README empieza por la conclusión.	English	ruta s01 s01-vie	ruta-s01-vie-e2
+I answered six out of eight questions <b>against the clock</b>.	Respondí seis de ocho preguntas contrarreloj.	English	ruta s01 s01-vie	ruta-s01-vie-e3
+What is the <b>largest single expense</b> apart from rent?	¿Cuál es el mayor gasto individual aparte del alquiler?	English	ruta s01 s01-vie	ruta-s01-vie-e4
+Which month had the lowest <b>savings rate</b>?	¿Qué mes tuvo la tasa de ahorro más baja?	English	ruta s01 s01-vie	ruta-s01-vie-e5
+Margen de intereses de un banco	Lo que cobra por los préstamos menos lo que paga por los depósitos. Su negocio principal. · net interest income	Datos	ruta s01 s01-sab	ruta-s01-sab-d1
+Margen bruto	Margen de intereses + comisiones + otros ingresos. · gross income	Datos	ruta s01 s01-sab	ruta-s01-sab-d2
+Ratio de eficiencia	Gastos de explotación / margen bruto. Cuanto más baja, mejor. · efficiency ratio	Datos	ruta s01 s01-sab	ruta-s01-sab-d3
+Provisiones	El dinero que el banco reserva para préstamos que quizá no se cobren. · loan-loss provisions	Datos	ruta s01 s01-sab	ruta-s01-sab-d4
+Beneficio atribuido	Lo que queda para los accionistas. · attributable profit	Datos	ruta s01 s01-sab	ruta-s01-sab-d5
+<b>Net interest income</b> is the bank's main business.	El margen de intereses es el negocio principal del banco.	English	ruta s01 s01-sab	ruta-s01-sab-e1
+A lower <b>efficiency ratio</b> means a more efficient bank.	Una ratio de eficiencia más baja significa un banco más eficiente.	English	ruta s01 s01-sab	ruta-s01-sab-e2
+The bank <b>set aside</b> provisions for <b>bad loans</b>.	El banco reservó provisiones para préstamos dudosos.	English	ruta s01 s01-sab	ruta-s01-sab-e3
+<b>Attributable profit</b> is what is left for <b>shareholders</b>.	El beneficio atribuido es lo que queda para los accionistas.	English	ruta s01 s01-sab	ruta-s01-sab-e4
+I <b>pushed</b> the final version to GitHub.	Subí la versión final a GitHub.	English	ruta s01 s01-sab	ruta-s01-sab-e5

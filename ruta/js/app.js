@@ -336,8 +336,38 @@ function diaHTML(sem, d) {
     (d.note ? '<div class="note">' + fill(d.note, sem.R) + '</div>' : '') +
     (d.steps.length ? '<h3>Pasos</h3><ul class="steps">' + d.steps.map((s, i) => pasoHTML(sem, pre + '-s' + i, s[0], s[1], s[2], s[3])).join('') + '</ul>' : '') +
     d.ex.map(e => '<div class="ex"><h3>' + e[0] + '</h3>' + fill(e[1], sem.R) + (e[3] ? '<details class="how"><summary>' + (e[4] || 'Cómo hacerlo, paso a paso') + '</summary><div>' + fill(e[3], sem.R) + '</div></details>' : '') + '<details><summary>Ver resultado esperado</summary><div>' + fill(e[2], sem.R) + '</div></details></div>').join('') +
+    tarjetasHTML(sem, d) +
     (d.mob.length ? '<div class="mob"><h3>En el móvil</h3><ul class="steps">' + d.mob.map((s, i) => pasoHTML(sem, pre + '-m' + i, 5, s, '', '')).join('') + '</ul></div>' : '');
 }
+/* Tarjetas de repaso de cada clase (sem.tarjetas[dia] = {datos:[[p,r]…], en:[[en,es]…]}).
+   El mismo formato de texto lo genera herramientas/anki.mjs para los archivos de la semana. */
+const rutaTarjetas = sem => 'datos/semana-' + pad(sem.num) + '/anki/tarjetas_semana' + sem.num + '.txt';
+function ankiTxt(sem, ids) {
+  const limpia = x => String(x).replace(/[\t\r\n]+/g, ' ');
+  const filas = ['#separator:tab', '#html:true', '#deck column:3', '#tags column:4', '#guid column:5'];
+  ids.forEach(id => {
+    const t = (sem.tarjetas || {})[id]; if (!t) return;
+    [['datos', 'Datos', 'd'], ['en', 'English', 'e']].forEach(([k, mazo, l]) => (t[k] || []).forEach((c, i) =>
+      filas.push([limpia(c[0]), limpia(c[1]), mazo, 'ruta s' + pad(sem.num) + ' s' + pad(sem.num) + '-' + id, 'ruta-s' + pad(sem.num) + '-' + id + '-' + l + (i + 1)].join('\t'))));
+  });
+  return filas.join('\n') + '\n';
+}
+function tarjetasHTML(sem, d) {
+  const t = (sem.tarjetas || {})[d.id]; if (!t) return '';
+  const col = (tit, cs) => '<div><h4>' + tit + '</h4>' + cs.map(c => '<details class="tarjeta"><summary>' + c[0] + '</summary><div>' + c[1] + '</div></details>').join('') + '</div>';
+  return '<div class="tarjetas"><h3>Tarjetas de repaso de hoy</h3><p class="sub">5 de datos y 5 de inglés sobre esta clase, ya hechas. Intenta responder y pulsa para ver la respuesta. Para Anki: ' +
+    '<button type="button" class="enlace" data-anki="' + sem.num + ':' + d.id + '">descargar las de hoy</button> o <a href="' + rutaTarjetas(sem) + '" download>las de toda la semana</a> (Archivo › Importar; no se duplican si importas las dos).</p>' +
+    '<div class="tarj-cols">' + col('Datos', t.datos || []) + col('English', t.en || []) + '</div></div>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-anki]'); if (!b) return;
+  const [n, id] = b.dataset.anki.split(':'), sem = cache[n];
+  if (!sem) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ankiTxt(sem, [id])], { type: 'text/plain;charset=utf-8' }));
+  a.download = 'tarjetas_semana' + n + '_' + id + '.txt'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 /** Marca/desmarca pasos y llama a «despues» para refrescar contadores. */
 function enlazarCasillas(raiz, despues) {
   raiz.addEventListener('change', e => {
