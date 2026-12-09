@@ -1,0 +1,15 @@
+#separator:tab
+#html:true
+#deck column:3
+#tags column:4
+#guid column:5
+Convierto el texto <code>-850,00</code> de F2 en número, sin depender de la configuración regional	<code>=VALOR.NUMERO(F2;",";".")</code> · NUMBERVALUE. Primero el separador decimal, después el de miles.	Datos	ruta s01 s01-mar	ruta-s01-mar-d1
+Convierto la fecha escrita como texto en B2 en una fecha real	<code>=FECHANUMERO(B2)</code> · DATEVALUE. Para Excel una fecha es un número: los días desde 1899.	Datos	ruta s01 s01-mar	ruta-s01-mar-d2
+Quito los espacios sobrantes de E2 y dejo la primera letra en mayúscula	<code>=NOMPROPIO(ESPACIOS(E2))</code> · PROPER(TRIM()). Se lee de dentro hacia fuera.	Datos	ruta s01 s01-mar	ruta-s01-mar-d3
+Cuento cuántas veces aparece el id de esta fila en toda la columna A	<code>=CONTAR.SI($A$2:$A$388;A2)</code> · COUNTIF. Si da 2, la fila está duplicada.	Datos	ruta s01 s01-mar	ruta-s01-mar-d4
+¿Qué haces siempre antes de quitar duplicados?	<b>Contarlos.</b> Si no sabes cuántos había, no sabes si has borrado de más. Luego Datos › Quitar duplicados, marcando solo las columnas originales.	Datos	ruta s01 s01-mar	ruta-s01-mar-d5
+I <b>converted</b> the text into a real <b>date</b>.	Convertí el texto en una fecha real.	English	ruta s01 s01-mar	ruta-s01-mar-e1
+There are <b>leading and trailing spaces</b> in this column.	Hay espacios al principio y al final en esta columna.	English	ruta s01 s01-mar	ruta-s01-mar-e2
+I <b>removed</b> 14 <b>duplicate rows</b>.	Eliminé 14 filas duplicadas.	English	ruta s01 s01-mar	ruta-s01-mar-e3
+Never <b>overwrite</b> the <b>raw data</b>: work in new columns.	Nunca sobrescribas los datos originales: trabaja en columnas nuevas.	English	ruta s01 s01-mar	ruta-s01-mar-e4
+The category names are <b>inconsistent</b>: some are <b>upper case</b> and some <b>lower case</b>.	Los nombres de categoría son incoherentes: unos en mayúsculas y otros en minúsculas.	English	ruta s01 s01-mar	ruta-s01-mar-e5
