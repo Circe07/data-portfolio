@@ -1,0 +1,45 @@
+#separator:tab
+#html:true
+#deck column:3
+#tags column:4
+#guid column:5
+¿Para qué sirve PostgreSQL y para qué DBeaver?	PostgreSQL es el servidor de base de datos (guarda los datos, va en segundo plano); DBeaver, el programa donde escribes las consultas y ves los resultados.	Datos	ruta s03 s03-lun	ruta-s03-lun-d1
+Esqueleto de una consulta SQL, en orden de escritura	SELECT · FROM · WHERE · GROUP BY · HAVING · ORDER BY · LIMIT	Datos	ruta s03 s03-lun	ruta-s03-lun-d2
+Contar las filas de la tabla movimientos	<code>SELECT COUNT(*) FROM movimientos;</code> · CONTARA	Datos	ruta s03 s03-lun	ruta-s03-lun-d3
+Lista de categorías sin repetir, en SQL	<code>SELECT DISTINCT categoria FROM movimientos;</code> · UNICOS	Datos	ruta s03 s03-lun	ruta-s03-lun-d4
+DBeaver: ejecutar la consulta del cursor / el script entero	<kbd>Ctrl</kbd>+<kbd>Intro</kbd> / <kbd>Alt</kbd>+<kbd>X</kbd>	Datos	ruta s03 s03-lun	ruta-s03-lun-d5
+A <b>database</b> stores data in <b>tables</b>.	Una base de datos guarda los datos en tablas.	English	ruta s03 s03-lun	ruta-s03-lun-e1
+I wrote my first SQL <b>query</b>.	He escrito mi primera consulta SQL.	English	ruta s03 s03-lun	ruta-s03-lun-e2
+<b>Run</b> the query and check the <b>output</b>.	Ejecuta la consulta y revisa el resultado.	English	ruta s03 s03-lun	ruta-s03-lun-e3
+The table has 373 <b>rows</b> and 9 <b>columns</b>.	La tabla tiene 373 filas y 9 columnas.	English	ruta s03 s03-lun	ruta-s03-lun-e4
+I <b>connected</b> DBeaver to the PostgreSQL <b>server</b>.	He conectado DBeaver al servidor de PostgreSQL.	English	ruta s03 s03-lun	ruta-s03-lun-e5
+Los gastos de más de 100 € que no son el alquiler	<code>SELECT * FROM movimientos WHERE gasto &gt; 100 AND comercio &lt;&gt; 'Alquiler';</code>	Datos	ruta s03 s03-mar	ruta-s03-mar-d1
+En SQL, ¿qué comillas llevan el texto y las fechas? ¿Y los números?	Texto y fechas: comillas simples (<code>'Gasto'</code>, <code>'2026-07-01'</code>). Números: sin comillas y con punto decimal.	Datos	ruta s03 s03-mar	ruta-s03-mar-d2
+¿Qué significa <code>LIKE 'M%'</code>? ¿Y ILIKE?	Empieza por M (% = cualquier cosa). ILIKE hace lo mismo sin distinguir mayúsculas.	Datos	ruta s03 s03-mar	ruta-s03-mar-d3
+¿BETWEEN incluye los extremos?	Sí: <code>BETWEEN '2026-07-01' AND '2026-07-31'</code> incluye el 1 y el 31.	Datos	ruta s03 s03-mar	ruta-s03-mar-d4
+Los 5 gastos más grandes, en SQL	<code>… ORDER BY gasto DESC LIMIT 5;</code> · ORDENAR(…;2;-1)	Datos	ruta s03 s03-mar	ruta-s03-mar-d5
+<b>Filter</b> the rows <b>where</b> the category is Restaurants.	Filtra las filas en las que la categoría es Restaurantes.	English	ruta s03 s03-mar	ruta-s03-mar-e1
+<b>Sort</b> the results <b>in descending order</b>.	Ordena los resultados de mayor a menor.	English	ruta s03 s03-mar	ruta-s03-mar-e2
+<b>Limit</b> the output to the <b>top five</b> rows.	Limita el resultado a las cinco primeras filas.	English	ruta s03 s03-mar	ruta-s03-mar-e3
+The condition must be true for <b>both</b> columns.	La condición tiene que cumplirse en las dos columnas.	English	ruta s03 s03-mar	ruta-s03-mar-e4
+Text values go <b>between single quotes</b>.	Los valores de texto van entre comillas simples.	English	ruta s03 s03-mar	ruta-s03-mar-e5
+Gasto total por categoría, de mayor a menor	<code>SELECT categoria, SUM(gasto) AS total FROM movimientos WHERE tipo = 'Gasto' GROUP BY categoria ORDER BY total DESC;</code>	Datos	ruta s03 s03-mie	ruta-s03-mie-d1
+La regla de oro del GROUP BY	Cada columna del SELECT, o está en el GROUP BY, o va dentro de una función de agregado (SUM, COUNT, AVG, MIN, MAX).	Datos	ruta s03 s03-mie	ruta-s03-mie-d2
+Media redondeada a 2 decimales, en SQL	<code>ROUND(AVG(gasto), 2)</code> · REDONDEAR(PROMEDIO(…);2)	Datos	ruta s03 s03-mie	ruta-s03-mie-d3
+¿Qué es GROUP BY en Excel?	Una tabla dinámica (o UNICOS + SUMAR.SI.CONJUNTO): agrupa por una columna y resume cada grupo.	Datos	ruta s03 s03-mie	ruta-s03-mie-d4
+DBeaver: meter un CSV en una tabla que ya existe	Clic derecho en la tabla › Import Data › CSV › delimitador, cabecera y UTF-8 › mapping «existing» › Proceed.	Datos	ruta s03 s03-mie	ruta-s03-mie-d5
+<b>Group</b> the rows <b>by</b> category.	Agrupa las filas por categoría.	English	ruta s03 s03-mie	ruta-s03-mie-e1
+<b>Aggregate functions</b> summarise each group.	Las funciones de agregado resumen cada grupo.	English	ruta s03 s03-mie	ruta-s03-mie-e2
+I <b>imported</b> the CSV file into a new <b>table</b>.	He importado el archivo CSV en una tabla nueva.	English	ruta s03 s03-mie	ruta-s03-mie-e3
+The <b>average</b> spend per transaction is 29.69 euros.	El gasto medio por movimiento es de 29,69 euros.	English	ruta s03 s03-mie	ruta-s03-mie-e4
+The <b>total</b> matches my Excel dashboard.	El total coincide con mi dashboard de Excel.	English	ruta s03 s03-mie	ruta-s03-mie-e5
+¿Diferencia entre WHERE y HAVING?	WHERE filtra filas antes de agrupar; HAVING filtra grupos después de agrupar (por ejemplo, <code>HAVING COUNT(*) &gt;= 20</code>).	Datos	ruta s03 s03-sab	ruta-s03-sab-d1
+Orden en que se ejecuta una consulta	FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT	Datos	ruta s03 s03-sab	ruta-s03-sab-d2
+¿Por qué el alias del SELECT no vale en el HAVING?	Porque el HAVING se ejecuta antes que el SELECT: el alias todavía no existe. Sí vale en el ORDER BY.	Datos	ruta s03 s03-sab	ruta-s03-sab-d3
+Comercios con 20 movimientos de gasto o más	<code>SELECT comercio, COUNT(*) FROM movimientos WHERE tipo = 'Gasto' GROUP BY comercio HAVING COUNT(*) &gt;= 20;</code>	Datos	ruta s03 s03-sab	ruta-s03-sab-d4
+Meses con ahorro negativo	<code>SELECT mes, SUM(importe) FROM movimientos GROUP BY mes HAVING SUM(importe) &lt; 0;</code>	Datos	ruta s03 s03-sab	ruta-s03-sab-d5
+What is the <b>difference between</b> WHERE and HAVING?	¿Qué diferencia hay entre WHERE y HAVING?	English	ruta s03 s03-sab	ruta-s03-sab-e1
+HAVING filters groups <b>after</b> the aggregation.	HAVING filtra grupos después de agregar.	English	ruta s03 s03-sab	ruta-s03-sab-e2
+The query <b>returns</b> five merchants.	La consulta devuelve cinco comercios.	English	ruta s03 s03-sab	ruta-s03-sab-e3
+I solved six <b>out of</b> eight queries.	Resolví seis de ocho consultas.	English	ruta s03 s03-sab	ruta-s03-sab-e4
+I <b>pushed</b> my SQL scripts to GitHub.	He subido mis scripts de SQL a GitHub.	English	ruta s03 s03-sab	ruta-s03-sab-e5

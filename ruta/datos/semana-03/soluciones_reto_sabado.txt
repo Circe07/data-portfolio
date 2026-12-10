@@ -1,0 +1,36 @@
+Soluciones del reto del sábado (semana 3). No las mires hasta terminar.
+Si tu consulta es distinta pero da el mismo resultado, también vale.
+
+1. Gasto total en Transporte: 1563.45 €
+   SELECT SUM(gasto) FROM movimientos WHERE categoria = 'Transporte';
+
+2. Bizum recibidos: 8, que suman 172.96 €
+   SELECT COUNT(*), SUM(importe) FROM movimientos WHERE comercio = 'Bizum' AND tipo = 'Ingreso';
+
+3. Gasto medio por movimiento en Restaurantes: 29.69 €
+   SELECT ROUND(AVG(gasto), 2) FROM movimientos WHERE categoria = 'Restaurantes';
+
+4. Mes con más gasto en Restaurantes: julio (2026-07), 382.49 €
+   SELECT mes, SUM(gasto) AS total FROM movimientos WHERE categoria = 'Restaurantes'
+   GROUP BY mes ORDER BY total DESC LIMIT 1;
+
+5. Comercios de Transporte con más de 300 €: Repsol 837.38 y Renfe 475.27 (TMB se queda en 250.80)
+   SELECT comercio, SUM(gasto) AS total FROM movimientos WHERE categoria = 'Transporte'
+   GROUP BY comercio HAVING SUM(gasto) > 300 ORDER BY total DESC;
+
+6. Meses con ahorro negativo: 4. Mayo -251.06, julio -177.11, marzo -51.77 y abril -41.37
+   SELECT mes, SUM(importe) AS ahorro FROM movimientos
+   GROUP BY mes HAVING SUM(importe) < 0 ORDER BY ahorro;
+
+7. Categorías de gasto con menos de 20 movimientos: Transferencias 6, Vivienda 11 y Salud 15
+   SELECT categoria, COUNT(*) AS n FROM movimientos WHERE tipo = 'Gasto'
+   GROUP BY categoria HAVING COUNT(*) < 20 ORDER BY n;
+
+8. Bancos con beneficio máximo de más de 10.000 M€: Santander 14101 y BBVA 10511
+   SELECT banco, MAX(importe_meur) AS maximo FROM bancos WHERE concepto = 'Beneficio atribuido'
+   GROUP BY banco HAVING MAX(importe_meur) > 10000 ORDER BY maximo DESC;
+
+Ejercicios de la semana:
+- Lunes: 20 comercios · gasto máximo 850 y mínimo 0 · suma de importes 1996.02
+- Martes: Glovo 35 · Supermercado de más de 50 €: 52 · Compras: Zara 118.48, 112.53 y 105.34
+- Miércoles: 3.º comercio Bonpreu 1501.06 (37) · margen bruto 2023-2025: Santander 174473, BBVA 101954, CaixaBank 46374 · 2025: 15 filas
