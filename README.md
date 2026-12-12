@@ -29,8 +29,8 @@ Plan completo: [plan/plan-general.html](plan/plan-general.html) (descárgalo y �
 | P1 | [Los tres grandes bancos del IBEX](proyectos/P1-bancos-ibex/) | Excel |
 | P2 | [Detección de fraude en transacciones](proyectos/P2-fraude-transacciones/) | PostgreSQL |
 | P3 | [Riesgo de crédito (Lending Club)](proyectos/P3-riesgo-credito/) | Power BI |
-| P4 | [Rentabilidad y riesgo del IBEX 35](proyectos/P4-rentabilidad-riesgo-ibex/) | Python |
-| P5 | [Neobanco: churn, LTV y test A/B](proyectos/P5-neobanco-churn-ltv/) | BigQuery + Python + Power BI |
+| P4 | [Rentabilidad y riesgo: S&P 500, Euro Stoxx 50 e IBEX 35](proyectos/P4-rentabilidad-riesgo-ibex/) | Python |
+| P5 | [Neobanco europeo: churn, LTV y test A/B](proyectos/P5-neobanco-churn-ltv/) | BigQuery + dbt + Python + Looker Studio |
 
 ## Estructura del repositorio
 

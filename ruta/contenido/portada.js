@@ -1,5 +1,5 @@
 // Texto del plan general. La «Guía de la ruta» (#/guia) muestra cada sección por su id (rutina,
-// proyectos, recursos, sector, stack, ingles, movil, empleo, fuentes) y las cifras (.figs).
+// proyectos, recursos, sector, stack, ingles, movil, empleo, remoto, fuentes) y las cifras (.figs).
 // Las partes dinámicas (#cards, #lib, #sal) las rellena js/app.js.
 
 export const HTML = `
@@ -11,7 +11,7 @@ export const HTML = `
 <div><b>~8 h</b><span>por semana: 1 h al día y 3 h los miércoles</span></div>
 <div><b>5</b><span>proyectos de portfolio, todos de finanzas</span></div>
 <div><b>6</b><span>hitos, también en tu Google Calendar</span></div>
-<div><b>B1+</b><span>meta de inglés: leer, escribir y presentar tus proyectos</span></div>
+<div><b>B1+ → B2</b><span>meta de inglés: B1+ para presentar tus proyectos, B2 para el remoto internacional</span></div>
 <div><b>28–36k €</b><span>junior en datos financieros, Barcelona</span></div>
 </div>
 <div class="map"><div class="fig" id="fig"><svg id="metro" role="img" aria-label="Plano de la ruta: 22 semanas en 5 líneas con 6 hitos"></svg></div></div>
@@ -21,7 +21,7 @@ export const HTML = `
 </div>
 </header>
 <nav class="scroll" aria-label="Secciones">
-<a href="#semana-1">Semana 1</a><a href="#rutina">Rutina semanal</a><a href="#semanas">Semana a semana</a><a href="#proyectos">Proyectos</a><a href="#recursos">Recursos</a><a href="#sector">Sector</a><a href="#stack">Stack</a><a href="#movil">Móvil</a><a href="#ingles">Inglés</a><a href="#empleo">CV y empleo</a><a href="#fuentes">Fuentes</a>
+<a href="#semana-1">Semana 1</a><a href="#rutina">Rutina semanal</a><a href="#semanas">Semana a semana</a><a href="#proyectos">Proyectos</a><a href="#recursos">Recursos</a><a href="#sector">Sector</a><a href="#stack">Stack</a><a href="#movil">Móvil</a><a href="#ingles">Inglés</a><a href="#empleo">CV y empleo</a><a href="#remoto">Remoto</a><a href="#fuentes">Fuentes</a>
 </nav>
 
 <section class="band alt" id="semana-1">
@@ -128,7 +128,7 @@ export const HTML = `
 <li><b>Git, GitHub y una web de portfolio.</b> Eres desarrollador web: un portfolio en GitHub Pages bien hecho te pone por delante de casi todos los candidatos.</li>
 <li><b>Métricas de negocio financiero.</b> P&amp;L, márgenes, morosidad, churn, LTV, rentabilidad y volatilidad. Saber qué preguntar vale tanto como saber programar.</li>
 <li><b>IA como copiloto, con reglas.</b> Primero lo resuelves tú, luego la IA revisa o propone alternativas, y siempre verificas el resultado contra los datos. Saber contarlo en entrevista suma.</li>
-<li><b>Una dosis de cloud.</b> El proyecto final usa BigQuery (sandbox gratuito) para que puedas poner un data warehouse en el CV. dbt se queda para después del primer empleo.</li>
+<li><b>El stack de las empresas internacionales.</b> BigQuery (sandbox gratuito) desde la semana 6, y en el proyecto final dbt para modelar con tests y Looker Studio para el dashboard: es lo que piden las ofertas remotas.</li>
 </ul>
 </div>
 </div>
@@ -158,11 +158,11 @@ export const HTML = `
 <div>
 <h2>Inglés: 15–20 minutos al día en las horas muertas del trabajo</h2>
 <p>Partes de un nivel básico-intermedio. En 20 semanas el objetivo realista no es hablar como nativo, sino tres cosas concretas que se notan en el sueldo y en las entrevistas: leer documentación técnica sin traductor, escribir tus README y tu CV en inglés, y presentar tus proyectos y tu pitch en voz alta.</p>
-<p>Cada semana tiene su tarea de inglés en el calendario, ligada a lo que estás aprendiendo de datos, así una práctica refuerza la otra. Desde la semana 15, una conversación semanal (intercambio de idiomas o clase) es lo que más acelera.</p>
+<p>Cada semana tiene su tarea de inglés en el calendario, ligada a lo que estás aprendiendo de datos, así una práctica refuerza la otra. Desde la semana 8, una conversación semanal (intercambio de idiomas o Tandem) es lo que más acelera. Para el remoto internacional la meta es B2: lo mides con el EF SET (gratis) en la semana 12 y otra vez en la 20.</p>
 </div>
 <ul class="k">
 <li><b>Semanas 1–7, base:</b> app diaria, Anki de vocabulario de datos, podcasts cortos y herramientas configuradas en inglés.</li>
-<li><b>Semanas 8–13, escribir y leer:</b> README, CV y artículos técnicos en inglés; vocabulario financiero.</li>
+<li><b>Semanas 8–13, escribir, leer y empezar a hablar:</b> desde la semana 7, README, commits y CV en inglés; vocabulario financiero; una conversación a la semana.</li>
 <li><b>Semanas 14–20, hablar:</b> pitch de 60 segundos, presentar proyectos en 2 minutos, simulacro de entrevista en inglés.</li>
 <li><b>Regla con la IA:</b> primero escribes tú, después te corrige. Al revés no aprendes.</li>
 <li><b>Por qué importa:</b> según Jobrise, entre perfiles parecidos el inglés supone entre 5k y 15k al año, y es la llave del remoto para empresas extranjeras (piden B2–C1).</li>
@@ -180,15 +180,15 @@ export const HTML = `
 <li>Titular: «Data Analyst · SQL, Python, Power BI · background en desarrollo de software».</li>
 <li>Tu experiencia como programador se reescribe en clave de datos: integraciones, automatizaciones, bases de datos, IA en flujos de trabajo.</li>
 <li>Sección de proyectos arriba, con una cifra o hallazgo en cada línea y enlace al repo.</li>
-<li>Versión en inglés desde el principio (para extranjero y multinacionales).</li>
+<li>Versión principal en inglés: una página, sin foto ni datos personales de más, con tu nivel EF SET. La española, para empresas locales.</li>
 </ul>
 </div>
 <div>
 <h3>LinkedIn</h3>
 <ul class="k">
-<li>Semana 8: titular, «Acerca de», banner y «Open to work» visible solo a reclutadores.</li>
+<li>Semana 8: perfil en inglés (titular, «About», banner) y «Open to work» visible solo a reclutadores, con trabajo remoto en España y EMEA.</li>
 <li>Un post por proyecto terminado, con captura del dashboard y la conclusión principal.</li>
-<li>Conecta con 5 analistas o reclutadores de datos a la semana en Barcelona, con nota corta.</li>
+<li>Conecta con 5 analistas o reclutadores de datos a la semana, en Barcelona y de empresas internacionales, con nota corta en inglés.</li>
 </ul>
 </div>
 <div>
@@ -196,7 +196,7 @@ export const HTML = `
 <ul class="k">
 <li>Semanas 14–17: 5 candidaturas a la semana; desde la 18: 10, priorizando banca, seguros, fintech y consultoras con clientes financieros.</li>
 <li>Portales: LinkedIn, InfoJobs, Tecnoempleo y las webs de empleo de las empresas.</li>
-<li>Remoto para empresas extranjeras desde España es posible (rangos más altos), pero pide inglés B2–C1.</li>
+<li>La mitad de las candidaturas, a empresas internacionales (en Barcelona o remoto EMEA). Detalle en la pestaña «Remoto».</li>
 <li>Seguimiento en un Sheet: empresa, fecha, estado, contacto. Es otro mini proyecto de datos.</li>
 </ul>
 </div>
@@ -204,13 +204,54 @@ export const HTML = `
 </div>
 </section>
 
-<section class="band alt" id="fuentes">
+<section class="band alt" id="remoto">
+<div class="wrap">
+<h2>Remoto internacional desde España: lo que piden y cómo te contratan</h2>
+<p>Hay ofertas reales abiertas a España, pero el remoto al 100 % para juniors escasea: solo un 2,8 % de las ofertas de analista que analizó 365 Data Science eran remotas. El camino más realista es entrar en una empresa internacional con oficina en Barcelona (remoto o híbrido, y todo en inglés) y dar el salto al remoto puro con 1-2 años de experiencia.</p>
+<div class="cols" style="margin-top:12px">
+<div>
+<h3>Lo que se repite en las ofertas</h3>
+<ul class="k">
+<li><b>SQL sobre un almacén en la nube:</b> BigQuery o Snowflake (Glovo, Booksy, Deel).</li>
+<li><b>Looker</b> o Tableau más que Power BI. Looker Studio es gratis y vale para el portfolio.</li>
+<li><b>dbt y git:</b> modelos versionados y con tests. Aquí tu pasado de desarrollador pesa mucho.</li>
+<li><b>A/B testing</b> y estadística básica.</li>
+<li><b>Inglés B2 como mínimo</b>, y el español suma en empresas que operan en España.</li>
+</ul>
+</div>
+<div>
+<h3>Cómo te contratan</h3>
+<ul class="k">
+<li><b>EOR</b> (Deel, Remote.com, Oyster): la empresa extranjera te hace un contrato español con nómina y Seguridad Social. Es lo más cómodo: pide esto primero.</li>
+<li><b>Contractor:</b> te das de alta como autónomo y facturas. Cuota de 80 €/mes el primer año (tarifa plana), luego según ingresos. Pide un 25-35 % más que en nómina para cubrir cuotas, vacaciones y huecos.</li>
+<li><b>Empresa con entidad en España:</b> contrato normal, aunque trabajes en remoto.</li>
+</ul>
+</div>
+<div>
+<h3>Dónde buscar y qué evitar</h3>
+<ul class="k">
+<li>LinkedIn (remoto, ubicación España/EMEA), Remote OK, We Work Remotely, Remotive, Wellfound y las webs de empleo de las empresas.</li>
+<li>Lee la letra pequeña: «Remote» a menudo significa «remoto dentro de un país» (EE. UU., Reino Unido o Polonia).</li>
+<li>Las empresas de EE. UU. casi nunca contratan juniors desde España: apunta antes a empresas europeas y a las que contratan por EOR.</li>
+<li>Señales de alarma: te piden pagar algo, una entrevista solo por chat o una oferta sin entrevista técnica.</li>
+</ul>
+</div>
+</div>
+<p style="margin-top:12px">Referencia salarial: la mediana de analista de datos en Barcelona es de unos 43k (de 31k a 49k entre el 25 % y el 75 %, Levels.fyi). Una oferta de Barcelona con un 80 % de remoto, dirigida a exdesarrolladores con SQL, Python, Looker y git, ofrecía 35-40k.</p>
+</div>
+</section>
+
+<section class="band" id="fuentes">
 <div class="wrap">
 <h2>Fuentes</h2>
 <ul class="k src">
 <li><a href="https://jobrise.io/es/blog/salario-data-analyst-barcelona-2026/">Jobrise: Salario de Data Analyst en Barcelona 2026</a> (rangos por nivel, tipo de empresa y especialidad; son estimaciones del propio artículo).</li>
 <li><a href="https://eiposgrados.com/wp-content/uploads/2026/06/Estudio-de-Remuneracion-2026-Michael-Page-Spain.pdf">Michael Page: Estudio de Remuneración 2026 España</a> (banca, fintech y seguros, perfiles junior).</li>
 <li><a href="https://365datascience.com/career-advice/data-analyst-job-outlook/">365 Data Science: Data Analyst Job Outlook 2026</a> (1.000 ofertas de LinkedIn, sobre todo de EE. UU.; útil para el peso relativo de las habilidades).</li>
+<li><a href="https://www.wearedevelopers.com/en/jobs/ext/6121694/data-analyst-for-spain">Glovo (Delivery Hero): Data Analyst, remoto o Barcelona</a>, <a href="https://apply.workable.com/booksy-1/jobs/view/AACB8C8A73.md">Booksy: Marketing Data Analyst</a> y <a href="https://remotive.com/remote/jobs/data/data-analyst-4618825">Deel: Data Analyst, remoto en España</a> (ofertas reales: BigQuery, Looker, dbt, A/B testing, inglés B2).</li>
+<li><a href="https://www.michaelpage.es/job-detail/data-analyst-80-remote-barcelona/ref/jn-062026-7042696">Michael Page: Data Analyst, 80 % remoto, Barcelona</a> (35-40k, para exdesarrolladores).</li>
+<li><a href="https://www.levels.fyi/t/data-analyst/locations/barcelona-esp">Levels.fyi: salarios de Data Analyst en Barcelona</a> y <a href="https://365datascience.com/career-advice/the-data-analyst-job-market/">365 Data Science: The Data Analyst Job Market 2026</a> (cuota de ofertas remotas).</li>
+<li><a href="https://vivid.money/en-es/blog/self-employed-contribution-spain-2026/">Vivid: cuota de autónomos 2026</a> (tarifa plana de 80 €/mes el primer año).</li>
 <li><a href="https://jobrise.io/es/blog/empleos-data-analyst-remoto-espana-2026/">Jobrise: Empleos de Data Analyst en remoto en España 2026</a> (Power BI frente a Tableau y Looker, nivel de inglés).</li>
 </ul>
 </div>
@@ -237,4 +278,5 @@ export const SAL=[
 {n:'Marketing',lo:28,hi:35},
 {n:'Operaciones (logística, retail)',lo:27,hi:34},
 {n:'BI Analyst',lo:25,hi:33},
-{n:'Consultora, junior',lo:24,hi:30}];
+{n:'Consultora, junior',lo:24,hi:30},
+{n:'Empresa internacional, 80 % remoto (Michael Page)',lo:35,hi:40,h:1}];
