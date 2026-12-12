@@ -1,7 +1,7 @@
-# P4 · Rentabilidad y riesgo del IBEX 35
+# P4 · Rentabilidad y riesgo: EE. UU., Europa y España
 
 **Herramientas:** Python (pandas)
-**Objetivo:** Rentabilidad, volatilidad y correlaciones de valores del IBEX 35.
+**Objetivo:** Rentabilidad, volatilidad, drawdown y correlaciones del S&P 500, el Euro Stoxx 50 y el IBEX 35, con una cartera de ejemplo frente a los tres índices.
 
 > Pendiente. Esta carpeta se llenará cuando llegue la fase del plan.
 

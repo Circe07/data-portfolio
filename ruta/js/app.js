@@ -267,7 +267,7 @@ async function paginaInicio() {
   <h2>Semana a semana</h2>
   ${fasesHTML}
   ${logrosHTML}
-  <a class="guia-link" href="#/guia"><b>Guía de la ruta</b><span>Semana tipo, proyectos, sector y salarios, stack, inglés, móvil, CV y recursos</span></a>
+  <a class="guia-link" href="#/guia"><b>Guía de la ruta</b><span>Semana tipo, proyectos, sector y salarios, stack, inglés, móvil, CV, remoto y recursos</span></a>
 </div></section></div>` + pie();
 
   const box = document.getElementById('fig'), svg = document.getElementById('metro');
@@ -297,7 +297,7 @@ const hitoCorto = h => (h.split(' · ')[1] || h).replace('Primer dashboard en Gi
 /* =====================================================================
    GUÍA DE LA RUTA · lo que se consulta de vez en cuando, en pestañas
    ===================================================================== */
-const PESTANAS = [['rutina', 'Semana tipo'], ['proyectos', 'Proyectos'], ['recursos', 'Recursos'], ['sector', 'Sector y salarios'], ['stack', 'Stack'], ['ingles', 'Inglés'], ['movil', 'Móvil'], ['empleo', 'CV y empleo'], ['fuentes', 'Fuentes']];
+const PESTANAS = [['rutina', 'Semana tipo'], ['proyectos', 'Proyectos'], ['recursos', 'Recursos'], ['sector', 'Sector y salarios'], ['stack', 'Stack'], ['ingles', 'Inglés'], ['movil', 'Móvil'], ['empleo', 'CV y empleo'], ['remoto', 'Remoto'], ['fuentes', 'Fuentes']];
 let plantilla = null;
 function paginaGuia(tab) {
   if (!PESTANAS.some(p => p[0] === tab)) tab = 'rutina';

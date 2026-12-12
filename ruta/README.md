@@ -53,7 +53,7 @@ Las semanas que no están en `SEMANAS_DETALLADAS` se muestran como esquema con l
 
 ## Rutas
 
-`#/` ruta (progreso y semanas) · `#/hoy` lo que toca hoy, en modo foco · `#/semana/N` (días plegados) · `#/semana/N/lun` (modo foco) · `#/guia/pestaña` (rutina, proyectos, recursos, sector, stack, ingles, movil, empleo, fuentes) · `#/ajustes`
+`#/` ruta (progreso y semanas) · `#/hoy` lo que toca hoy, en modo foco · `#/semana/N` (días plegados) · `#/semana/N/lun` (modo foco) · `#/guia/pestaña` (rutina, proyectos, recursos, sector, stack, ingles, movil, empleo, remoto, fuentes) · `#/ajustes`
 
 ## Publicarla
 

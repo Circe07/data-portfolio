@@ -1,6 +1,6 @@
-# P5 · Neobanco: churn, LTV y test A/B
+# P5 · Neobanco europeo: churn, LTV y test A/B
 
-**Herramientas:** BigQuery + Python + Power BI
+**Herramientas:** BigQuery + dbt + Python + Looker Studio (todo en inglés)
 **Objetivo:** Proyecto final: retención de clientes, valor de vida y experimento A/B.
 
 > Pendiente. Esta carpeta se llenará cuando llegue la fase del plan.
