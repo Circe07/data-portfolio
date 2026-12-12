@@ -34,6 +34,7 @@ function mensaje(d, status) {
   if (/password.*(6|characters|weak)/i.test(m)) return 'La contraseña es demasiado corta o débil (mínimo 6 caracteres).';
   if (/rate limit|too many/i.test(m) || status === 429) return 'Demasiados intentos seguidos. Espera unos minutos.';
   if (/email.*invalid|invalid.*email/i.test(m)) return 'Ese correo no parece válido.';
+  if (/for security purposes|after \d+ seconds/i.test(m)) return 'Acabamos de enviarte un correo. Espera un minuto antes de pedir otro.';
   return m || 'No se ha podido conectar (' + status + ').';
 }
 async function auth(ruta, cuerpo) {
@@ -56,13 +57,40 @@ export async function registrar(email, password) {
   return d.access_token ? guardarSesion(d) : null;
 }
 
-/** Al volver del enlace del correo de confirmación, Supabase deja la sesión en el hash. */
+/** Envía el correo de «He olvidado mi contraseña». El enlace vuelve a esta web con una sesión temporal. */
+export async function recuperar(email) {
+  const vuelta = location.origin + location.pathname;
+  await auth('recover?redirect_to=' + encodeURIComponent(vuelta), { email });
+}
+/** Cambia la contraseña de la sesión actual (tras el enlace de recuperación o desde Ajustes). */
+export async function cambiarPassword(password) {
+  const s = await sesionValida(); if (!s) throw new Error('Tu sesión ha caducado. Pide otro correo de recuperación.');
+  let r;
+  try {
+    r = await fetch(URL_API + '/auth/v1/user', { method: 'PUT', headers: { apikey: CLAVE_PUBLICA, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+  } catch (e) { throw new Error('Sin conexión. Inténtalo cuando tengas internet.'); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    if (/same_password|different from the old/i.test(JSON.stringify(d))) throw new Error('Esa es tu contraseña actual: elige otra distinta.');
+    throw new Error(mensaje(d, r.status));
+  }
+}
+
+/** Al volver del enlace de un correo (confirmación o recuperación), Supabase deja la sesión en el hash.
+ *  Devuelve false si no viene de un correo, 'recuperar' si es para poner contraseña nueva,
+ *  'error' si el enlace ha caducado o ya se usó, y true si es la confirmación de la cuenta. */
 export function sesionDesdeURL() {
-  if (!/access_token=/.test(location.hash)) return false;
-  const q = new URLSearchParams(location.hash.slice(1));
-  if (q.get('access_token') && q.get('refresh_token')) guardarSesion({ access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_at: q.get('expires_at') });
+  const h = location.hash.replace(/^#\/?/, '');
+  if (!/(^|&)(access_token|error_code|error)=/.test(h)) return false;
+  const q = new URLSearchParams(h);
+  let vuelta = true;
+  if (q.get('error') || q.get('error_code')) vuelta = 'error';
+  else if (q.get('access_token') && q.get('refresh_token')) {
+    guardarSesion({ access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_at: q.get('expires_at') });
+    if (q.get('type') === 'recovery') vuelta = 'recuperar';
+  }
   history.replaceState(null, '', location.pathname + location.search + '#/ajustes');
-  return true;
+  return vuelta;
 }
 
 /** Sesión con el token vigente (lo renueva si caduca en menos de un minuto). */
