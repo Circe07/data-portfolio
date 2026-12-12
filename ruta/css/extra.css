@@ -211,3 +211,5 @@
 .pg-cuaderno details.tarjeta[open] summary{color:var(--mute)}
 .pg-cuaderno details.tarjeta>div{margin-top:6px}
 .pg-cuaderno .enlace{font:inherit;color:var(--b);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.pg-plan .cuenta-clave{margin-top:18px}
+.pg-plan .cuenta-clave summary{cursor:pointer}

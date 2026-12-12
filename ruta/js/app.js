@@ -590,16 +590,25 @@ ${cuentaHTML()}
   });
 }
 
+let claveNueva = false; // true al volver del enlace de «He olvidado mi contraseña»
 function cuentaHTML() {
   const s = NUBE.sesion();
   if (s) return `<p>Has entrado como <b>${esc(s.email)}</b>. Tu progreso se guarda en tu cuenta y se ve igual en el PC, el móvil y la app: entra con el mismo correo en cada uno.</p>
 <p class="mute" id="nube-estado" role="status"></p>
-<div class="btns"><button class="btn" id="nube-sinc" type="button">Sincronizar ahora</button><button class="btn ghost" id="nube-salir" type="button">Cerrar sesión</button></div>`;
+<div class="btns"><button class="btn" id="nube-sinc" type="button">Sincronizar ahora</button><button class="btn ghost" id="nube-salir" type="button">Cerrar sesión</button></div>
+<details class="cuenta-clave" id="cambiar-clave"${claveNueva ? ' open' : ''}><summary><b>${claveNueva ? 'Pon tu contraseña nueva' : 'Cambiar contraseña'}</b></summary>
+<form class="cuenta" id="f-clave" autocomplete="on">
+${claveNueva ? '<p>Has entrado con el enlace del correo. Elige una contraseña nueva para la próxima vez.</p>' : ''}
+<input type="email" autocomplete="username" value="${esc(s.email)}" hidden>
+<div class="field"><label for="f-pass-nueva"><b>Contraseña nueva</b> <span class="mute">(mínimo 6 caracteres)</span></label><input type="password" id="f-pass-nueva" autocomplete="new-password" minlength="6" required></div>
+<div class="btns"><button class="btn" type="submit">Guardar contraseña</button></div>
+<p class="mute" id="clave-estado" role="status"></p></form></details>`;
   return `<p>Crea una cuenta gratis (solo correo y contraseña) y tu progreso se guardará en la nube: lo verás igual en el PC, el móvil y la app, sin depender del navegador. Lo que ya hayas marcado aquí se conserva.</p>
 <form class="cuenta" id="f-cuenta" autocomplete="on">
 <div class="field"><label for="f-email"><b>Correo</b></label><input type="email" id="f-email" autocomplete="username" required></div>
 <div class="field"><label for="f-pass"><b>Contraseña</b> <span class="mute">(mínimo 6 caracteres)</span></label><input type="password" id="f-pass" autocomplete="current-password" minlength="6" required></div>
 <div class="btns"><button class="btn" type="submit" value="entrar">Entrar</button><button class="btn ghost" type="submit" value="crear">Crear cuenta</button></div>
+<p><button class="btn ghost" id="olvido" type="button">He olvidado mi contraseña</button></p>
 <p class="mute" id="nube-estado" role="status"></p></form>`;
 }
 function enlazarCuenta() {
@@ -609,10 +618,33 @@ function enlazarCuenta() {
     document.getElementById('nube-sinc').addEventListener('click', () => sincronizar());
     document.getElementById('nube-salir').addEventListener('click', () => {
       NUBE.salir(); nube.estado = ''; nube.ultima = 0; pintarNube();
+      claveNueva = false;
       toast('Sesión cerrada. Tu progreso sigue guardado en este dispositivo y en tu cuenta.'); paginaAjustes();
+    });
+    const fc = document.getElementById('f-clave');
+    if (claveNueva) { document.getElementById('cambiar-clave').scrollIntoView({ block: 'center' }); fc.querySelector('#f-pass-nueva').focus(); }
+    fc.addEventListener('submit', async e => {
+      e.preventDefault();
+      const st = document.getElementById('clave-estado'), b = fc.querySelector('button');
+      b.disabled = true; st.textContent = 'Guardando…';
+      try {
+        await NUBE.cambiarPassword(fc.querySelector('#f-pass-nueva').value);
+        claveNueva = false; paginaAjustes(); toast('Contraseña cambiada. Úsala la próxima vez que entres.');
+      } catch (err) { st.textContent = err.message; b.disabled = false; }
     });
     return;
   }
+  document.getElementById('olvido').addEventListener('click', async e => {
+    const b = e.currentTarget, campo = f.querySelector('#f-email'), email = campo.value.trim();
+    const st = document.getElementById('nube-estado');
+    if (!email || !campo.checkValidity()) { st.textContent = 'Escribe arriba tu correo y vuelve a pulsar «He olvidado mi contraseña».'; campo.focus(); return; }
+    b.disabled = true; st.textContent = 'Enviando…';
+    try {
+      await NUBE.recuperar(email);
+      st.textContent = 'Si hay una cuenta con ' + email + ', te hemos enviado un correo. Abre el enlace (mira también en spam) y podrás poner una contraseña nueva.';
+    } catch (err) { st.textContent = err.message; }
+    b.disabled = false;
+  });
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const crear = e.submitter && e.submitter.value === 'crear';
@@ -684,11 +716,14 @@ document.addEventListener('click', e => {
 
 window.addEventListener('hashchange', () => render());
 const vieneDelCorreo = NUBE.sesionDesdeURL();
+if (vieneDelCorreo === 'recuperar') { claveNueva = true; history.replaceState(null, '', location.pathname + location.search + '#/ajustes#cambiar-clave'); }
 render();
+if (vieneDelCorreo === 'error') toast('Ese enlace ha caducado o ya se usó. Pide otro con «He olvidado mi contraseña».');
 // Con cuenta: al abrir, al volver a la pestaña/app y al recuperar la conexión, trae o sube lo último.
 if (NUBE.sesion()) {
-  sincronizar(vieneDelCorreo);
-  if (vieneDelCorreo) toast('Correo confirmado. Ya tienes cuenta y tu progreso se sincroniza.');
+  sincronizar(vieneDelCorreo === true || vieneDelCorreo === 'recuperar');
+  if (vieneDelCorreo === true) toast('Correo confirmado. Ya tienes cuenta y tu progreso se sincroniza.');
+  if (claveNueva) toast('Has entrado. Ahora pon tu contraseña nueva.');
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
 window.addEventListener('online', () => sincronizar());
