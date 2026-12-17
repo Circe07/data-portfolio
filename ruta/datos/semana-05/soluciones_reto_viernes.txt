@@ -1,0 +1,36 @@
+Soluciones del reto del viernes (semana 5). No las mires hasta terminar.
+Si tu consulta es distinta pero da el mismo resultado, también vale.
+
+1. Gasto mensual medio en Supermercado: 469.82 €
+   WITH s AS (SELECT mes, SUM(gasto) AS g FROM movimientos WHERE categoria = 'Supermercado' GROUP BY mes)
+   SELECT ROUND(AVG(g), 2) FROM s;
+
+2. Meses con tasa de ahorro por encima del 10 %: 3. Junio (35.5 %), septiembre (12.8 %) y octubre (12.7 %)
+   WITH ingresos AS (SELECT mes, SUM(importe) AS ing FROM movimientos WHERE tipo = 'Ingreso' GROUP BY mes),
+        gastos   AS (SELECT mes, SUM(gasto) AS gas FROM movimientos WHERE tipo = 'Gasto' GROUP BY mes)
+   SELECT COUNT(*) FROM ingresos i JOIN gastos g ON i.mes = g.mes WHERE (ing - gas) / ing > 0.10;
+
+3. Gastos de más de 100 € sin contar el alquiler: 6
+   SELECT COUNT(*) FROM movimientos WHERE gasto > 100 AND comercio <> 'Alquiler';
+
+4. Día con más gasto en Restaurantes: el sábado (ISODOW 6), 511.59 € (el viernes, 503.06)
+   SELECT EXTRACT(ISODOW FROM fecha) AS dia, SUM(gasto) AS gasto FROM movimientos
+   WHERE categoria = 'Restaurantes' GROUP BY dia ORDER BY gasto DESC LIMIT 1;
+
+5. Gasto del segundo trimestre: 6700.45 €
+   SELECT SUM(gasto) FROM movimientos WHERE fecha BETWEEN '2026-04-01' AND '2026-06-30';
+
+6. Mediana del gasto en Transporte: 23.75 €
+   SELECT ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY gasto)::numeric, 2)
+   FROM movimientos WHERE categoria = 'Transporte';
+
+7. PaySim, tipos con fraude: solo TRANSFER y CASH_OUT
+   SELECT type, SUM(is_fraud) AS fraudes FROM p2.paysim_raw GROUP BY type HAVING SUM(is_fraud) > 0;
+
+8. PaySim, tasa global de fraude: 0.13 %
+   SELECT ROUND(AVG(is_fraud) * 100, 2) FROM p2.paysim_raw;
+
+Ejercicios de la semana:
+- Lunes: Restaurantes 188.92 al mes · ticket más alto Mercadona 49.99, más bajo Renfe 18.28
+- Martes: fin de semana 110 gastos y 7647.46, laborable 244 y 15237.26 · 92 gastos entre el día 1 y el 5 · Compras: 3.er trimestre, 721.42
+- Jueves: Restaurantes media 29.69 y mediana 30.06 · p90 de todos los gastos 76.93, lo superan 36 · gasto mensual: mediana 1998.02, desviación 175.14
