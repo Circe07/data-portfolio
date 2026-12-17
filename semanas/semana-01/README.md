@@ -1,10 +1,10 @@
 # Semana 1 · Excel (7 – 13 dic 2026)
 
-Limpiar y resumir un año de movimientos bancarios con **Excel para la web** (gratis con cuenta Microsoft). El cuaderno día a día está en la web de la ruta: <https://circe07.github.io/data-portfolio/#/semana/1>. Cada paso trae clics, fórmulas, qué deberías ver y errores típicos.
+Limpiar y resumir un año de movimientos bancarios con **Excel para la web** (gratis con cuenta Microsoft). El cuaderno día a día está en la web de la ruta: <https://alejandroperezabreu.github.io/data-portfolio/#/semana/1>. Cada paso trae clics, fórmulas, qué deberías ver y errores típicos.
 
 | Archivo | Para qué |
 |---|---|
-| [Cuaderno en la web](https://circe07.github.io/data-portfolio/#/semana/1) | Plan día a día, apuntes y ejercicios |
+| [Cuaderno en la web](https://alejandroperezabreu.github.io/data-portfolio/#/semana/1) | Plan día a día, apuntes y ejercicios |
 | [datos/movimientos_2026.xlsx](datos/movimientos_2026.xlsx) | **El libro con el que trabajas** en Excel para la web: hojas Datos (todo como texto) y Mapa |
 | [datos/movimientos_2026.csv](datos/movimientos_2026.csv) | Los mismos datos en CSV, para verlo por dentro (separador `;`, decimales con coma) |
 | [datos/mapa_comercios.csv](datos/mapa_comercios.csv) | Tabla para normalizar comercios y categorías |

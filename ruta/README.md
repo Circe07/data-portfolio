@@ -71,4 +71,4 @@ que la toque. Solo hay que activar una vez **Settings › Pages › Source: GitH
   nube y gana lo más reciente. Al iniciar sesión en un dispositivo se **fusionan** los dos progresos
   (casillas, actividad y logros de ambos), así no se pierde nada.
 - Para que el enlace del correo de confirmación vuelva a la web: Supabase › Authentication ›
-  URL Configuration › *Site URL* = `https://circe07.github.io/data-portfolio/`.
+  URL Configuration › *Site URL* = `https://alejandroperezabreu.github.io/data-portfolio/`.

@@ -1,6 +1,6 @@
 # App Android «Ruta datos»
 
-App mínima que abre la web de la ruta (<https://circe07.github.io/data-portfolio/>) a pantalla completa.
+App mínima que abre la web de la ruta (<https://alejandroperezabreu.github.io/data-portfolio/>) a pantalla completa.
 Todo el contenido viene de la web, así que **cada cambio publicado en la web aparece en la app sin reinstalar**.
 
 ## Qué añade frente a abrir la web en Chrome
@@ -16,7 +16,7 @@ Todo el contenido viene de la web, así que **cada cambio publicado en la web ap
 
 ## Instalar
 
-1. En el móvil, abre <https://github.com/Circe07/data-portfolio/releases/latest/download/ruta-datos.apk>.
+1. En el móvil, abre <https://github.com/alejandroperezabreu/data-portfolio/releases/latest/download/ruta-datos.apk>.
 2. Abre el archivo descargado. Si Android avisa, permite *Instalar apps desconocidas* para Chrome (o tu navegador).
 3. Pulsa *Instalar* y abre **Ruta datos**.
 

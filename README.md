@@ -20,7 +20,7 @@ y los proyectos de portfolio.
 Inicio: lunes 7 dic 2026 · Fin S20: 25 abr 2027 · Colchón hasta el 9 may 2027.
 Plan completo: [plan/plan-general.html](plan/plan-general.html) (descárgalo y ábrelo en el navegador).
 
-**Web de la ruta** (semanas, clases día a día y progreso, también en el móvil): carpeta [ruta/](ruta/), publicada en <https://circe07.github.io/data-portfolio/>.
+**Web de la ruta** (semanas, clases día a día y progreso, también en el móvil): carpeta [ruta/](ruta/), publicada en <https://alejandroperezabreu.github.io/data-portfolio/>.
 
 ## Proyectos de portfolio
 

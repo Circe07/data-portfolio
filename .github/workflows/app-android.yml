@@ -1,7 +1,7 @@
 # Compila la app Android (carpeta app-android/) y publica el APK para descargarlo desde el móvil.
 # - En cada PR que toque la app: compila y deja el APK como artefacto (para probar).
 # - Al llegar a main: crea una «Release» con el APK. Enlace fijo para descargar la última:
-#   https://github.com/Circe07/data-portfolio/releases/latest/download/ruta-datos.apk
+#   https://github.com/alejandroperezabreu/data-portfolio/releases/latest/download/ruta-datos.apk
 name: App Android
 
 on:

@@ -112,7 +112,7 @@ err:['Si sigue habiendo dos «Supermercado» iguales, revisa que la fórmula apu
 'Mueve el archivo descargado a <code>data-portfolio/semanas/semana-01/mis-ejercicios/</code> y llámalo <code>movimientos_2026.xlsx</code>.',
 'En la terminal, desde la carpeta del repo: <code>git add .</code>, después <code>git commit -m "Semana 1: limpieza martes"</code> y <code>git push</code>.',
 'Repasa las 10 tarjetas de hoy (al final de la clase): intenta responder antes de abrir cada una.'],
-ver:'En github.com/Circe07/data-portfolio aparece el .xlsx dentro de <code>semanas/semana-01/mis-ejercicios/</code>.'})]],
+ver:'En github.com/alejandroperezabreu/data-portfolio aparece el .xlsx dentro de <code>semanas/semana-01/mis-ejercicios/</code>.'})]],
 ex:[['Ejercicio 2: contar y quitar duplicados',`<ol><li>Cuenta cuántas veces aparece cada id. ¿Cuántas filas muestran un 2?</li><li>Quita los duplicados. ¿Cuántas filas quedan?</li><li>Suma importe_ok. Apunta el resultado: lo usarás el jueves.</li></ol>`,
 `1) 28 filas con un 2: son 14 parejas. 2) Quedan 373 filas de datos (la última fila con datos pasa a ser la 374). 3) La suma debe ser 1.996,02 €, el saldo neto del año. Si te sale otra cifra, hay importes que no se han convertido: filtra la columna G buscando #¡VALOR!.`,
 H({p:[
