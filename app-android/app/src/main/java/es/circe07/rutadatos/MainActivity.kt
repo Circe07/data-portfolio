@@ -30,7 +30,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
 /**
  * La app es una ventana a la web de la ruta: todo el contenido viene de
- * https://circe07.github.io/data-portfolio/, así que cada cambio publicado en la web
+ * https://alejandroperezabreu.github.io/data-portfolio/, así que cada cambio publicado en la web
  * aparece en la app sin reinstalar nada. La app añade lo que un navegador no da:
  * caché para usarla sin conexión, descargas de archivos y del progreso, importar
  * progreso, botón atrás, deslizar para recargar y enlaces externos en el navegador.
@@ -38,7 +38,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 class MainActivity : Activity() {
 
     companion object {
-        const val WEB = "https://circe07.github.io/data-portfolio/"
+        const val WEB = "https://alejandroperezabreu.github.io/data-portfolio/"
         private const val INICIO = WEB + "#/hoy"
         private const val PIDE_ARCHIVO = 1
         private const val GUARDA_ARCHIVO = 2
@@ -168,7 +168,7 @@ class MainActivity : Activity() {
     }
 
     private fun esDeLaRuta(url: Uri) =
-        url.scheme == "https" && url.host == "circe07.github.io" &&
+        url.scheme == "https" && url.host == "alejandroperezabreu.github.io" &&
             (url.path ?: "").startsWith("/data-portfolio")
 
     private fun abrirFuera(url: Uri) {
