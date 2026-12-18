@@ -1,0 +1,50 @@
+Soluciones del reto del sábado (semana 4). No las mires hasta terminar.
+Si tu consulta es distinta pero da el mismo resultado, también vale.
+
+1. Gasto Online en categorías Variable: 2093.85 €
+   SELECT SUM(m.gasto) FROM movimientos m
+   JOIN comercios c ON m.comercio = c.comercio
+   JOIN categorias k ON c.categoria = k.categoria
+   WHERE c.canal = 'Online' AND k.grupo = 'Variable';
+
+2. Los 3 comercios de Tienda con más gasto: Mercadona 2699.42, Bonpreu 1501.06 y Zara 1104.42
+   SELECT m.comercio, SUM(m.gasto) AS gasto FROM movimientos m
+   JOIN comercios c ON m.comercio = c.comercio
+   WHERE c.canal = 'Tienda' GROUP BY m.comercio ORDER BY gasto DESC LIMIT 3;
+
+3. Meses por encima del presupuesto de Supermercado: 6. Marzo 599.28, abril 512.93, mayo 540.13,
+   junio 623.87, septiembre 501.99 y octubre 522.14
+   SELECT m.mes, SUM(m.gasto) FROM movimientos m
+   JOIN categorias k ON m.categoria = k.categoria
+   WHERE m.categoria = 'Supermercado'
+   GROUP BY m.mes, k.presupuesto_mensual
+   HAVING SUM(m.gasto) > k.presupuesto_mensual ORDER BY m.mes;
+
+4. Comercios sin usar: Carrefour (450), Decathlon (150) y Uber (140)
+   SELECT c.comercio, k.presupuesto_mensual FROM comercios c
+   LEFT JOIN movimientos m ON c.comercio = m.comercio
+   JOIN categorias k ON c.categoria = k.categoria
+   WHERE m.id_movimiento IS NULL ORDER BY c.comercio;
+
+5. Gastos de Restaurantes por encima de su media (29.69): 35
+   SELECT COUNT(*) FROM movimientos WHERE categoria = 'Restaurantes'
+   AND gasto > (SELECT AVG(gasto) FROM movimientos WHERE categoria = 'Restaurantes');
+
+6. Las 3 categorías que más se pasan en 11 meses: Compras +568.76, Restaurantes +428.14 y Supermercado +218.02
+   SELECT m.categoria, SUM(m.gasto) - k.presupuesto_mensual * 11 AS desvio FROM movimientos m
+   JOIN categorias k ON m.categoria = k.categoria
+   GROUP BY m.categoria, k.presupuesto_mensual ORDER BY desvio DESC LIMIT 3;
+
+7. Mes con más gasto Online: noviembre (2026-11), 428.52 €
+   SELECT m.mes, SUM(m.gasto) AS gasto FROM movimientos m
+   JOIN comercios c ON m.comercio = c.comercio
+   WHERE c.canal = 'Online' GROUP BY m.mes ORDER BY gasto DESC LIMIT 1;
+
+8. Meses por encima de la media mensual (2080.43): 5, de marzo a julio
+   SELECT COUNT(*) FROM (SELECT mes, SUM(gasto) AS g FROM movimientos GROUP BY mes) AS t
+   WHERE g > (SELECT AVG(g2) FROM (SELECT SUM(gasto) AS g2 FROM movimientos GROUP BY mes) AS x);
+
+Ejercicios de la semana:
+- Lunes: 76 movimientos Online · Amazon 1114.34 · Fijo 11405.39 y Variable 11256.21
+- Martes: 25 movimientos sin presupuesto · Restaurantes por encima de 150 en 8 meses · 227.84 sin comercio en el catálogo
+- Miércoles: 15 con NOT IN · Endesa 146.26 · 60 gastos de Supermercado por encima de su media

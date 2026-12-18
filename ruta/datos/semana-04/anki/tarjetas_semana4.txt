@@ -1,0 +1,45 @@
+#separator:tab
+#html:true
+#deck column:3
+#tags column:4
+#guid column:5
+¿Qué hace un JOIN?	Junta dos tablas por una columna común: a cada fila le añade las columnas de su pareja en la otra tabla. Es el BUSCARX de SQL.	Datos	ruta s04 s04-lun	ruta-s04-lun-d1
+INNER JOIN: ¿qué pasa con las filas que no tienen pareja?	Desaparecen sin avisar. Después de un JOIN, cuenta las filas.	Datos	ruta s04 s04-lun	ruta-s04-lun-d2
+Gasto por canal (movimientos + comercios)	<code>SELECT c.canal, SUM(m.gasto) FROM movimientos m JOIN comercios c ON m.comercio = c.comercio GROUP BY c.canal;</code>	Datos	ruta s04 s04-lun	ruta-s04-lun-d3
+«column reference "comercio" is ambiguous»	La columna existe en las dos tablas: escribe el alias delante (<code>m.comercio</code>).	Datos	ruta s04 s04-lun	ruta-s04-lun-d4
+¿Para qué sirve el alias de tabla (<code>movimientos m</code>)?	Para escribir menos y para decir de qué tabla es cada columna (<code>m.gasto</code>, <code>c.canal</code>).	Datos	ruta s04 s04-lun	ruta-s04-lun-d5
+<b>Join</b> the transactions table <b>with</b> the merchants table.	Une la tabla de movimientos con la de comercios.	English	ruta s04 s04-lun	ruta-s04-lun-e1
+Rows without a <b>match</b> are dropped.	Las filas sin pareja se descartan.	English	ruta s04 s04-lun	ruta-s04-lun-e2
+Always check the <b>row count</b> after a join.	Comprueba siempre el número de filas después de un JOIN.	English	ruta s04 s04-lun	ruta-s04-lun-e3
+We spent more than the <b>budget</b> on shopping.	Gastamos más que el presupuesto en compras.	English	ruta s04 s04-lun	ruta-s04-lun-e4
+Each merchant belongs to a <b>channel</b>: online or in-store.	Cada comercio pertenece a un canal: online o tienda.	English	ruta s04 s04-lun	ruta-s04-lun-e5
+LEFT JOIN: ¿qué filas deja?	Todas las de la tabla de la izquierda (la del FROM). Donde no hay pareja, las columnas de la otra tabla salen NULL.	Datos	ruta s04 s04-mar	ruta-s04-mar-d1
+¿Qué es un anti-join?	LEFT JOIN + <code>WHERE otra.columna IS NULL</code>: lo que está en una tabla y no en la otra.	Datos	ruta s04 s04-mar	ruta-s04-mar-d2
+¿Por qué <code>WHERE x = NULL</code> no funciona?	NULL no es un valor, es «no se sabe». Se pregunta con <code>IS NULL</code> o <code>IS NOT NULL</code>.	Datos	ruta s04 s04-mar	ruta-s04-mar-d3
+Comercios del catálogo sin ningún movimiento	<code>SELECT c.comercio FROM comercios c LEFT JOIN movimientos m ON c.comercio = m.comercio WHERE m.id_movimiento IS NULL;</code>	Datos	ruta s04 s04-mar	ruta-s04-mar-d4
+¿Para qué sirve un anti-join en el trabajo?	Controles de calidad: movimientos sin comercio en el catálogo, clientes sin compras, cuentas sin titular.	Datos	ruta s04 s04-mar	ruta-s04-mar-d5
+A <b>left join</b> keeps every row from the left table.	Un LEFT JOIN conserva todas las filas de la tabla de la izquierda.	English	ruta s04 s04-mar	ruta-s04-mar-e1
+The value is <b>missing</b>, so it shows as NULL.	El valor falta, así que sale como NULL.	English	ruta s04 s04-mar	ruta-s04-mar-e2
+This <b>data quality check</b> finds orphan records.	Este control de calidad encuentra registros huérfanos.	English	ruta s04 s04-mar	ruta-s04-mar-e3
+Three merchants have <b>no transactions</b> at all.	Tres comercios no tienen ningún movimiento.	English	ruta s04 s04-mar	ruta-s04-mar-e4
+We went <b>over budget</b> in November.	Nos pasamos del presupuesto en noviembre.	English	ruta s04 s04-mar	ruta-s04-mar-e5
+Gastos por encima de la media, con subconsulta	<code>WHERE gasto &gt; (SELECT AVG(gasto) FROM movimientos WHERE tipo = 'Gasto')</code>	Datos	ruta s04 s04-mie	ruta-s04-mie-d1
+Subconsulta en el FROM: ¿qué le falta casi siempre a quien empieza?	El alias: <code>FROM (SELECT …) AS t</code>. Sin él, error.	Datos	ruta s04 s04-mie	ruta-s04-mie-d2
+«more than one row returned by a subquery used as an expression»	La subconsulta de un <code>=</code> o <code>&gt;</code> devuelve varias filas. Usa <code>IN</code> o haz que devuelva un solo valor.	Datos	ruta s04 s04-mie	ruta-s04-mie-d3
+¿Para qué sirve <code>CREATE SCHEMA p2</code>?	Para agrupar las tablas de un proyecto aparte, como una carpeta. Se usan como <code>p2.transacciones</code>.	Datos	ruta s04 s04-mie	ruta-s04-mie-d4
+PaySim: ¿qué significan los prefijos C y M de las cuentas?	C = cliente (customer); M = comercio (merchant).	Datos	ruta s04 s04-mie	ruta-s04-mie-d5
+A <b>subquery</b> is a query <b>nested</b> inside another query.	Una subconsulta es una consulta anidada dentro de otra.	English	ruta s04 s04-mie	ruta-s04-mie-e1
+Every transaction has a <b>source account</b> and a <b>destination account</b>.	Cada transacción tiene una cuenta de origen y una de destino.	English	ruta s04 s04-mie	ruta-s04-mie-e2
+The <b>foreign key</b> links each transaction to an account.	La clave ajena une cada transacción con una cuenta.	English	ruta s04 s04-mie	ruta-s04-mie-e3
+I drew an <b>ER diagram</b> of the data model.	He dibujado un diagrama entidad-relación del modelo de datos.	English	ruta s04 s04-mie	ruta-s04-mie-e4
+The dataset is <b>synthetic</b> but based on real logs.	El dataset es sintético pero está basado en registros reales.	English	ruta s04 s04-mie	ruta-s04-mie-e5
+JOIN de tres tablas: ¿cuántos ON hacen falta?	Uno por cada JOIN: <code>… JOIN comercios c ON … JOIN categorias k ON …</code>	Datos	ruta s04 s04-sab	ruta-s04-sab-d1
+¿Por qué un JOIN de tres tablas puede dar menos filas que dos?	Cada INNER JOIN quita las filas sin pareja en su tabla: las pérdidas se suman.	Datos	ruta s04 s04-sab	ruta-s04-sab-d2
+Orden de ejecución con JOIN	FROM y JOINs → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT	Datos	ruta s04 s04-sab	ruta-s04-sab-d3
+Meses en que Supermercado superó su presupuesto	JOIN con categorias, <code>GROUP BY m.mes, k.presupuesto_mensual HAVING SUM(m.gasto) &gt; k.presupuesto_mensual</code>	Datos	ruta s04 s04-sab	ruta-s04-sab-d4
+INNER JOIN o LEFT JOIN: regla práctica	Si no te pueden faltar filas de la tabla principal, LEFT JOIN y revisa los NULL.	Datos	ruta s04 s04-sab	ruta-s04-sab-d5
+I <b>chained</b> three tables in one query.	He encadenado tres tablas en una consulta.	English	ruta s04 s04-sab	ruta-s04-sab-e1
+What is the difference between an <b>inner join</b> and a <b>left join</b>?	¿Qué diferencia hay entre un INNER JOIN y un LEFT JOIN?	English	ruta s04 s04-sab	ruta-s04-sab-e2
+The <b>result set</b> has 333 rows.	El resultado tiene 333 filas.	English	ruta s04 s04-sab	ruta-s04-sab-e3
+I <b>timed myself</b> on eight queries.	Me cronometré con ocho consultas.	English	ruta s04 s04-sab	ruta-s04-sab-e4
+Happy <b>New Year</b>! Next week I start the fraud project.	¡Feliz año nuevo! La semana que viene empiezo el proyecto de fraude.	English	ruta s04 s04-sab	ruta-s04-sab-e5

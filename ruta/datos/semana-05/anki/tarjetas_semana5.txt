@@ -1,0 +1,65 @@
+#separator:tab
+#html:true
+#deck column:3
+#tags column:4
+#guid column:5
+¿Qué es una CTE?	Una subconsulta con nombre que se escribe arriba con WITH: <code>WITH gasto_mes AS (SELECT …) SELECT … FROM gasto_mes;</code>	Datos	ruta s05 s05-lun	ruta-s05-lun-d1
+¿Por qué una CTE y no una subconsulta en el FROM?	Hace lo mismo, pero se lee de arriba abajo como una receta y puedes reutilizarla. En entrevistas puntúa más.	Datos	ruta s05 s05-lun	ruta-s05-lun-d2
+Dos CTEs en la misma consulta	Separadas por coma: <code>WITH ingresos AS (…), gastos AS (…) SELECT …</code>	Datos	ruta s05 s05-lun	ruta-s05-lun-d3
+Tasa de ahorro de un mes, en SQL	<code>ROUND((ingresos - gastos) / ingresos * 100, 1)</code>	Datos	ruta s05 s05-lun	ruta-s05-lun-d4
+«relation "gasto_mes" does not exist»	Has ejecutado la consulta sin la parte del WITH: selecciona todo el bloque.	Datos	ruta s05 s05-lun	ruta-s05-lun-d5
+I broke the query into <b>steps</b> with a CTE.	He dividido la consulta en pasos con una CTE.	English	ruta s05 s05-lun	ruta-s05-lun-e1
+Our <b>savings rate</b> was negative in May.	Nuestra tasa de ahorro fue negativa en mayo.	English	ruta s05 s05-lun	ruta-s05-lun-e2
+The query is easier to <b>read</b> and to <b>maintain</b>.	La consulta es más fácil de leer y de mantener.	English	ruta s05 s05-lun	ruta-s05-lun-e3
+June was the best month thanks to the <b>extra payment</b>.	Junio fue el mejor mes gracias a la paga extra.	English	ruta s05 s05-lun	ruta-s05-lun-e4
+Monthly spending was <b>above average</b> from March to July.	El gasto mensual estuvo por encima de la media de marzo a julio.	English	ruta s05 s05-lun	ruta-s05-lun-e5
+CASE WHEN: ¿con qué condición se queda si se cumplen varias?	Con la primera que se cumple, en orden.	Datos	ruta s05 s05-mar	ruta-s05-mar-d1
+Tramos de importe con CASE	<code>CASE WHEN gasto &lt; 20 THEN 'Pequeño' WHEN gasto &lt;= 100 THEN 'Mediano' ELSE 'Grande' END</code>	Datos	ruta s05 s05-mar	ruta-s05-mar-d2
+SUMAR.SI dentro de una consulta	<code>SUM(CASE WHEN categoria = 'Restaurantes' THEN gasto ELSE 0 END)</code>	Datos	ruta s05 s05-mar	ruta-s05-mar-d3
+Día de la semana con lunes = 1	<code>EXTRACT(ISODOW FROM fecha)</code> (DOW empieza en domingo = 0)	Datos	ruta s05 s05-mar	ruta-s05-mar-d4
+Agrupar por trimestre	<code>DATE_TRUNC('quarter', fecha)::date</code>	Datos	ruta s05 s05-mar	ruta-s05-mar-d5
+We <b>segmented</b> transactions into small, medium and large.	Hemos segmentado los movimientos en pequeños, medianos y grandes.	English	ruta s05 s05-mar	ruta-s05-mar-e1
+Almost half of restaurant spending happens <b>on weekends</b>.	Casi la mitad del gasto en restaurantes es en fin de semana.	English	ruta s05 s05-mar	ruta-s05-mar-e2
+Spending by <b>quarter</b>.	Gasto por trimestre.	English	ruta s05 s05-mar	ruta-s05-mar-e3
+A <b>handful</b> of large payments accounts for half of the spend.	Un puñado de pagos grandes supone la mitad del gasto.	English	ruta s05 s05-mar	ruta-s05-mar-e4
+The <b>date range</b> covers 331 days.	El rango de fechas cubre 331 días.	English	ruta s05 s05-mar	ruta-s05-mar-e5
+Cargar un CSV grande en PostgreSQL	<code>COPY tabla FROM 'C:/Users/Public/archivo.csv' WITH (FORMAT csv, HEADER true);</code>	Datos	ruta s05 s05-mie	ruta-s05-mie-d1
+COPY: «Permission denied» en Windows	El archivo tiene que estar en una carpeta que PostgreSQL pueda leer, como <code>C:\Users\Public</code>.	Datos	ruta s05 s05-mie	ruta-s05-mie-d2
+¿Qué es una tabla «raw»?	El CSV cargado tal cual, sin tocar. Se limpia y modela después, y siempre puedes volver al original.	Datos	ruta s05 s05-mie	ruta-s05-mie-d3
+Tasa de fraude en SQL si is_fraud vale 0 o 1	<code>ROUND(AVG(is_fraud) * 100, 2)</code>: la media de un 0/1 es la proporción.	Datos	ruta s05 s05-mie	ruta-s05-mie-d4
+PaySim: ¿en qué tipos de operación hay fraude?	Solo en TRANSFER y CASH_OUT. Tasa global ≈ 0,13 %.	Datos	ruta s05 s05-mie	ruta-s05-mie-d5
+I loaded 6.3 million <b>rows</b> with a single COPY command.	He cargado 6,3 millones de filas con un solo COPY.	English	ruta s05 s05-mie	ruta-s05-mie-e1
+Before the analysis, I ran some <b>data quality checks</b>.	Antes del análisis, hice controles de calidad de datos.	English	ruta s05 s05-mie	ruta-s05-mie-e2
+Fraud only <b>occurs</b> in transfers and cash-outs.	El fraude solo ocurre en transferencias y retiradas de efectivo.	English	ruta s05 s05-mie	ruta-s05-mie-e3
+The <b>fraud rate</b> is about 0.13%.	La tasa de fraude es de alrededor del 0,13 %.	English	ruta s05 s05-mie	ruta-s05-mie-e4
+I <b>passed</b> the HackerRank SQL Basic certification.	He aprobado la certificación SQL Basic de HackerRank.	English	ruta s05 s05-mie	ruta-s05-mie-e5
+¿Cuándo conviene la mediana en vez de la media?	Cuando hay valores extremos (importes, salarios, precios): la media se deja arrastrar; la mediana no.	Datos	ruta s05 s05-jue	ruta-s05-jue-d1
+Mediana en PostgreSQL	<code>PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY gasto)</code>	Datos	ruta s05 s05-jue	ruta-s05-jue-d2
+«function round(double precision, integer) does not exist»	Convierte antes: <code>ROUND(PERCENTILE_CONT(…)…::numeric, 2)</code>	Datos	ruta s05 s05-jue	ruta-s05-jue-d3
+¿Qué es el percentil 90?	El valor que deja por debajo al 90 % de los datos. Sirve para fijar umbrales («revisar por encima del p99»).	Datos	ruta s05 s05-jue	ruta-s05-jue-d4
+Desviación típica en SQL	<code>STDDEV_SAMP(gasto)</code>: cuánto se separan los datos de la media, en euros.	Datos	ruta s05 s05-jue	ruta-s05-jue-d5
+The <b>mean</b> is pulled up by a few large values.	La media sube por unos pocos valores grandes.	English	ruta s05 s05-jue	ruta-s05-jue-e1
+The <b>median</b> is more robust to outliers.	La mediana resiste mejor los valores atípicos.	English	ruta s05 s05-jue	ruta-s05-jue-e2
+Ninety percent of payments are below the <b>90th percentile</b>.	El 90 % de los pagos está por debajo del percentil 90.	English	ruta s05 s05-jue	ruta-s05-jue-e3
+The <b>standard deviation</b> measures how spread out the data is.	La desviación típica mide cuánto se dispersan los datos.	English	ruta s05 s05-jue	ruta-s05-jue-e4
+An <b>outlier</b> is a value far from the rest.	Un valor atípico es uno muy alejado del resto.	English	ruta s05 s05-jue	ruta-s05-jue-e5
+Las 4 preguntas antes de escribir una consulta	¿De qué tabla? ¿Qué filas (WHERE)? ¿Hay que agrupar (GROUP BY)? ¿Hace falta un paso previo (CTE)?	Datos	ruta s05 s05-vie	ruta-s05-vie-d1
+¿Cómo compruebas que no se te ha colado un filtro?	Con un número que ya conoces: 373 filas, 22884.72 de gasto, 6362620 operaciones…	Datos	ruta s05 s05-vie	ruta-s05-vie-d2
+Meses con tasa de ahorro por encima del 10 %	Dos CTEs (ingresos y gastos), JOIN por mes y <code>WHERE (ingresos - gastos) / ingresos &gt; 0.10</code>	Datos	ruta s05 s05-vie	ruta-s05-vie-d3
+Gasto del segundo trimestre	<code>WHERE fecha BETWEEN '2026-04-01' AND '2026-06-30'</code> (o DATE_TRUNC)	Datos	ruta s05 s05-vie	ruta-s05-vie-d4
+Mediana del gasto en Transporte	<code>PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY gasto)</code> con <code>WHERE categoria = 'Transporte'</code>: 23.75	Datos	ruta s05 s05-vie	ruta-s05-vie-d5
+I <b>double-checked</b> the result against a known total.	He comprobado el resultado con un total conocido.	English	ruta s05 s05-vie	ruta-s05-vie-e1
+I ran out of <b>time</b> on question six.	Me quedé sin tiempo en la pregunta seis.	English	ruta s05 s05-vie	ruta-s05-vie-e2
+The CTE <b>returns</b> one row per month.	La CTE devuelve una fila por mes.	English	ruta s05 s05-vie	ruta-s05-vie-e3
+I <b>keep track</b> of the exercises I solve.	Llevo la cuenta de los ejercicios que resuelvo.	English	ruta s05 s05-vie	ruta-s05-vie-e4
+Saturday is the day I <b>spend the most</b> at restaurants.	El sábado es el día que más gasto en restaurantes.	English	ruta s05 s05-vie	ruta-s05-vie-e5
+¿Qué tiene una entrada del diccionario de métricas?	Nombre · definición en una frase · fórmula exacta (SQL) · qué excluye o notas.	Datos	ruta s05 s05-sab	ruta-s05-sab-d1
+¿Por qué la exactitud (accuracy) no sirve en fraude?	Con un 0,13 % de fraude, decir «nada es fraude» acierta el 99,87 %. Hay que medir detección y precisión.	Datos	ruta s05 s05-sab	ruta-s05-sab-d2
+Tasa de detección (recall) de una regla	De los fraudes reales, qué parte marca la regla: marcados que son fraude / total de fraudes.	Datos	ruta s05 s05-sab	ruta-s05-sab-d3
+Precisión de una regla	De lo que marca la regla, qué parte es fraude de verdad: marcados que son fraude / total de marcados.	Datos	ruta s05 s05-sab	ruta-s05-sab-d4
+IA como copiloto en análisis	La IA hace el borrador; tú ejecutas y validas cada fórmula. Lo cuentas así en las entrevistas.	Datos	ruta s05 s05-sab	ruta-s05-sab-d5
+A <b>metrics dictionary</b> keeps everyone on the same definitions.	Un diccionario de métricas mantiene a todos con las mismas definiciones.	English	ruta s05 s05-sab	ruta-s05-sab-e1
+The rule has a very low <b>detection rate</b>.	La regla tiene una tasa de detección muy baja.	English	ruta s05 s05-sab	ruta-s05-sab-e2
+<b>Precision</b> tells you how many alerts are real fraud.	La precisión te dice cuántas alertas son fraude real.	English	ruta s05 s05-sab	ruta-s05-sab-e3
+I used AI to draft it and <b>validated</b> every formula with SQL.	Usé IA para el borrador y validé cada fórmula con SQL.	English	ruta s05 s05-sab	ruta-s05-sab-e4
+<b>Accuracy</b> is misleading when fraud is rare.	La exactitud engaña cuando el fraude es raro.	English	ruta s05 s05-sab	ruta-s05-sab-e5
